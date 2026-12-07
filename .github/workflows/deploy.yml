@@ -14,9 +14,11 @@ jobs:
       - name: Enviar por FTP a cPanel
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
+          server: binacorsac.com
+          username: catalogo@binacorsac.com
           password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
           security: loose
           exclude: |
             **/.git*
