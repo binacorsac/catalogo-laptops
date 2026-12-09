@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo por pedido - BINACOR</title>
+  <meta name="description" content="Catálogo por pedido de Binacor: procesadores, memorias, SSD, monitores, impresoras, redes y más. Entrega en 24/48 horas." />
+  <style>
+    :root {
+      --bg: #f5f7fb; --surface: #ffffff; --ink: #1f2a37; --muted: #5f6b7a; --line: #dbe3ee;
+      --brand: #0f5f9c; --brand-dark: #0b4a79; --ok: #1a7a46; --ok-bg: #e8f6ee;
+      --warn: #a35a00; --warn-bg: #fff5e3; --info: #2f4f7a; --info-bg: #eef3fa;
+      --shadow: 0 2px 8px rgba(20, 35, 52, 0.06); --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.4; }
+    .wrap { max-width: 1480px; margin: 0 auto; padding: 24px 20px 40px; }
+
+    .topnav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .topnav a { padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--brand-dark); text-decoration: none; font-size: 13px; font-weight: 600; }
+    .topnav a:hover { background: #eef4fa; }
+    .topnav a.inicio { background: #0b4a79; color: #fff; border-color: #0b4a79; }
+
+    header.hero { background: linear-gradient(135deg, #0b4a79 0%, #1270b3 100%); color: #fff; border-radius: 14px; padding: 28px 28px 22px; box-shadow: var(--shadow); margin-bottom: 20px; }
+    .hero-top { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .brand-block h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: 0.5px; }
+    .brand-block h1 a { color: #fff; text-decoration: none; }
+    .brand-block .sub { margin: 0; font-size: 15px; opacity: 0.95; }
+    .brand-block .ruc { margin-top: 8px; font-size: 13px; opacity: 0.9; }
+    .contact { text-align: right; font-size: 13px; line-height: 1.7; opacity: 0.95; }
+    .contact a { color: #fff; text-decoration: underline; }
+    .hero-meta { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.25); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
+    .hero-meta h2 { margin: 0; font-size: 22px; font-weight: 600; }
+    .hero-meta .updated { font-size: 13px; opacity: 0.92; }
+    .note-bar { background: #fff9e8; border: 1px solid #f0e2b8; color: #5c4a12; padding: 12px 16px; border-radius: 8px; font-size: 13px; margin-bottom: 18px; }
+    .note-bar strong { color: #3d310b; }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+    .stat .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat .value { font-size: 24px; font-weight: 700; color: var(--brand-dark); margin-top: 4px; }
+
+    .toolbar { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 16px; display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+    .field { display: flex; flex-direction: column; gap: 5px; min-width: 160px; flex: 1 1 180px; }
+    .field.search { flex: 2 1 280px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .field input, .field select { padding: 10px 12px; border: 1px solid #cfd9e5; border-radius: 7px; font-size: 14px; color: var(--ink); background: #fff; min-height: 40px; }
+    .field input:focus, .field select:focus { outline: none; border-color: #6aa7d8; box-shadow: 0 0 0 3px rgba(18, 112, 179, 0.1); }
+    .btn { padding: 10px 14px; border-radius: 7px; border: 1px solid #c7d6e6; background: #fff; color: var(--ink); font-size: 13px; cursor: pointer; min-height: 40px; white-space: nowrap; }
+    .btn:hover { background: #f6f9fc; }
+    .btn.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .btn.primary:hover { background: var(--brand-dark); }
+
+    .results-bar { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin: 10px 2px 12px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+    .results-bar .count strong { color: var(--ink); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden; }
+    .card .foto { background: #fff; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; border: 0; border-bottom: 1px solid #eef2f7; padding: 10px; width: 100%; cursor: zoom-in; }
+    .card .foto img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .card .foto.sin { cursor: default; color: #a7b2bf; font-size: 13px; }
+    .card .info { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .cat { font-size: 11px; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 0.4px; }
+    .desc { font-size: 13.5px; font-weight: 600; color: #2c3a4a; }
+    .det { font-size: 12px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .code { font-family: Consolas, "SFMono-Regular", monospace; font-size: 11.5px; color: #55657a; }
+    .precios { margin-top: auto; padding-top: 6px; }
+    .precio { font-size: 22px; font-weight: 700; color: #0b5f3c; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge.pedido { background: var(--info-bg); color: var(--info); border: 1px solid #d3e0f0; }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #f2dfb8; }
+    .quiero { margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 7px; background: #1faa53; color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; padding: 9px 12px; border-radius: 7px; }
+    .quiero:hover { background: #178a43; }
+    .quiero svg { width: 17px; height: 17px; fill: currentColor; }
+
+    .mas { display: flex; justify-content: center; margin: 20px 0 4px; }
+    .empty { padding: 40px 20px; text-align: center; color: var(--muted); font-size: 15px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .empty a { color: #178a43; font-weight: 600; }
+
+    .visor { position: fixed; inset: 0; background: rgba(10, 18, 28, 0.8); display: none; align-items: center; justify-content: center; z-index: 10; padding: 20px; }
+    .visor.abierto { display: flex; }
+    .visor figure { margin: 0; background: #fff; border-radius: 12px; padding: 16px; max-width: min(720px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 10px; }
+    .visor img { max-width: 100%; max-height: 70vh; object-fit: contain; }
+    .visor figcaption { font-size: 14px; color: var(--ink); }
+    .visor button { align-self: flex-end; }
+
+    footer { margin-top: 22px; padding: 16px 4px; font-size: 12px; color: #667587; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); }
+    footer a { color: var(--brand-dark); }
+
+    @media (max-width: 640px) {
+      .contact { text-align: left; }
+      .wrap { padding: 14px 12px 30px; }
+      .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+      .precio { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topnav" aria-label="Navegación">
+      <a class="inicio" href="https://binacorsac.com/">&larr; Inicio</a>
+      <a href="https://binacorsac.com/laptops/promociones/">Promociones</a>
+      <a href="https://binacorsac.com/laptops/">Precios de Laptops</a>
+    </nav>
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand-block">
+          <h1><a href="https://binacorsac.com/" title="Ir a la página de inicio">BINACOR</a></h1>
+          <p class="sub">Binary Corporation S.A.C.</p>
+          <p class="ruc">RUC 20555780525</p>
+        </div>
+        <div class="contact">
+          <div>WhatsApp: 998 370 501 &middot; 923 012 612</div>
+          <div>Email: <a href="mailto:ventas@binacorsac.com">ventas@binacorsac.com</a></div>
+          <div>Web: <a href="https://binacorsac.com/" target="_blank" rel="noopener">https://binacorsac.com/</a></div>
+          <div>Av. Bolivia 148, tienda 619, Pje. H, Primer Piso &ndash; Cercado de Lima</div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <h2>Catálogo por pedido</h2>
+        <div class="updated" id="actualizado">Cargando catálogo…</div>
+      </div>
+    </header>
+
+    <div class="note-bar">
+      <strong>Productos por pedido: entrega en 24/48 horas.</strong> Precios en soles (S/), IGV incluido, sujetos a confirmación de stock y precio al momento del pedido. Escríbanos por WhatsApp antes de pagar.
+      &nbsp;|&nbsp; Pague con transferencia, depósito o tarjeta Visa (recargo de 5%). <a href="https://binacorsac.com/#pagos">Ver medios de pago</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="label">Productos</div><div class="value" id="statTotal">0</div></div>
+      <div class="stat"><div class="label">Categorías</div><div class="value" id="statCats">0</div></div>
+      <div class="stat"><div class="label">Marcas</div><div class="value" id="statMarcas">0</div></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="field search">
+        <label for="q">Buscar (producto, marca, número de parte…)</label>
+        <input id="q" type="search" placeholder="Ej: ryzen 7, ssd 1tb, monitor 27, impresora epson…" />
+      </div>
+      <div class="field">
+        <label for="cat">Categoría</label>
+        <select id="cat"><option value="">Todas las categorías</option></select>
+      </div>
+      <div class="field">
+        <label for="marca">Marca</label>
+        <select id="marca"><option value="">Todas las marcas</option></select>
+      </div>
+      <div class="field">
+        <label for="sort">Ordenar por</label>
+        <select id="sort">
+          <option value="cat">Categoría y precio</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+        </select>
+      </div>
+      <div class="field" style="flex:0 0 auto;min-width:0">
+        <button class="btn" id="clearBtn" type="button">Limpiar</button>
+      </div>
+    </div>
+
+    <div class="results-bar">
+      <div class="count"><strong id="resultCount">0</strong> productos encontrados</div>
+      <div>Moneda: Soles (PEN) &middot; IGV incluido &middot; Imágenes referenciales</div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="mas" id="masBox" style="display:none;"><button class="btn primary" id="masBtn" type="button">Ver más productos</button></div>
+    <div id="empty" class="empty" style="display:none;"></div>
+
+    <footer>
+      <div>
+        BINACOR - Binary Corporation S.A.C. &middot; RUC 20555780525 &middot; Av. Bolivia 148, tienda 619, Pje. H, Primer Piso &ndash; Cercado de Lima<br />
+        Productos por pedido. Precio y stock sujetos a confirmación. Imágenes referenciales.
+      </div>
+      <div><a href="https://binacorsac.com/">binacorsac.com</a> &middot; <a href="https://binacorsac.com/laptops/promociones/">Promociones</a> &middot; <a href="https://binacorsac.com/laptops/">Precios de Laptops</a></div>
+    </footer>
+  </div>
+
+  <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto del producto">
+    <figure>
+      <button class="btn" type="button" id="cerrarVisor">Cerrar ✕</button>
+      <img id="visorImg" alt="" referrerpolicy="no-referrer" />
+      <figcaption id="visorTxt"></figcaption>
+    </figure>
+  </div>
+
+  <script>
+    // Datos generados cada día en el hosting por deltron_sync/sincronizar.php (solo precios Binacor)
+    const DATA_URL = '/catalogo-datos/deltron.json';
+    const WHATSAPP = '51998370501';
+    const POR_PAGINA = 48;
+
+    const qEl = document.getElementById('q');
+    const catEl = document.getElementById('cat');
+    const marcaEl = document.getElementById('marca');
+    const sortEl = document.getElementById('sort');
+    const grid = document.getElementById('grid');
+    const emptyEl = document.getElementById('empty');
+    const masBox = document.getElementById('masBox');
+    let PRODUCTS = [];
+    let filtrados = [];
+    let mostrados = 0;
+
+    function norm(s) {
+      return (s || '').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/(\d)\s+(gb|tb|ghz|hz|mp|w)\b/g, '$1$2');   // "16 GB" = "16gb"
+    }
+    function esc(s) {
+      return (s || '').toString().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function soles(n) {
+      return 'S/ ' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function titulo(s) {   // "MEM DDR5 5600" queda igual; "MOUSE INALAMBRICO" -> "Mouse inalambrico"
+      s = (s || '').toString();
+      return s === s.toUpperCase() ? s.charAt(0) + s.slice(1).toLowerCase() : s;
+    }
+    const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>';
+
+    function tarjeta(p, idx) {
+      const msg = 'Hola Binacor, me interesa este producto por pedido: ' + p.n + (p.pn ? ' (N° parte ' + p.pn + ')' : '') +
+        ' a ' + soles(p.p) + '. ¿Está disponible?';
+      const foto = p.i
+        ? `<button class="foto" type="button" data-idx="${idx}" aria-label="Ampliar foto"><img src="${esc(p.i)}" alt="${esc(p.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML='<div class=&quot;foto sin&quot;>Sin imagen</div>'" /></button>`
+        : `<div class="foto sin">Sin imagen</div>`;
+      const gar = p.g && p.g.length > 3 ? ' &middot; ' + esc(p.g) : '';
+      return `
+        <article class="card">
+          ${foto}
+          <div class="info">
+            <div class="cat">${esc(titulo(p.s || p.c))}</div>
+            <div class="desc">${esc(p.n)}</div>
+            ${p.d ? `<div class="det">${esc(p.d)}</div>` : ''}
+            <div class="code">${esc(p.m)}${p.pn ? ' &middot; N° parte ' + esc(p.pn) : ''}${gar}</div>
+            <div class="badges">
+              <span class="badge pedido">Por pedido &middot; 24/48 h</span>
+              ${p.u ? '<span class="badge warn">Últimas unidades</span>' : ''}
+            </div>
+            <div class="precios"><span class="precio">${soles(p.p)}</span></div>
+            <a class="quiero" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${WA_ICON} Lo quiero</a>
+          </div>
+        </article>`;
+    }
+
+    function filtrar() {
+      const q = norm(qEl.value.trim());
+      // un número suelto ("7") debe ser un número completo: "ryzen 7" no debe traer "3.7 GHz"
+      const pruebas = (q ? q.split(/\s+/) : []).map(w => /^\d+$/.test(w)
+        ? (h => new RegExp('(^|[^\\d.])' + w + '(?![\\d.]\\d|\\d|x)').test(h))
+        : (h => h.includes(w)));
+      const cat = catEl.value, marca = marcaEl.value, sort = sortEl.value;
+      filtrados = PRODUCTS.filter(p => {
+        if (cat && p.c !== cat) return false;
+        if (marca && p.m !== marca) return false;
+        return pruebas.every(f => f(p._hay));
+      });
+      if (sort === 'price-asc') filtrados.sort((a, b) => a.p - b.p);
+      else if (sort === 'price-desc') filtrados.sort((a, b) => b.p - a.p);
+      else filtrados.sort((a, b) => a.c.localeCompare(b.c) || a.p - b.p);
+      document.getElementById('resultCount').textContent = filtrados.length.toLocaleString('en-US');
+      grid.innerHTML = '';
+      mostrados = 0;
+      if (!filtrados.length) {
+        const txt = qEl.value.trim();
+        const msg = 'Hola Binacor, ¿tienen ' + (txt || 'este producto') + '?';
+        emptyEl.innerHTML = 'No encontramos ese producto en el catálogo. ' +
+          `<a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Pregúntenos por WhatsApp</a>: lo conseguimos.`;
+        emptyEl.style.display = 'block';
+        masBox.style.display = 'none';
+        return;
+      }
+      emptyEl.style.display = 'none';
+      mostrarMas();
+    }
+
+    function mostrarMas() {
+      const lote = filtrados.slice(mostrados, mostrados + POR_PAGINA);
+      grid.insertAdjacentHTML('beforeend', lote.map(p => tarjeta(p, PRODUCTS.indexOf(p))).join(''));
+      mostrados += lote.length;
+      const quedan = filtrados.length - mostrados;
+      masBox.style.display = quedan > 0 ? 'flex' : 'none';
+      document.getElementById('masBtn').textContent = `Ver más productos (${quedan.toLocaleString('en-US')} restantes)`;
+    }
+
+    function opciones(sel, valores, rotulo) {
+      valores.forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = rotulo(v); sel.appendChild(o); });
+    }
+
+    let tiempo;
+    qEl.addEventListener('input', () => { clearTimeout(tiempo); tiempo = setTimeout(filtrar, 200); });
+    [catEl, marcaEl, sortEl].forEach(el => el.addEventListener('change', filtrar));
+    document.getElementById('masBtn').addEventListener('click', mostrarMas);
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      qEl.value = ''; catEl.value = ''; marcaEl.value = ''; sortEl.value = 'cat'; filtrar();
+    });
+
+    const visor = document.getElementById('visor');
+    grid.addEventListener('click', e => {
+      const b = e.target.closest('.foto[data-idx]');
+      if (!b) return;
+      const p = PRODUCTS[+b.dataset.idx];
+      document.getElementById('visorImg').src = p.i;
+      document.getElementById('visorTxt').textContent = p.n + ' — ' + soles(p.p);
+      visor.classList.add('abierto');
+    });
+    document.getElementById('cerrarVisor').addEventListener('click', () => visor.classList.remove('abierto'));
+    visor.addEventListener('click', e => { if (e.target === visor) visor.classList.remove('abierto'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') visor.classList.remove('abierto'); });
+
+    fetch(DATA_URL, { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(data => {
+        PRODUCTS = data.productos || [];
+        PRODUCTS.forEach(p => {
+          // la descripcion de Deltron empieza con un titulo claro ("Case con fuente TEROS ..."):
+          // se usa como nombre y el nombre corto ("CASE STD ATX TE1037") queda para la busqueda
+          const partes = (p.d || '').split(' · ');
+          const tit = partes[0];
+          if (tit && tit.length > p.n.length && tit.length <= 170 && !tit.endsWith('…')) {
+            p._hay = norm([p.n, p.d, p.m, p.c, p.s, p.pn].join(' '));
+            p.n = tit;
+            p.d = partes.slice(1).join(' · ');
+          } else {
+            p._hay = norm([p.n, p.d, p.m, p.c, p.s, p.pn].join(' '));
+          }
+        });
+        document.getElementById('actualizado').textContent = 'Actualizado: ' + data.actualizado;
+        const cats = [...new Set(PRODUCTS.map(p => p.c))].sort();
+        const marcas = [...new Set(PRODUCTS.map(p => p.m).filter(Boolean))].sort();
+        opciones(catEl, cats, titulo);
+        opciones(marcaEl, marcas, v => v);
+        document.getElementById('statTotal').textContent = PRODUCTS.length.toLocaleString('en-US');
+        document.getElementById('statCats').textContent = cats.length;
+        document.getElementById('statMarcas').textContent = marcas.length;
+        const qUrl = new URLSearchParams(location.search).get('q');
+        if (qUrl) qEl.value = qUrl;
+        filtrar();
+      })
+      .catch(() => {
+        document.getElementById('actualizado').textContent = 'Catálogo no disponible';
+        emptyEl.innerHTML = 'El catálogo se está actualizando. Escríbanos por ' +
+          `<a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a> y le cotizamos al instante.`;
+        emptyEl.style.display = 'block';
+      });
+  </script>
+</body>
+</html>
