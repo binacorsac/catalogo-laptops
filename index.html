@@ -410,7 +410,7 @@
     </div>
 
     <div class="results-bar">
-      <div class="count"><strong id="resultCount">142</strong> productos encontrados</div>
+      <div class="count"><strong id="resultCount">142</strong> productos encontrados<span id="parecidos"></span></div>
       <div>Moneda: Soles (PEN) &middot; IGV incluido</div>
     </div>
 
@@ -457,6 +457,49 @@
     const resultCountEl = document.getElementById('resultCount');
     const statShowingEl = document.getElementById('statShowing');
 
+    /* ---- BÚSQUEDA TOLERANTE (misma en todas las páginas de binacorsac.com) ----
+       Se usa solo cuando la búsqueda normal no encuentra nada. Entiende:
+       espacios mal puestos ("cor ei5" = "core i5"), letras que suenan igual ("disko" = "disco",
+       "rizen" = "ryzen", "bga" = "vga") y una o dos letras equivocadas ("monitr", "procesdor"). */
+    const Busqueda = (() => {
+      const base = s => (s || '').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/(\d)\s+(gb|tb|ghz|hz|mp|w)\b/g, '$1$2');
+      const sonido = s => s.replace(/qu([ei])/g, 'k$1').replace(/c([ei])/g, 's$1').replace(/[ckq]/g, 'k')
+        .replace(/z/g, 's').replace(/v/g, 'b').replace(/y/g, 'i').replace(/([a-z])\1+/g, '$1');
+      function dist(a, b) {   // letras distintas entre dos palabras (cambiada, de más, de menos o invertida)
+        const d = [];
+        for (let i = 0; i <= a.length; i++) { d[i] = [i]; }
+        for (let j = 1; j <= b.length; j++) { d[0][j] = j; }
+        for (let i = 1; i <= a.length; i++) {
+          for (let j = 1; j <= b.length; j++) {
+            const c = a[i - 1] === b[j - 1] ? 0 : 1;
+            d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+            if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+          }
+        }
+        return d[a.length][b.length];
+      }
+      function preparar(texto) {
+        const b = base(texto).trim();
+        return { palabras: b.split(/\s+/).filter(Boolean).map(sonido), junto: sonido(b.replace(/[^a-z0-9]/g, '')) };
+      }
+      function parecido(pq, texto) {
+        const h = sonido(base(texto));
+        if (pq.junto.length >= 4 && h.replace(/[^a-z0-9]/g, '').includes(pq.junto)) return true;   // "cor ei5"
+        let partes = null;
+        return pq.palabras.every(w => {
+          if (/^\d+$/.test(w)) return new RegExp('(^|[^\\d.])' + w + '(?![\\d.]\\d|\\d|x)').test(h);   // "7" = numero completo
+          if (h.includes(w)) return true;
+          const lim = w.length >= 8 ? 2 : w.length >= 4 ? 1 : 0;
+          if (!lim) return false;
+          partes = partes || h.split(/[^a-z0-9]+/).filter(t => t.length >= 3);
+          return partes.some(t => (Math.abs(t.length - w.length) <= lim && dist(t, w) <= lim) ||
+                                  (t.length > w.length && dist(t.slice(0, w.length), w) <= lim));
+        });
+      }
+      return { preparar, parecido };
+    })();
+
     function norm(s) {
       return (s || '')
         .toString()
@@ -502,19 +545,21 @@
       const avail = availEl.value;
       const sort = sortEl.value;
 
-      let items = PRODUCTS.filter(p => {
-        if (brand && p['Marca'] !== brand) return false;
-        if (avail && (p['Disponibilidad'] || '').trim() !== avail) return false;
-        if (q) {
-          const hay = norm([
-            p['Codigo'], p['Marca'], p['Modelo'], p['Part Number'],
-            p['Procesador'], p['RAM'], p['Almacenamiento'], p['Pantalla'],
-            p['Graficos'], p['Precio'], p['Disponibilidad']
-          ].join(' '));
-          if (!q.split(/\s+/).every(w => hay.includes(w))) return false;   // todas las palabras, en cualquier orden
-        }
-        return true;
-      });
+      const hayDe = p => norm([
+        p['Codigo'], p['Marca'], p['Modelo'], p['Part Number'],
+        p['Procesador'], p['RAM'], p['Almacenamiento'], p['Pantalla'],
+        p['Graficos'], p['Precio'], p['Disponibilidad']
+      ].join(' '));
+      const pasa = p => (!brand || p['Marca'] === brand) && (!avail || (p['Disponibilidad'] || '').trim() === avail);
+      // todas las palabras, en cualquier orden
+      let items = PRODUCTS.filter(p => pasa(p) && (!q || q.split(/\s+/).every(w => hayDe(p).includes(w))));
+      let parecidos = false;
+      if (q && !items.length) {   // nada exacto: probar con tolerancia a errores de escritura
+        const pq = Busqueda.preparar(qEl.value);
+        items = PRODUCTS.filter(p => pasa(p) && Busqueda.parecido(pq, hayDe(p)));
+        parecidos = items.length > 0;
+      }
+      document.getElementById('parecidos').textContent = parecidos ? ` parecidos a «${qEl.value.trim()}»` : '';
 
       items.sort((a, b) => {
         if (sort === 'price-asc') return priceNum(a['Precio']) - priceNum(b['Precio']) || (a['Marca']||'').localeCompare(b['Marca']||'');
