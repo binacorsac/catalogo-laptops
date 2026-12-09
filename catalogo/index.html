@@ -313,7 +313,7 @@
     fetch(DATA_URL, { cache: 'no-cache' })
       .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(data => {
-        PRODUCTS = data.productos || [];
+        PRODUCTS = (data.productos || []).filter(p => !/deltron/i.test(p.m || ''));   // sin merchandising del proveedor
         PRODUCTS.forEach(p => {
           // la descripcion de Deltron empieza con un titulo claro ("Case con fuente TEROS ..."):
           // se usa como nombre y el nombre corto ("CASE STD ATX TE1037") queda para la busqueda
