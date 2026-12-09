@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suministros de impresora - BINACOR</title>
+  <meta name="description" content="Tintas, tóner, cintas, repuestos y accesorios de impresora Epson, HP, Brother, Xerox, Ricoh, Canon y Lexmark. Precios en soles con IGV." />
+  <style>
+    :root {
+      --bg: #f5f7fb; --surface: #ffffff; --ink: #1f2a37; --muted: #5f6b7a; --line: #dbe3ee;
+      --brand: #0f5f9c; --brand-dark: #0b4a79; --ok: #1a7a46; --ok-bg: #e8f6ee;
+      --warn: #a35a00; --warn-bg: #fff5e3;
+      --shadow: 0 2px 8px rgba(20, 35, 52, 0.06); --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.4; }
+    .wrap { max-width: 1480px; margin: 0 auto; padding: 24px 20px 40px; }
+
+    .topnav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .topnav a { padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--brand-dark); text-decoration: none; font-size: 13px; font-weight: 600; }
+    .topnav a:hover { background: #eef4fa; }
+    .topnav a.inicio { background: #0b4a79; color: #fff; border-color: #0b4a79; }
+
+    header.hero { background: linear-gradient(135deg, #0b4a79 0%, #1270b3 100%); color: #fff; border-radius: 14px; padding: 28px 28px 22px; box-shadow: var(--shadow); margin-bottom: 20px; }
+    .hero-top { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .brand-block h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: 0.5px; }
+    .brand-block h1 a { color: #fff; text-decoration: none; }
+    .brand-block .sub { margin: 0; font-size: 15px; opacity: 0.95; }
+    .brand-block .ruc { margin-top: 8px; font-size: 13px; opacity: 0.9; }
+    .contact { text-align: right; font-size: 13px; line-height: 1.7; opacity: 0.95; }
+    .contact a { color: #fff; text-decoration: underline; }
+    .hero-meta { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.25); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
+    .hero-meta h2 { margin: 0; font-size: 22px; font-weight: 600; }
+    .hero-meta .updated { font-size: 13px; opacity: 0.92; }
+    .note-bar { background: #fff9e8; border: 1px solid #f0e2b8; color: #5c4a12; padding: 12px 16px; border-radius: 8px; font-size: 13px; margin-bottom: 18px; }
+    .note-bar strong { color: #3d310b; }
+
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .chip { padding: 8px 14px; border-radius: 999px; border: 1px solid #c7d6e6; background: #fff; color: var(--brand-dark); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .chip span { color: var(--muted); font-weight: 400; }
+    .chip.activo { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .chip.activo span { color: #dbe9f6; }
+
+    .toolbar { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 16px; display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+    .field { display: flex; flex-direction: column; gap: 5px; min-width: 160px; flex: 1 1 180px; }
+    .field.search { flex: 3 1 320px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .field input, .field select { padding: 10px 12px; border: 1px solid #cfd9e5; border-radius: 7px; font-size: 14px; color: var(--ink); background: #fff; min-height: 40px; }
+    .field input:focus, .field select:focus { outline: none; border-color: #6aa7d8; box-shadow: 0 0 0 3px rgba(18, 112, 179, 0.1); }
+    .btn { padding: 10px 14px; border-radius: 7px; border: 1px solid #c7d6e6; background: #fff; color: var(--ink); font-size: 13px; cursor: pointer; min-height: 40px; white-space: nowrap; }
+    .btn:hover { background: #f6f9fc; }
+    .btn.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .btn.primary:hover { background: var(--brand-dark); }
+
+    .results-bar { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin: 10px 2px 12px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+    .results-bar .count strong { color: var(--ink); }
+
+    /* lista compacta sin fotos: una fila por producto */
+    .lista { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .fila { display: grid; grid-template-columns: 1fr auto auto; gap: 6px 18px; align-items: center; padding: 11px 16px; border-bottom: 1px solid #eef2f7; }
+    .fila:last-child { border-bottom: 0; }
+    .fila:hover { background: #fafcfe; }
+    .nombre { font-size: 14px; font-weight: 600; color: #2c3a4a; }
+    .meta { font-size: 12px; color: var(--muted); margin-top: 3px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .meta .cat { font-weight: 700; color: var(--brand); text-transform: uppercase; font-size: 11px; letter-spacing: 0.3px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #cde8d8; }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #f2dfb8; }
+    .precio { font-size: 19px; font-weight: 700; color: #0b5f3c; text-align: right; white-space: nowrap; }
+    .precio.consultar { font-size: 13px; color: var(--warn); font-weight: 600; }
+    .quiero { display: flex; align-items: center; justify-content: center; gap: 6px; background: #1faa53; color: #fff; text-decoration: none; font-weight: 600; font-size: 13px; padding: 8px 12px; border-radius: 7px; white-space: nowrap; }
+    .quiero:hover { background: #178a43; }
+    .quiero svg { width: 16px; height: 16px; fill: currentColor; }
+
+    .mas { display: flex; justify-content: center; margin: 20px 0 4px; }
+    .empty { padding: 40px 20px; text-align: center; color: var(--muted); font-size: 15px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .empty a { color: #178a43; font-weight: 600; }
+
+    footer { margin-top: 22px; padding: 16px 4px; font-size: 12px; color: #667587; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); }
+    footer a { color: var(--brand-dark); }
+    footer .libro { display: inline-flex; align-items: center; gap: 6px; color: #c8102e; font-weight: 600; text-decoration: none; border: 1px solid #e3b4bc; border-radius: 7px; padding: 4px 10px; background: #fff; }
+    footer .libro svg { width: 18px; height: 18px; }
+
+    @media (max-width: 640px) {
+      .contact { text-align: left; }
+      .wrap { padding: 14px 12px 30px; }
+      .fila { grid-template-columns: 1fr auto; }
+      .fila .quiero { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topnav" aria-label="Navegación">
+      <a class="inicio" href="https://binacorsac.com/">&larr; Inicio</a>
+      <a href="https://binacorsac.com/laptops/promociones/">Promociones</a>
+      <a href="https://binacorsac.com/laptops/">Precios de Laptops</a>
+      <a href="https://binacorsac.com/laptops/catalogo/">Catálogo por pedido</a>
+    </nav>
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand-block">
+          <h1><a href="https://binacorsac.com/" title="Ir a la página de inicio">BINACOR</a></h1>
+          <p class="sub">Binary Corporation S.A.C.</p>
+          <p class="ruc">RUC 20555780525</p>
+        </div>
+        <div class="contact">
+          <div>WhatsApp: 998 370 501 &middot; 923 012 612</div>
+          <div>Email: <a href="mailto:ventas@binacorsac.com">ventas@binacorsac.com</a></div>
+          <div>Web: <a href="https://binacorsac.com/" target="_blank" rel="noopener">https://binacorsac.com/</a></div>
+          <div>Av. Bolivia 148, tienda 619, Pje. H, Primer Piso &ndash; Cercado de Lima</div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <h2>Suministros de impresora</h2>
+        <div class="updated">Lista actualizada al 04/12/2026</div>
+      </div>
+    </header>
+
+    <div class="note-bar">
+      <strong>Tintas, tóner, cintas, repuestos y accesorios de impresora.</strong> Precios en soles (S/), IGV incluido, sujetos a confirmación de stock al momento del pedido. Escríbanos por WhatsApp antes de pagar.
+      &nbsp;|&nbsp; Pague con transferencia, depósito o tarjeta Visa (recargo de 5%). <a href="https://binacorsac.com/#pagos">Ver medios de pago</a>
+    </div>
+
+    <div class="chips" id="chips"></div>
+
+    <div class="toolbar">
+      <div class="field search">
+        <label for="q">Buscar (código del suministro o modelo de su impresora)</label>
+        <input id="q" type="search" placeholder="Ej: tinta 664, tn-3609, toner xerox b400, cinta tze 12mm, l3110…" />
+      </div>
+      <div class="field">
+        <label for="marca">Marca</label>
+        <select id="marca"><option value="">Todas las marcas</option></select>
+      </div>
+      <div class="field">
+        <label for="sort">Ordenar por</label>
+        <select id="sort">
+          <option value="rel">Más relevantes</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+          <option value="name">Nombre (A-Z)</option>
+        </select>
+      </div>
+      <div class="field" style="flex:0 0 auto;min-width:0">
+        <button class="btn" id="clearBtn" type="button">Limpiar</button>
+      </div>
+    </div>
+
+    <div class="results-bar">
+      <div class="count"><strong id="resultCount">0</strong> productos encontrados<span id="parecidos"></span></div>
+      <div>Moneda: Soles (PEN) &middot; IGV incluido</div>
+    </div>
+
+    <div class="lista" id="grid"></div>
+    <div class="mas" id="masBox" style="display:none;"><button class="btn primary" id="masBtn" type="button">Ver más productos</button></div>
+    <div id="empty" class="empty" style="display:none;"></div>
+
+    <footer>
+      <div>
+        BINACOR - Binary Corporation S.A.C. &middot; RUC 20555780525 &middot; Av. Bolivia 148, tienda 619, Pje. H, Primer Piso &ndash; Cercado de Lima<br />
+        Precio y stock sujetos a confirmación al momento del pedido.
+      </div>
+      <div><a href="https://binacorsac.com/">binacorsac.com</a> &middot; <a href="https://binacorsac.com/laptops/promociones/">Promociones</a> &middot; <a href="https://binacorsac.com/laptops/">Precios de Laptops</a> &middot; <a href="https://binacorsac.com/laptops/catalogo/">Catálogo por pedido</a></div>
+      <a class="libro" href="https://binacorsac.com/libro-reclamaciones.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/><path d="M9 7h7M9 10.5h5"/></svg>Libro de Reclamaciones</a>
+    </footer>
+  </div>
+
+  <script>
+    // Generado por Suministros\publicar_suministros.py (n nombre, c categoría, m marca, p precio S/ o null = a consultar, u pocas unidades)
+    const PRODUCTS = [{"n":"BATERIA BROTHER PABU001 QL810W/QL820NWB","c":"Accesorios de impresora","m":"BROTHER","p":null,"u":true},{"n":"MEMORIA LEXMARK 57X0204, DDR3 SDRAM DE 4GB","c":"Accesorios de impresora","m":"LEXMARK","p":1000.9,"u":false},{"n":"DUAL BAND WIRELESS KIT P/N 497K24370 B81XX","c":"Accesorios de impresora","m":"XEROX","p":null,"u":true},{"n":"KIT DE INICIALIZACION XEROX 8NA","c":"Accesorios de impresora","m":"XEROX","p":1060.9,"u":true},{"n":"KIT DE INICIALIZACION XEROX 9NA","c":"Accesorios de impresora","m":"XEROX","p":1865.9,"u":true},{"n":"KIT DOCUMENTACION 650S42586","c":"Accesorios de impresora","m":"XEROX","p":58.9,"u":true},{"n":"BROTHER HSE211E 5.2MM X 1.5M","c":"Cintas y etiquetas","m":"BROTHER","p":147.9,"u":true},{"n":"BROTHER HSE651E 21MM X 1.5M","c":"Cintas y etiquetas","m":"BROTHER","p":206.9,"u":false},{"n":"CINTA BROTHER HSE621E 9MM X 1.5M","c":"Cintas y etiquetas","m":"BROTHER","p":159.9,"u":false},{"n":"CINTA BROTHER STE151 CINTA NO ADHESIVA TERMICA 3MTS. PARA P-TOUCH","c":"Cintas y etiquetas","m":"BROTHER","p":81.9,"u":true},{"n":"CINTA BROTHER TZE-541 BLACK ON BLUE 18MM(3/4\")","c":"Cintas y etiquetas","m":"BROTHER","p":null,"u":true},{"n":"CINTA BROTHER TZE-S621 BLACK ON YELLOW 3/8\"","c":"Cintas y etiquetas","m":"BROTHER","p":null,"u":false},{"n":"CINTA BROTHER TZE111 BLACK ON TRANSP. (6MM)","c":"Cintas y etiquetas","m":"BROTHER","p":43.9,"u":false},{"n":"CINTA BROTHER TZE121 BLACK ON TRANSP. 3/8\" (9MM)","c":"Cintas y etiquetas","m":"BROTHER","p":50.9,"u":false},{"n":"CINTA BROTHER TZE141 BLACK ON CLEAR 3/4\" (18MM)","c":"Cintas y etiquetas","m":"BROTHER","p":67.9,"u":true},{"n":"CINTA BROTHER TZE231 BLACK ON WHITE 1/2\" (12MM)","c":"Cintas y etiquetas","m":"BROTHER","p":57.9,"u":false},{"n":"CINTA BROTHER TZE241 BLACK ON WHITE 3/4\" X 8 MTS (18MM)","c":"Cintas y etiquetas","m":"BROTHER","p":67.9,"u":false},{"n":"CINTA BROTHER TZE242 RED ON WHITE (24MM)","c":"Cintas y etiquetas","m":"BROTHER","p":71.9,"u":false},{"n":"CINTA BROTHER TZE251 BLACK ON WHITE 1\" (24MM)","c":"Cintas y etiquetas","m":"BROTHER","p":88.9,"u":true},{"n":"CINTA BROTHER TZE251G BLACK ON WHITE 1\" (24MM)","c":"Cintas y etiquetas","m":"BROTHER","p":88.9,"u":true},{"n":"CINTA BROTHER TZE252 RED ON WHITE 1\" (24MM)","c":"Cintas y etiquetas","m":"BROTHER","p":82.9,"u":false},{"n":"CINTA BROTHER TZE252G RED ON WHITE 1\" (24MM)","c":"Cintas y etiquetas","m":"BROTHER","p":97.9,"u":false},{"n":"CINTA BROTHER TZE261 BLACK ON WHITE 1.5\" (36MM)","c":"Cintas y etiquetas","m":"BROTHER","p":108.9,"u":true},{"n":"CINTA BROTHER TZE421 BLACK ON RED 9MM (3/8\")","c":"Cintas y etiquetas","m":"BROTHER","p":46.9,"u":false},{"n":"CINTA BROTHER TZE441 BLACK ON RED 18MM (3/4\")","c":"Cintas y etiquetas","m":"BROTHER","p":67.9,"u":false},{"n":"CINTA BROTHER TZE541 BLACK ON BLUE 18MM(3/4\")","c":"Cintas y etiquetas","m":"BROTHER","p":67.9,"u":false},{"n":"CINTA BROTHER TZE545 WHITE ON BLUE 3/4\" (18MM)","c":"Cintas y etiquetas","m":"BROTHER","p":86.9,"u":false},{"n":"CINTA BROTHER TZE631 BLACK ON YELLOW 1/2\" (12MM)","c":"Cintas y etiquetas","m":"BROTHER","p":57.9,"u":true},{"n":"CINTA BROTHER TZE651 BLACK ON YELLOW 1\" (24MM)","c":"Cintas y etiquetas","m":"BROTHER","p":88.9,"u":false},{"n":"CINTA BROTHER TZE661 BLACK ON YELLOW 1.5\" (36MM)","c":"Cintas y etiquetas","m":"BROTHER","p":108.9,"u":false},{"n":"CINTA BROTHER TZEB41G BLACK ON FLUORESCENT ORANGE 0.7\" (18MM)","c":"Cintas y etiquetas","m":"BROTHER","p":108.9,"u":true},{"n":"CINTA BROTHER TZEB51G BLACK ON FLUORESCENT ORANGE 1\" (24MM)","c":"Cintas y etiquetas","m":"BROTHER","p":null,"u":false},{"n":"CINTA BROTHER TZEFA3 1/2\" NAVY BLUE ON WHITE 9.8FT","c":"Cintas y etiquetas","m":"BROTHER","p":108.9,"u":false},{"n":"CINTA BROTHER TZEFX231 12 MM X 8M BLACK ON WHITE INDUSTRIAL","c":"Cintas y etiquetas","m":"BROTHER","p":null,"u":false},{"n":"CINTA BROTHER TZEFX241 NEGRA SOBRE FONDO BLANCO(18MM)","c":"Cintas y etiquetas","m":"BROTHER","p":null,"u":false},{"n":"CINTA BROTHER TZEFX251 NEGRA SOBRE FONDO BLANCO","c":"Cintas y etiquetas","m":"BROTHER","p":85.9,"u":false},{"n":"CINTA BROTHER TZEFX631 BLACK ON YELLOW 1/2\"","c":"Cintas y etiquetas","m":"BROTHER","p":71.9,"u":false},{"n":"CINTA BROTHER TZES621 BLACK ON YELLOW 3/8\"","c":"Cintas y etiquetas","m":"BROTHER","p":62.9,"u":true},{"n":"CINTA BROTHER TZES941 BLACK ON MATE SILVER 3/4\" (18 MM)","c":"Cintas y etiquetas","m":"BROTHER","p":159.9,"u":true},{"n":"CINTA BROTHER TZES951 BLACK ON MATE SILVER 1\" (24 MM)","c":"Cintas y etiquetas","m":"BROTHER","p":102.9,"u":false},{"n":"ETIQUETA AUTOADHESIVA DE PAPEL BROTHER DK1203 (300 LABELS)","c":"Cintas y etiquetas","m":"BROTHER","p":47.9,"u":false},{"n":"ETIQUETA AUTOADHESIVA DE PAPEL BROTHER DK1208 (400 LABELS)","c":"Cintas y etiquetas","m":"BROTHER","p":83.9,"u":false},{"n":"ETIQUETA AUTOADHESIVA DE PAPEL BROTHER DK2205 2-3/7\"","c":"Cintas y etiquetas","m":"BROTHER","p":83.9,"u":false},{"n":"ETIQUETA AUTOADHESIVA DE PAPEL BROTHER DK2210 1-1/7\"","c":"Cintas y etiquetas","m":"BROTHER","p":61.9,"u":false},{"n":"ETIQUETA AUTOADHESIVAS DE PAPEL BROTHER DK2251 FONDO BLANCO LETRA ROJO/NEGRO 62M","c":"Cintas y etiquetas","m":"BROTHER","p":129.9,"u":false},{"n":"CINTA EPSON ERC-31B TM-930II / 950 / H5000II","c":"Cintas y etiquetas","m":"EPSON","p":19.9,"u":false},{"n":"CINTA EPSON S015329 FX890","c":"Cintas y etiquetas","m":"EPSON","p":31.9,"u":false},{"n":"CINTA EPSON S015335 FX2190/LQ2090","c":"Cintas y etiquetas","m":"EPSON","p":116.9,"u":false},{"n":"CINTA EPSON S015337 LQ590","c":"Cintas y etiquetas","m":"EPSON","p":51.9,"u":false},{"n":"CINTA EPSON S015384 DFX9000","c":"Cintas y etiquetas","m":"EPSON","p":112.9,"u":false},{"n":"CINTA EPSON S015631 PARA LX-350 EDG","c":"Cintas y etiquetas","m":"EPSON","p":20.9,"u":false},{"n":"ESCANER BROTHER ADS-1300","c":"Impresoras y escáneres","m":"BROTHER","p":null,"u":false},{"n":"ESCANER BROTHER ADS-4300N","c":"Impresoras y escáneres","m":"BROTHER","p":null,"u":false},{"n":"ESCANER BROTHER ADS4900W 120PPM ADF","c":"Impresoras y escáneres","m":"BROTHER","p":null,"u":false},{"n":"ETIQUETADORA BROTHER QL810W","c":"Impresoras y escáneres","m":"BROTHER","p":798.9,"u":true},{"n":"ETIQUETADORA BROTHER QL820NWB","c":"Impresoras y escáneres","m":"BROTHER","p":null,"u":false},{"n":"IMP. MULTIFUNCIONAL DE TINTA BROTHER DCP-T230","c":"Impresoras y escáneres","m":"BROTHER","p":550.9,"u":true},{"n":"IMP. MULTIFUNCIONAL LASER BROTHER MFC-L5915DW","c":"Impresoras y escáneres","m":"BROTHER","p":null,"u":false},{"n":"IMPRESORA LASER BROTHER HL1212W","c":"Impresoras y escáneres","m":"BROTHER","p":363.9,"u":false},{"n":"IMPRESORA LASER BROTHER HLL5210DN","c":"Impresoras y escáneres","m":"BROTHER","p":null,"u":false},{"n":"IMPRESORA LASER BROTHER HLL6415DW MONOCROMATICA","c":"Impresoras y escáneres","m":"BROTHER","p":null,"u":false},{"n":"MINI PLOTTER BROTHER SCANNCUT SDX225PE","c":"Impresoras y escáneres","m":"BROTHER","p":1942.9,"u":false},{"n":"MULTIFUNCIONAL LASER BROTHER DCPL2540DW","c":"Impresoras y escáneres","m":"BROTHER","p":1092.9,"u":false},{"n":"MULTIFUNCIONAL LASER BROTHER DCPL5660DN 48PPM","c":"Impresoras y escáneres","m":"BROTHER","p":null,"u":false},{"n":"MULTIFUNCIONAL LASER BROTHER MFCL6915DW","c":"Impresoras y escáneres","m":"BROTHER","p":null,"u":true},{"n":"MULTIFUNCIONAL LASER COLOR BROTHER MFCL8970CDW","c":"Impresoras y escáneres","m":"BROTHER","p":null,"u":false},{"n":"ROTULADOR BROTHER PT-E560BT","c":"Impresoras y escáneres","m":"BROTHER","p":1244.9,"u":true},{"n":"ROTULADOR BROTHER PT-E560BTVP","c":"Impresoras y escáneres","m":"BROTHER","p":1244.9,"u":false},{"n":"IMPRESORAS MULTIFUNCIONAL ECOTANK C11CL62303 L3352","c":"Impresoras y escáneres","m":"EPSON","p":874.9,"u":false},{"n":"HP INK ADVANTAGE 2975 AJ4Y5A#AKY","c":"Impresoras y escáneres","m":"HP","p":365.9,"u":false},{"n":"HP OFFICEJET PRO 9730 537P5C","c":"Impresoras y escáneres","m":"HP","p":1921.9,"u":true},{"n":"HP SMART TANK 580","c":"Impresoras y escáneres","m":"HP","p":711.9,"u":false},{"n":"HP SMART TANK 720","c":"Impresoras y escáneres","m":"HP","p":981.9,"u":false},{"n":"HP SMART TANK 750","c":"Impresoras y escáneres","m":"HP","p":1359.9,"u":false},{"n":"NEW HP SMART TANK 530 ADF","c":"Impresoras y escáneres","m":"HP","p":944.9,"u":false},{"n":"IMP. MULTIFUNCIONAL LASER LEXMARK MS331DN (29S0002)","c":"Impresoras y escáneres","m":"LEXMARK","p":888.9,"u":false},{"n":"IMP. MULTIFUNCIONAL LASER MONO LEXMARK MX532ADWE (38S0822)","c":"Impresoras y escáneres","m":"LEXMARK","p":4424.9,"u":false},{"n":"IMP. MULTIFUNCIONAL LEXMARK MS632DWE (38S0502)","c":"Impresoras y escáneres","m":"LEXMARK","p":2936.9,"u":true},{"n":"IMPRESORA TERMICA MPQ 812-UL 80MM, CORTADOR AUTOMATICO, USB+LAN, 260MM/S","c":"Impresoras y escáneres","m":"MPQ","p":165.9,"u":false},{"n":"IMPRESORA MULTIF.XEROX C7130V_S A3 COLOR ( 02 BANDEJA 520H HOJAS)","c":"Impresoras y escáneres","m":"XEROX","p":14228.9,"u":true},{"n":"IMPRESORA MULTIFUNC. XEROX C7125V_S A3 COLOR (I 2 BANDEJAS 520 H)","c":"Impresoras y escáneres","m":"XEROX","p":12982.9,"u":true},{"n":"IMPRESORA MULTIFUNCIONAL XEROX B315V_DNI","c":"Impresoras y escáneres","m":"XEROX","p":1487.9,"u":false},{"n":"IMPRESORA MULTIFUNCIONAL XEROX B415","c":"Impresoras y escáneres","m":"XEROX","p":2549.9,"u":false},{"n":"IMPRESORA MULTIFUNCIONAL XEROX B625V_DN","c":"Impresoras y escáneres","m":"XEROX","p":5666.9,"u":true},{"n":"IMPRESORA MULTIFUNCIONAL XEROX B8245V_F _3 MONO A3 3 AÑOS DE GARANTIA","c":"Impresoras y escáneres","m":"XEROX","p":22511.9,"u":true},{"n":"IMPRESORA XEROX C325V_DN","c":"Impresoras y escáneres","m":"XEROX","p":2334.9,"u":true},{"n":"IMPRESORA XEROX C415V_DN","c":"Impresoras y escáneres","m":"XEROX","p":4336.9,"u":false},{"n":"IMPRESORA XEROX VERSALINK B235V_DNI","c":"Impresoras y escáneres","m":"XEROX","p":969.9,"u":false},{"n":"CAJA ROLLO PAPEL TÉRMICO X 60UND ROLLOS 80MMX60MTS 48G SAT C60 ON","c":"Papel","m":"SAT","p":292.9,"u":false},{"n":"TAMBOR BROTHER DR2340 PARA HLL2360DW / DCPL2540DW / MFCL2700DW","c":"Repuestos y mantenimiento","m":"BROTHER","p":440.9,"u":true},{"n":"TAMBOR BROTHER DR3609 HLL5210DN/HLL6415DW/DCPL5660DN/MFCL6915DW","c":"Repuestos y mantenimiento","m":"BROTHER","p":null,"u":false},{"n":"TAMBOR BROTHER DR860 (MFC-L2880DW) 15K","c":"Repuestos y mantenimiento","m":"BROTHER","p":null,"u":true},{"n":"CAJA DE MANTENIMIENTO EPSON T671200 WF-6090","c":"Repuestos y mantenimiento","m":"EPSON","p":108.9,"u":false},{"n":"CAJA DE MANTENIMIENTO EPSON T671600","c":"Repuestos y mantenimiento","m":"EPSON","p":74.9,"u":false},{"n":"MAINTENANCE TANK EPSON T619300 T5070","c":"Repuestos y mantenimiento","m":"EPSON","p":296.9,"u":false},{"n":"TANQUE DE MANT. EPSON C12C938211 WF C5XX0/M5X99","c":"Repuestos y mantenimiento","m":"EPSON","p":84.9,"u":false},{"n":"TANQUE MANT. EPSON C33S021501 C6000/C6500","c":"Repuestos y mantenimiento","m":"EPSON","p":115.9,"u":false},{"n":"TANQUE MANT. EPSON C33S021601 C4000","c":"Repuestos y mantenimiento","m":"EPSON","p":121.9,"u":true},{"n":"CABEZAL HP 498N0A (739) REPLACEMENT KIT","c":"Repuestos y mantenimiento","m":"HP","p":1838.9,"u":true},{"n":"CABEZAL HP C1Q10A (711) DGJ T120/T520","c":"Repuestos y mantenimiento","m":"HP","p":1308.9,"u":false},{"n":"CABEZAL HP CH648A (761) MTE BLACK/MTE BK","c":"Repuestos y mantenimiento","m":"HP","p":1082.9,"u":true},{"n":"CABEZAL HP P2V97A (774) MTTE BLACK / CHROM RED Z6810","c":"Repuestos y mantenimiento","m":"HP","p":1228.9,"u":true},{"n":"FOTOCONDUCTOR LEXMARK 54G0P00 (MS911, MX910, MX911, MX912)","c":"Repuestos y mantenimiento","m":"LEXMARK","p":307.9,"u":true},{"n":"CLEANING BLADE RICOH AD041161","c":"Repuestos y mantenimiento","m":"RICOH","p":49.9,"u":true},{"n":"DEVELOPER BLACK RICOH D1979641","c":"Repuestos y mantenimiento","m":"RICOH","p":191.9,"u":true},{"n":"DEVELOPER UNIT D8693021 PARA MP 5054 5055","c":"Repuestos y mantenimiento","m":"RICOH","p":null,"u":true},{"n":"DEVELOPMENT UNIT RICOH D2443021 CYAN","c":"Repuestos y mantenimiento","m":"RICOH","p":461.9,"u":true},{"n":"DEVELOPMENT UNIT RICOH D2443022 MAGENTA","c":"Repuestos y mantenimiento","m":"RICOH","p":461.9,"u":true},{"n":"DEVELOPMENT UNIT RICOH D2443023 YELLOW","c":"Repuestos y mantenimiento","m":"RICOH","p":461.9,"u":true},{"n":"FOTOCONDUCTOR RICOH D2442209","c":"Repuestos y mantenimiento","m":"RICOH","p":543.9,"u":false},{"n":"PHOTOCONDUCTOR UNIT RICOH D1272110 PARA MP301","c":"Repuestos y mantenimiento","m":"RICOH","p":675.9,"u":false},{"n":"PRESSURE ROLLER RICOH AE020220 PARA PRO 8100","c":"Repuestos y mantenimiento","m":"RICOH","p":727.9,"u":true},{"n":"2ND RODILLO TRANSFER XEROX 008R13064 200K C8030 / C8035 / C8045 / C8055 C8070","c":"Repuestos y mantenimiento","m":"XEROX","p":1785.9,"u":true},{"n":"BLACK IMAGING KIT 013R00700 (125K) PARA C410/C415","c":"Repuestos y mantenimiento","m":"XEROX","p":1439.9,"u":false},{"n":"CARTUCHO DE DESPERDICIO 008R13021 30K WC7132 / WC 7232 / 7242","c":"Repuestos y mantenimiento","m":"XEROX","p":335.9,"u":false},{"n":"COLOR IMAGING KIT 013R00701 (125K) VERSALINK C410 / C415","c":"Repuestos y mantenimiento","m":"XEROX","p":2157.9,"u":false},{"n":"DRUM CMYK XEROX 013R00688 / C7120 / C7125 / C7130 109K NEGRO / 87K CMY","c":"Repuestos y mantenimiento","m":"XEROX","p":1204.9,"u":false},{"n":"DRUM XEROX 013R00662 C8030 / C8035 / C8045 / C8055 / C8070 125K PAG","c":"Repuestos y mantenimiento","m":"XEROX","p":2474.9,"u":false},{"n":"DRUM XEROX 013R00675 ALTALINK B8045/ B8055 / B8065/ B8075 / B8090 200K","c":"Repuestos y mantenimiento","m":"XEROX","p":1444.9,"u":false},{"n":"DRUM XEROX 013R00686 ALTALINK B8100 198K","c":"Repuestos y mantenimiento","m":"XEROX","p":965.9,"u":false},{"n":"DRUM XEROX 013R00687 B7125 / B7130 / B7135 80K","c":"Repuestos y mantenimiento","m":"XEROX","p":1124.9,"u":false},{"n":"DRUM XEROX 013R00691 12K B230/B235","c":"Repuestos y mantenimiento","m":"XEROX","p":405.9,"u":false},{"n":"DRUM XEROX 101R00474 WORKCENTRE 3225 10K","c":"Repuestos y mantenimiento","m":"XEROX","p":362.9,"u":false},{"n":"DRUM XEROX 113R00779 B7025 / B7030 / B7035 80K","c":"Repuestos y mantenimiento","m":"XEROX","p":1287.9,"u":false},{"n":"FUSOR 115R00161 (225K) VERSALINK B620 / B625","c":"Repuestos y mantenimiento","m":"XEROX","p":2405.9,"u":false},{"n":"FUSOR 220V XEROX 115R00089 C400 / C405 100K","c":"Repuestos y mantenimiento","m":"XEROX","p":1524.9,"u":true},{"n":"FUSOR XEROX 115R00115 100K VERSALINK B70XX / B71XX / C70XX / C71XX","c":"Repuestos y mantenimiento","m":"XEROX","p":1529.9,"u":false},{"n":"FUSOR XEROX 115R00119 110V PARA B400/B405","c":"Repuestos y mantenimiento","m":"XEROX","p":1227.9,"u":true},{"n":"FUSOR XEROX 115R00120 PARA B400/B405","c":"Repuestos y mantenimiento","m":"XEROX","p":1872.9,"u":false},{"n":"FUSOR XEROX 115R00140 VERSALINK B600","c":"Repuestos y mantenimiento","m":"XEROX","p":2474.9,"u":false},{"n":"IMAGING KIT XEROX 013R00699","c":"Repuestos y mantenimiento","m":"XEROX","p":940.9,"u":false},{"n":"IMAGING KIT XEROX 013R00702 B410/B415 IMAGING KIT (75K)","c":"Repuestos y mantenimiento","m":"XEROX","p":439.9,"u":true},{"n":"KIT DE MANTENIMIENTO XEROX 116R00039","c":"Repuestos y mantenimiento","m":"XEROX","p":658.9,"u":false},{"n":"KIT MANT XEROX 108R01492 C500 C505 C600 C605","c":"Repuestos y mantenimiento","m":"XEROX","p":1750.9,"u":true},{"n":"KIT UNIDAD IMAGEN XEROX 116R00003","c":"Repuestos y mantenimiento","m":"XEROX","p":80.9,"u":false},{"n":"LIMPIADOR B. TRANSFERENCIA 200K 115R00127 VERSALINK C7020 / C7025 / C7030","c":"Repuestos y mantenimiento","m":"XEROX","p":1969.9,"u":false},{"n":"RODILLO DE TRANSFERENCIA XEROX 115R00126 VERSALINK C70XX","c":"Repuestos y mantenimiento","m":"XEROX","p":232.9,"u":false},{"n":"SECOND BLAS TRANSFER ROLL XEROX 008R08104","c":"Repuestos y mantenimiento","m":"XEROX","p":148.9,"u":false},{"n":"TAMBOR NEGRO XEROX 013R00591 5325 / 5330 / 5335 96K PAG","c":"Repuestos y mantenimiento","m":"XEROX","p":1627.9,"u":true},{"n":"TAMBOR XEROX 101R00554 B400/B405","c":"Repuestos y mantenimiento","m":"XEROX","p":389.9,"u":false},{"n":"TAMBOR XEROX 101R00664","c":"Repuestos y mantenimiento","m":"XEROX","p":316.9,"u":false},{"n":"TAMBOR XEROX 113R00773 PARA WC 3610 / 3615","c":"Repuestos y mantenimiento","m":"XEROX","p":505.9,"u":false},{"n":"TRANSFER BELT CLEANER XEROX 001R00623","c":"Repuestos y mantenimiento","m":"XEROX","p":365.9,"u":false},{"n":"TRANSFER UNIT KIT XEROX 108R01122 PARA PHASER 6600 / WC 6605 (100,000 PAG)","c":"Repuestos y mantenimiento","m":"XEROX","p":1759.9,"u":true},{"n":"UNIDAD IMAGEN XEROX 108R01121 PARA PHASER 6600 / WC 6605","c":"Repuestos y mantenimiento","m":"XEROX","p":1982.9,"u":true},{"n":"WASTE TONER BOTTLE (30K) 008R13325 - C415","c":"Repuestos y mantenimiento","m":"XEROX","p":158.9,"u":false},{"n":"WASTE TONER XEROX 008R08101 LOW/MID","c":"Repuestos y mantenimiento","m":"XEROX","p":353.9,"u":false},{"n":"WASTE TONER XEROX 008R08102","c":"Repuestos y mantenimiento","m":"XEROX","p":353.9,"u":false},{"n":"WASTE TONER XEROX 008R13334 C625","c":"Repuestos y mantenimiento","m":"XEROX","p":246.9,"u":false},{"n":"WASTE TONER XEROX CONTAINER 008R13061 PARA WC 7428 / 7435 / 7445","c":"Repuestos y mantenimiento","m":"XEROX","p":234.9,"u":false},{"n":"XEROX 479N05685","c":"Repuestos y mantenimiento","m":"XEROX","p":986.9,"u":true},{"n":"CARTUCHO DE TINTA SUBLIMACIÓN CYAN (SP01CS)","c":"Tintas","m":"BROTHER","p":64.9,"u":true},{"n":"CARTUCHO DE TINTA SUBLIMACIÓN MAGENTA(SP01MS)","c":"Tintas","m":"BROTHER","p":64.9,"u":true},{"n":"CARTUCHO DE TINTA SUBLIMACIÓN YELLOW (SP01YS)","c":"Tintas","m":"BROTHER","p":64.9,"u":true},{"n":"PACK 3 TINTAS BROTHER BT50013PK COLOR","c":"Tintas","m":"BROTHER","p":103.9,"u":false},{"n":"PACK 3 TINTAS BROTHER BTD100CL3PK COLOR","c":"Tintas","m":"BROTHER","p":103.9,"u":false},{"n":"TINTA BROTHER BT5001C CIAN DCP-T300W/500W/700W","c":"Tintas","m":"BROTHER","p":44.9,"u":false},{"n":"TINTA BROTHER BT5001M MAGENTA DCP-T300W/500W/700W","c":"Tintas","m":"BROTHER","p":44.9,"u":false},{"n":"TINTA BROTHER BT5001Y YELLOW DCP-T300W/500W/700W","c":"Tintas","m":"BROTHER","p":44.9,"u":false},{"n":"TINTA BROTHER BTD100BK BLACK DCP-T230/430W/436W","c":"Tintas","m":"BROTHER","p":44.9,"u":false},{"n":"TINTA BROTHER BTD100M MAGENTA DCP-T230/430W/436W - PORTAFOLIO NUEVO","c":"Tintas","m":"BROTHER","p":44.9,"u":true},{"n":"TINTA BROTHER BTD60BK BLACK DCP-T310/510W/710W","c":"Tintas","m":"BROTHER","p":44.9,"u":false},{"n":"TINTA BROTHER LC3017Y YELLOW MFCJ5330DW 550 PGS","c":"Tintas","m":"BROTHER","p":50.9,"u":true},{"n":"TINTA BROTHER LC79M MFC-J6710 MAGENTA 2400PG","c":"Tintas","m":"BROTHER","p":104.9,"u":false},{"n":"TINTA CANON CL-141 XL COLOR 15ML MG 2110/3110/4110","c":"Tintas","m":"CANON","p":235.9,"u":true},{"n":"TINTA CANON CL-211 9ML MP250 IP2700 COLOR","c":"Tintas","m":"CANON","p":120.9,"u":false},{"n":"TINTA CANON CLI-36 COLOR PARA IP-100","c":"Tintas","m":"CANON","p":92.9,"u":true},{"n":"TINTA CANON GI-10 PGBK BLACK","c":"Tintas","m":"CANON","p":49.9,"u":false},{"n":"TINTA CANON GI-10C CIAN","c":"Tintas","m":"CANON","p":45.9,"u":false},{"n":"TINTA CANON GI-10M MAGENTA","c":"Tintas","m":"CANON","p":45.9,"u":false},{"n":"TINTA CANON GI-10Y YELLOW","c":"Tintas","m":"CANON","p":45.9,"u":false},{"n":"TINTA CANON GI-11 PGBK BLACK","c":"Tintas","m":"CANON","p":47.9,"u":false},{"n":"TINTA CANON GI-13 R RED","c":"Tintas","m":"CANON","p":68.9,"u":false},{"n":"TINTA CANON GI-16 BK BLACK","c":"Tintas","m":"CANON","p":116.9,"u":false},{"n":"TINTA CANON GI-16 C CIAN","c":"Tintas","m":"CANON","p":92.9,"u":false},{"n":"TINTA CANON GI-16 Y YELLOW","c":"Tintas","m":"CANON","p":92.9,"u":false},{"n":"TINTA CANON GI-190C CIAN","c":"Tintas","m":"CANON","p":38.9,"u":false},{"n":"TINTA CANON PFI-050 Y","c":"Tintas","m":"CANON","p":287.9,"u":true},{"n":"TINTA CANON PG-210 9ML MP250 IP2700 NEGRO","c":"Tintas","m":"CANON","p":93.9,"u":false},{"n":"TINTA CANON PG-44XL NEGRO 15ML PIXMA E401 /E461","c":"Tintas","m":"CANON","p":78.9,"u":false},{"n":"BOLSA DE TINTA T01D100 NEGRO","c":"Tintas","m":"EPSON","p":721.9,"u":true},{"n":"BOLSA DE TINTA T01D300 MAGENTA","c":"Tintas","m":"EPSON","p":561.9,"u":false},{"n":"BOLSA DE TINTA T01D400 YELLOW","c":"Tintas","m":"EPSON","p":561.9,"u":true},{"n":"BOTELLA EPSON T554120-AL NEGRO PIGMENTADO L8160","c":"Tintas","m":"EPSON","p":80.9,"u":false},{"n":"BOTELLA EPSON T555120-AL NEGRO FOTO L8160","c":"Tintas","m":"EPSON","p":80.9,"u":false},{"n":"BOTELLA EPSON T555220-AL CIAN L8160","c":"Tintas","m":"EPSON","p":80.9,"u":false},{"n":"BOTELLA EPSON T555320-AL MAGENTA L8160","c":"Tintas","m":"EPSON","p":80.9,"u":false},{"n":"BOTELLA EPSON T555420-AL AMARILLO L8160","c":"Tintas","m":"EPSON","p":80.9,"u":false},{"n":"BOTELLA EPSON T555520-AL GRIS L8160","c":"Tintas","m":"EPSON","p":80.9,"u":false},{"n":"BOTELLA EPSON T673120-AL NEGRO L800","c":"Tintas","m":"EPSON","p":49.9,"u":false},{"n":"BOTELLA EPSON T673220-AL CIAN L800","c":"Tintas","m":"EPSON","p":49.9,"u":false},{"n":"BOTELLA EPSON T673320-AL MAGENTA L800","c":"Tintas","m":"EPSON","p":49.9,"u":false},{"n":"BOTELLA EPSON T673420-AL YELLOW L800","c":"Tintas","m":"EPSON","p":49.9,"u":false},{"n":"BOTELLA EPSON T673520-AL LIGHT CIAN L800","c":"Tintas","m":"EPSON","p":49.9,"u":false},{"n":"BOTELLA EPSON T673620-AL LIGHT MAGENTA L800","c":"Tintas","m":"EPSON","p":49.9,"u":false},{"n":"BOTELLA EPSON T774120-AL NEGRO","c":"Tintas","m":"EPSON","p":85.9,"u":false},{"n":"BOTELLA TINTA EPSON T49H100 NEGRO","c":"Tintas","m":"EPSON","p":109.9,"u":false},{"n":"BOTELLA TINTA EPSON T49H200 CIAN","c":"Tintas","m":"EPSON","p":109.9,"u":false},{"n":"BOTELLA TINTA EPSON T49H300 MAGENTA","c":"Tintas","m":"EPSON","p":109.9,"u":false},{"n":"BOTELLA TINTA EPSON T49H400 YELLOW","c":"Tintas","m":"EPSON","p":109.9,"u":false},{"n":"BOTELLA TINTA EPSON T504120-AL NEGRO","c":"Tintas","m":"EPSON","p":40.9,"u":false},{"n":"BOTELLA TINTA EPSON T504220-AL CIAN","c":"Tintas","m":"EPSON","p":37.9,"u":false},{"n":"BOTELLA TINTA EPSON T504320-AL MAGENTA","c":"Tintas","m":"EPSON","p":37.9,"u":false},{"n":"BOTELLA TINTA EPSON T504420-AL YELLOW","c":"Tintas","m":"EPSON","p":37.9,"u":false},{"n":"BOTELLA TINTA EPSON T534120-AL LARGE MONO BLACK","c":"Tintas","m":"EPSON","p":85.9,"u":false},{"n":"BOTELLA TINTA EPSON T544120-AL NEGRO PARA L3110","c":"Tintas","m":"EPSON","p":37.9,"u":false},{"n":"BOTELLA TINTA EPSON T544220-AL CIAN PARA L3110","c":"Tintas","m":"EPSON","p":37.9,"u":false},{"n":"BOTELLA TINTA EPSON T544320-AL MAGENTA PARA L3110","c":"Tintas","m":"EPSON","p":37.9,"u":false},{"n":"BOTELLA TINTA EPSON T544420-AL YELLOW PARA L3110","c":"Tintas","m":"EPSON","p":37.9,"u":false},{"n":"BOTELLA TINTA EPSON T664120-AL NEGRO PARA L200","c":"Tintas","m":"EPSON","p":37.9,"u":false},{"n":"BOTELLA TINTA EPSON T664220-AL CIAN PARA L200","c":"Tintas","m":"EPSON","p":37.9,"u":false},{"n":"BOTELLA TINTA EPSON T664320-AL MAGENTA PARA L200","c":"Tintas","m":"EPSON","p":37.9,"u":false},{"n":"BOTELLA TINTA EPSON T664420-AL YELLOW PARA L200","c":"Tintas","m":"EPSON","p":37.9,"u":false},{"n":"TINTA EPSON C13S020688 CYAN PARA PP 100","c":"Tintas","m":"EPSON","p":151.9,"u":true},{"n":"TINTA EPSON C13S020689 LT.CYAN PARA PP 100","c":"Tintas","m":"EPSON","p":151.9,"u":true},{"n":"TINTA EPSON C13S020690 LT.MAGENTA PP 100","c":"Tintas","m":"EPSON","p":151.9,"u":true},{"n":"TINTA EPSON C13S020691 MAGENTA PP 100","c":"Tintas","m":"EPSON","p":151.9,"u":true},{"n":"TINTA EPSON C13S020692 YELLOW PP 100","c":"Tintas","m":"EPSON","p":151.9,"u":false},{"n":"TINTA EPSON C13S020693 BLACK PP 100","c":"Tintas","m":"EPSON","p":151.9,"u":true},{"n":"TINTA EPSON C13T44B120 NEGRO C6000/C6500","c":"Tintas","m":"EPSON","p":173.9,"u":true},{"n":"TINTA EPSON C13T44B420 YELLOW C6000/C6500","c":"Tintas","m":"EPSON","p":173.9,"u":true},{"n":"TINTA EPSON C13T52L220 CYAN C4000","c":"Tintas","m":"EPSON","p":135.9,"u":true},{"n":"TINTA EPSON C13T52L320 MAGENTA C4000","c":"Tintas","m":"EPSON","p":135.9,"u":true},{"n":"TINTA EPSON C13T52L420 YELLOW C4000","c":"Tintas","m":"EPSON","p":135.9,"u":true},{"n":"TINTA EPSON T05A200 CIAN PARA WF C878R C879R","c":"Tintas","m":"EPSON","p":495.9,"u":true},{"n":"TINTA EPSON T05A300 MAGENTA PARA WF C878R C879R","c":"Tintas","m":"EPSON","p":495.9,"u":false},{"n":"TINTA EPSON T05A400 YELLOW PARA WF C878R/C879R","c":"Tintas","m":"EPSON","p":495.9,"u":true},{"n":"TINTA EPSON T05B120 NEGRO ALTA CAPACIDAD","c":"Tintas","m":"EPSON","p":1071.9,"u":true},{"n":"TINTA EPSON T05B220 CIAN ALTA CAPACIDAD","c":"Tintas","m":"EPSON","p":943.9,"u":true},{"n":"TINTA EPSON T08C120 AM-C5000 BLACK","c":"Tintas","m":"EPSON","p":553.9,"u":false},{"n":"TINTA EPSON T08C220 AM-C5000 CYAN","c":"Tintas","m":"EPSON","p":611.9,"u":true},{"n":"TINTA EPSON T08C320 AM-C5000 MAGENTA","c":"Tintas","m":"EPSON","p":611.9,"u":true},{"n":"TINTA EPSON T11A320-AL MAGENTA PARA WF C5810","c":"Tintas","m":"EPSON","p":193.9,"u":false},{"n":"TINTA EPSON T11A420-AL YELLOW PARA WF C5810","c":"Tintas","m":"EPSON","p":193.9,"u":false},{"n":"TINTA EPSON T11B120-AL NEGRO XL PARA WF C5810 C5890","c":"Tintas","m":"EPSON","p":193.9,"u":false},{"n":"TINTA EPSON T12B120-AL NEGRO WF M5399 M5899 10K PGS","c":"Tintas","m":"EPSON","p":170.9,"u":false},{"n":"TINTA EPSON T12C120-AL NEGRO XL WF M5399/M5899 40K PGS","c":"Tintas","m":"EPSON","p":547.9,"u":true},{"n":"TINTA EPSON T12N100 BLACK WF EM-C800","c":"Tintas","m":"EPSON","p":182.9,"u":true},{"n":"TINTA EPSON T12P100 BLACK XL WF EM-C800","c":"Tintas","m":"EPSON","p":892.9,"u":true},{"n":"TINTA EPSON T12P200 CYAN XL WF EM-C800","c":"Tintas","m":"EPSON","p":723.9,"u":true},{"n":"TINTA EPSON T12P300 MAGENTA XL WF EM-C800","c":"Tintas","m":"EPSON","p":723.9,"u":true},{"n":"TINTA EPSON T12P400 YELLOW XL WF EM-C800","c":"Tintas","m":"EPSON","p":723.9,"u":true},{"n":"TINTA EPSON T376020-AL PARA PICTURE MATE 525","c":"Tintas","m":"EPSON","p":128.9,"u":false},{"n":"TINTA EPSON T40W120 BLACK ALTA CAPACIDAD","c":"Tintas","m":"EPSON","p":251.9,"u":false},{"n":"TINTA EPSON T40W220 CIAN 50ML","c":"Tintas","m":"EPSON","p":185.9,"u":false},{"n":"TINTA EPSON T40W320 MAGENTA","c":"Tintas","m":"EPSON","p":185.9,"u":false},{"n":"TINTA EPSON T40W420 YELLOW","c":"Tintas","m":"EPSON","p":185.9,"u":false},{"n":"TINTA EPSON T49M120 NEGRA ULTRACHROME DS","c":"Tintas","m":"EPSON","p":67.9,"u":false},{"n":"TINTA EPSON T49M220 CIAN ULTRACHROME DS","c":"Tintas","m":"EPSON","p":67.9,"u":false},{"n":"TINTA EPSON T49M320 MAGENTA ULTRACHROME DS","c":"Tintas","m":"EPSON","p":67.9,"u":false},{"n":"TINTA EPSON T49M420 AMARILLA ULTRACHROME DS","c":"Tintas","m":"EPSON","p":67.9,"u":false},{"n":"TINTA EPSON T524120-AL NEGRO PARA L15150","c":"Tintas","m":"EPSON","p":63.9,"u":false},{"n":"TINTA EPSON T524220-AL CIAN PARA L15150","c":"Tintas","m":"EPSON","p":52.9,"u":false},{"n":"TINTA EPSON T524320-AL MAGENTA PARA L15150","c":"Tintas","m":"EPSON","p":52.9,"u":false},{"n":"TINTA EPSON T524420-AL YELLOW PARA L15150","c":"Tintas","m":"EPSON","p":52.9,"u":false},{"n":"TINTA EPSON T748XXL120-AL NEGRA","c":"Tintas","m":"EPSON","p":188.9,"u":false},{"n":"TINTA EPSON T748XXL220-AL CIAN","c":"Tintas","m":"EPSON","p":238.9,"u":false},{"n":"TINTA EPSON T748XXL320-AL MAGENTA","c":"Tintas","m":"EPSON","p":238.9,"u":false},{"n":"TINTA EPSON T748XXL420-AL AMARILLA","c":"Tintas","m":"EPSON","p":238.9,"u":false},{"n":"TINTA EPSON T913900","c":"Tintas","m":"EPSON","p":448.9,"u":true},{"n":"TINTA EPSON T913A00 ORANGE","c":"Tintas","m":"EPSON","p":448.9,"u":true},{"n":"TINTA EPSON T941220-AL","c":"Tintas","m":"EPSON","p":184.9,"u":false},{"n":"TINTA EPSON T941320-AL","c":"Tintas","m":"EPSON","p":184.9,"u":true},{"n":"TINTA EPSON T941420-AL","c":"Tintas","m":"EPSON","p":184.9,"u":false},{"n":"TINTA EPSON T942120-AL","c":"Tintas","m":"EPSON","p":191.9,"u":true},{"n":"TINTA EPSON T961120-AL BLACK","c":"Tintas","m":"EPSON","p":163.9,"u":false},{"n":"TINTA HP 1XB03A (776) 1LT CHROMATIC GREEN","c":"Tintas","m":"HP","p":1794.9,"u":true},{"n":"TINTA HP 1XB04A (776) 1LT CHROMATIC BLUE","c":"Tintas","m":"HP","p":1794.9,"u":true},{"n":"TINTA HP 1XB05A (776) 1LT GRAY","c":"Tintas","m":"HP","p":1794.9,"u":true},{"n":"TINTA HP 1XB06A (776) 500 ML GLOSS ENHACER","c":"Tintas","m":"HP","p":994.9,"u":true},{"n":"TINTA HP 1XB07A (776) 1LT MAGENTA","c":"Tintas","m":"HP","p":1794.9,"u":true},{"n":"TINTA HP 1XB08A (776) 1LT YELLOW","c":"Tintas","m":"HP","p":1794.9,"u":true},{"n":"TINTA HP 1XB09A (776) 1LT CYAN","c":"Tintas","m":"HP","p":1794.9,"u":true},{"n":"TINTA HP 1XB10A (776) 1LT CHROMATIC RED","c":"Tintas","m":"HP","p":1794.9,"u":true},{"n":"TINTA HP 1XB11A (776) 1LT PHOTO BLACK","c":"Tintas","m":"HP","p":1794.9,"u":true},{"n":"TINTA HP 1XB12A (776) 1LT MATTE BLACK","c":"Tintas","m":"HP","p":1794.9,"u":true},{"n":"TINTA HP 1XB19A (775) 500 ML YELLOW","c":"Tintas","m":"HP","p":994.9,"u":true},{"n":"TINTA HP 3ED67A (712) 29ML CYAN","c":"Tintas","m":"HP","p":112.9,"u":false},{"n":"TINTA HP 3ED68A (712) 29ML MAGENTA","c":"Tintas","m":"HP","p":112.9,"u":false},{"n":"TINTA HP 3ED77A (712) 3 PACK 29ML CYAN","c":"Tintas","m":"HP","p":233.9,"u":false},{"n":"TINTA HP 3WX25A (728) 130ML MATTE BLACK","c":"Tintas","m":"HP","p":469.9,"u":true},{"n":"TINTA HP 498N5A (738) 130ML CYAN","c":"Tintas","m":"HP","p":407.9,"u":true},{"n":"TINTA HP 498N6A (738) 130ML MAGENTA","c":"Tintas","m":"HP","p":407.9,"u":false},{"n":"TINTA HP B3P19A (727) 130ML CYAN","c":"Tintas","m":"HP","p":476.9,"u":false},{"n":"TINTA HP B3P20A (727) 130ML MAGENTA","c":"Tintas","m":"HP","p":476.9,"u":true},{"n":"TINTA HP B3P23A (727) 130ML PHOTO BLACK","c":"Tintas","m":"HP","p":476.9,"u":false},{"n":"TINTA HP B3P24A (727) 130ML GRAY","c":"Tintas","m":"HP","p":476.9,"u":true},{"n":"TINTA HP B6Y15A (771A) 775ML (CE037A) MATTE BLACK","c":"Tintas","m":"HP","p":1636.9,"u":true},{"n":"TINTA HP B6Y16A (771A) 775ML (CE038A) CHROMTC RED","c":"Tintas","m":"HP","p":1636.9,"u":true},{"n":"TINTA HP B6Y17A (771A) 775ML (CE039A) MAGENTA","c":"Tintas","m":"HP","p":1636.9,"u":true},{"n":"TINTA HP B6Y18A (771A) 775ML (CE040A) YELLOW","c":"Tintas","m":"HP","p":1636.9,"u":true},{"n":"TINTA HP B6Y19A (771A) 775ML (CE041A) LT MAGENTA","c":"Tintas","m":"HP","p":1636.9,"u":true},{"n":"TINTA HP B6Y20A (771A) 775ML (CE042A) LT CYAN","c":"Tintas","m":"HP","p":1636.9,"u":true},{"n":"TINTA HP B6Y21A (771A) 775ML (CE043A) PHOTO BLACK","c":"Tintas","m":"HP","p":1636.9,"u":true},{"n":"TINTA HP B6Y22A (771A) 775ML (CE044A) LT GRAY","c":"Tintas","m":"HP","p":1636.9,"u":true},{"n":"TINTA HP C1Q12A (727) 300ML MATTE BLACK","c":"Tintas","m":"HP","p":847.9,"u":false},{"n":"TINTA HP C9372A (72) 130ML MAGENTA T610/T1100","c":"Tintas","m":"HP","p":472.9,"u":false},{"n":"TINTA HP CM997A (761) MTE BLACK 775ML","c":"Tintas","m":"HP","p":1746.9,"u":true},{"n":"TINTA HP CQ123A","c":"Tintas","m":"HP","p":236.9,"u":false},{"n":"TINTA HP CZ129A (711) BLACK DGJ T120/T520 38 ML","c":"Tintas","m":"HP","p":180.9,"u":false},{"n":"TINTA HP CZ131A (711) MAGENTA DGJ T120/T520 29 ML","c":"Tintas","m":"HP","p":154.9,"u":false},{"n":"TINTA HP F9J65A (728) 130ML YELLOW","c":"Tintas","m":"HP","p":471.9,"u":false},{"n":"TINTA HP F9J66A (728) 130ML MAGENTA","c":"Tintas","m":"HP","p":471.9,"u":true},{"n":"TINTA HP F9J67A (728) 130ML CYAN","c":"Tintas","m":"HP","p":471.9,"u":true},{"n":"TINTA HP F9J76A (727) 300ML CYAN","c":"Tintas","m":"HP","p":919.9,"u":false},{"n":"TINTA HP F9J77A (727) 300ML MAGENTA","c":"Tintas","m":"HP","p":919.9,"u":false},{"n":"TINTA HP F9J78A (727) 300ML YELLOW","c":"Tintas","m":"HP","p":919.9,"u":false},{"n":"TINTA HP F9J79A (727) 300ML PHOTO BLACK","c":"Tintas","m":"HP","p":919.9,"u":false},{"n":"TINTA HP F9J80A (727) 300ML GRAY","c":"Tintas","m":"HP","p":923.9,"u":false},{"n":"TINTA HP F9K15A (728) 300ML YELLOW","c":"Tintas","m":"HP","p":863.9,"u":false},{"n":"TINTA HP F9K16A (728) 300ML MAGENTA","c":"Tintas","m":"HP","p":878.9,"u":true},{"n":"TINTA HP F9K17A (728) 300ML CYAN","c":"Tintas","m":"HP","p":840.9,"u":false},{"n":"TINTA HP P2V65A (730) 130ML MATTE BLACK","c":"Tintas","m":"HP","p":397.9,"u":false},{"n":"TINTA HP P2V68A (730) 300ML CYAN","c":"Tintas","m":"HP","p":741.9,"u":false},{"n":"TINTA HP P2V69A (730) 300ML MAGENTA","c":"Tintas","m":"HP","p":741.9,"u":false},{"n":"TINTA HP P2V70A (730) 300ML YELLOW","c":"Tintas","m":"HP","p":741.9,"u":false},{"n":"TINTA HP P2V72A (730) 300ML GRAY","c":"Tintas","m":"HP","p":741.9,"u":false},{"n":"TINTA HP P2V73A (730) 300ML PHOTO BLACK","c":"Tintas","m":"HP","p":764.9,"u":false},{"n":"TINTA HP P2V79A (746) 300ML YELLOW PARA Z6 Z9","c":"Tintas","m":"HP","p":741.9,"u":true},{"n":"TINTA HP P2V80A (746) 300ML CIAN PARA Z6 Z9","c":"Tintas","m":"HP","p":741.9,"u":true},{"n":"TINTA HP P2V84A (747) 300ML CHROMATIC GREEN PARA Z6 Z9","c":"Tintas","m":"HP","p":741.9,"u":true},{"n":"TINTA HP P2V87A (747) 300ML GLOSS ENHANCER PARA Z6 Z9","c":"Tintas","m":"HP","p":717.9,"u":true},{"n":"TINTA HP P2W02A (774) 775ML CHROMATIC RED Z6810","c":"Tintas","m":"HP","p":1706.9,"u":true},{"n":"TONER BROTHER TN1060 (HL-1112/DCP-1512) 1000P","c":"Tóner","m":"BROTHER","p":154.9,"u":false},{"n":"TONER BROTHER TN213BK BLACK(L3270/L3551/L3750)1400 PAG.","c":"Tóner","m":"BROTHER","p":283.9,"u":true},{"n":"TONER BROTHER TN213C CIAN(L3270/L3551/L3750)1300 PAG.","c":"Tóner","m":"BROTHER","p":321.9,"u":true},{"n":"TONER BROTHER TN213M MAGENTA(L3270/L3551/L3750)1300 PAG.","c":"Tóner","m":"BROTHER","p":321.9,"u":true},{"n":"TONER BROTHER TN213Y YELLOW(L3270/L3551/L3750)1300 PAG.","c":"Tóner","m":"BROTHER","p":321.9,"u":true},{"n":"TONER BROTHER TN219BK BLACK(L3560, L3760,L3280)1500 PAG.","c":"Tóner","m":"BROTHER","p":306.9,"u":false},{"n":"TONER BROTHER TN219C CYAN(L3560, L3760,L3280)1200 PAG.","c":"Tóner","m":"BROTHER","p":327.9,"u":false},{"n":"TONER BROTHER TN221BK BLACK (HL3150CDN/HL3170) 2500 PAG.","c":"Tóner","m":"BROTHER","p":322.9,"u":false},{"n":"TONER BROTHER TN2370 (HLL2360DW/DCPL2540DW)","c":"Tóner","m":"BROTHER","p":246.9,"u":false},{"n":"TONER BROTHER TN316Y HL-L8350/MFC-L8850 (3500 PAG) YELLOW","c":"Tóner","m":"BROTHER","p":491.9,"u":true},{"n":"TONER BROTHER TN319C HL-L8350/MFC-L8850 (6000 PAG) CYAN","c":"Tóner","m":"BROTHER","p":642.9,"u":true},{"n":"TONER BROTHER TN3429 (HL-L5100DN) 3K PGS","c":"Tóner","m":"BROTHER","p":null,"u":true},{"n":"TONER BROTHER TN3609 (DCPL5660DN,MFCL6915DW,HLL5210DN,HLL6415DW) 3K PGS","c":"Tóner","m":"BROTHER","p":null,"u":false},{"n":"TONER BROTHER TN3609XXL (DCPL5660DN,MFCL6915DW,HLL5210DN,HLL6415DW) 11K PGS","c":"Tóner","m":"BROTHER","p":null,"u":true},{"n":"TONER BROTHER TN3619(DCPL5660DN,MFCL6915DW,HLL5210DN,HLL6415DW)","c":"Tóner","m":"BROTHER","p":null,"u":false},{"n":"TONER BROTHER TN3619XL(MFCL6915DW,HLL6415DW) 25K PGS","c":"Tóner","m":"BROTHER","p":null,"u":true},{"n":"TONER BROTHER TN411BK BLACK (MFCL8900CDW)3,000 PAG.","c":"Tóner","m":"BROTHER","p":null,"u":false},{"n":"TONER BROTHER TN411C CIAN(MFCL8900CDW)1,800 PAG.","c":"Tóner","m":"BROTHER","p":null,"u":false},{"n":"TONER BROTHER TN411M MAGENTA (MFCL8900CDW)1,800 PAG.","c":"Tóner","m":"BROTHER","p":null,"u":false},{"n":"TONER BROTHER TN411Y YELLOW (MFCL8900CDW)1,800 PAG.","c":"Tóner","m":"BROTHER","p":null,"u":false},{"n":"TONER BROTHER TN416BK BLACK (MFCL8900CDW) 6,500 PAG.","c":"Tóner","m":"BROTHER","p":null,"u":false},{"n":"TONER BROTHER TN416C CYAN (MFCL8900CDW) 6,500 PAG.","c":"Tóner","m":"BROTHER","p":null,"u":false},{"n":"TONER BROTHER TN416M MAGENTA (MFCL8900CDW) 6,500 PAG.","c":"Tóner","m":"BROTHER","p":null,"u":false},{"n":"TONER BROTHER TN416Y YELLOW (MFCL8900CDW) 6,500 PAG.","c":"Tóner","m":"BROTHER","p":null,"u":false},{"n":"TONER BROTHER TN419BK LC-8900CDW (9000 PAGS)","c":"Tóner","m":"BROTHER","p":null,"u":false},{"n":"TONER BROTHER TN419C LC-8900CDW (9000 PAGS)","c":"Tóner","m":"BROTHER","p":null,"u":false},{"n":"TONER BROTHER TN419M LC-8900CDW (9000 PAGS)","c":"Tóner","m":"BROTHER","p":null,"u":false},{"n":"TONER BROTHER TN419Y LC-8900CDW (9000 PAGS)","c":"Tóner","m":"BROTHER","p":null,"u":false},{"n":"TONER BROTHER TN615BK L8970CDW (3,000 PAGS)","c":"Tóner","m":"BROTHER","p":null,"u":false},{"n":"TONER BROTHER TN615C L8970CDW (3,000 PAGS)","c":"Tóner","m":"BROTHER","p":null,"u":true},{"n":"TONER BROTHER TN615M L8970CDW (3,000 PAGS)","c":"Tóner","m":"BROTHER","p":null,"u":true},{"n":"TONER BROTHER TN615MYL8970CDW (3,000 PAGS)","c":"Tóner","m":"BROTHER","p":null,"u":true},{"n":"TONER BROTHER TN617BK L8970CDW (10,000 PAGS)","c":"Tóner","m":"BROTHER","p":null,"u":true},{"n":"TONER BROTHER TN617M L8970CDW (10,000 PAGS)","c":"Tóner","m":"BROTHER","p":null,"u":true},{"n":"TONER BROTHER TN860 (MFC-L2880DW) 1,200 PAG.","c":"Tóner","m":"BROTHER","p":null,"u":true},{"n":"TONER BROTHER TN860XXL (MFC-L2880DW) 5,000 PAG.","c":"Tóner","m":"BROTHER","p":null,"u":false},{"n":"TONER LEXMARK 56F4000 MS/MX3/4/5/62X RENDIMIENTO 6K","c":"Tóner","m":"LEXMARK","p":811.9,"u":false},{"n":"TONER LEXMARK 58D4X00 NEGRO (MS826) 35KPG","c":"Tóner","m":"LEXMARK","p":1833.9,"u":false},{"n":"TONER CYAN RICOH IM C2000/C2500H ( 842445) 10,500 PÁGINAS","c":"Tóner","m":"RICOH","p":589.9,"u":true},{"n":"TONER CYAN RICOH IM C2510H (842594) 18,000 PAGINAS","c":"Tóner","m":"RICOH","p":1021.9,"u":false},{"n":"TONER MAGENTA RICOH IM C2510H (842593) 18,000 PAGINAS","c":"Tóner","m":"RICOH","p":1021.9,"u":false},{"n":"TONER RICOH (842394) BLACK IM C401 17.5KPG","c":"Tóner","m":"RICOH","p":213.9,"u":true},{"n":"TONER RICOH (842395) CYAN IM C401 8KPG","c":"Tóner","m":"RICOH","p":524.9,"u":true},{"n":"TONER RICOH (842443) YELLOW IM C2000/ C2500 10.5K PAGINAS","c":"Tóner","m":"RICOH","p":653.9,"u":true},{"n":"TONER RICOH (842718) CYAN IM C320 10KPG","c":"Tóner","m":"RICOH","p":637.9,"u":false},{"n":"TONER RICOH (842719) MAGENTA IMC320 10KPG","c":"Tóner","m":"RICOH","p":637.9,"u":false},{"n":"TONER RICOH (842720) YELLOW IM C320 10KPG","c":"Tóner","m":"RICOH","p":637.9,"u":false},{"n":"TONER RICOH (842725) NEGRO IM C320 16KPG","c":"Tóner","m":"RICOH","p":189.9,"u":false},{"n":"TONER RICOH 821106 SP C430A YELLOW 15KPG","c":"Tóner","m":"RICOH","p":960.9,"u":true},{"n":"TONER RICOH 821107 SP C430A MAGENTA 15KPG","c":"Tóner","m":"RICOH","p":960.9,"u":true},{"n":"TONER RICOH 828386 MAGENTA PRO C7100 78KPG","c":"Tóner","m":"RICOH","p":1212.9,"u":true},{"n":"TONER RICOH 828387 CYAN PRO C7100 78KPG","c":"Tóner","m":"RICOH","p":1212.9,"u":true},{"n":"TONER RICOH 841280 BLACK MP C2550 C2050","c":"Tóner","m":"RICOH","p":163.9,"u":true},{"n":"TONER RICOH 841357 BLACK MP C7501/LD375C","c":"Tóner","m":"RICOH","p":430.9,"u":true},{"n":"TONER RICOH 841501 MP C2551 YELLOW 9.5KPG","c":"Tóner","m":"RICOH","p":505.9,"u":true},{"n":"TONER RICOH 841502 MP C2551 MAGENTA 9.5KPG","c":"Tóner","m":"RICOH","p":505.9,"u":true},{"n":"TONER RICOH 841503 MP C2551 CYAN 9.5KPG","c":"Tóner","m":"RICOH","p":505.9,"u":true},{"n":"TONER RICOH 841725 CYAN MP C400/C240 10 KPG","c":"Tóner","m":"RICOH","p":621.9,"u":false},{"n":"TONER RICOH 841726 MAGENTA MP C400/C240 10 KPG","c":"Tóner","m":"RICOH","p":621.9,"u":false},{"n":"TONER RICOH 841727 YELLOW MP C400/C240 10 KPG","c":"Tóner","m":"RICOH","p":621.9,"u":false},{"n":"TONER RICOH 841736 YELLOW MP C3002/C3502 18 KPG","c":"Tóner","m":"RICOH","p":519.9,"u":true},{"n":"TONER RICOH 841737 MAGENTA MP C3002/C3502 18 KPG","c":"Tóner","m":"RICOH","p":519.9,"u":true},{"n":"TONER RICOH 841738 CYAN MP C3002/C3502 18 KPG","c":"Tóner","m":"RICOH","p":519.9,"u":true},{"n":"TONER RICOH 841751 MP C5502 BLACK 31KPG","c":"Tóner","m":"RICOH","p":367.9,"u":true},{"n":"TONER RICOH 841753 MP C5502 MAGENTA 22.5KPG","c":"Tóner","m":"RICOH","p":580.9,"u":true},{"n":"TONER RICOH 841754 MP C5502 CYAN 22.5KPG","c":"Tóner","m":"RICOH","p":588.9,"u":true},{"n":"TONER RICOH 841815 MAGENTA MP C3003/C3503 18 KPG","c":"Tóner","m":"RICOH","p":874.9,"u":true},{"n":"TONER RICOH 841816 CYAN MP C3003/C3503 18 KPG","c":"Tóner","m":"RICOH","p":874.9,"u":true},{"n":"TONER RICOH 841851 MP C6003 MAGENTA 9.5 KPG","c":"Tóner","m":"RICOH","p":871.9,"u":false},{"n":"TONER RICOH 842121 MP C305 MAGENTA 4,000 PAG","c":"Tóner","m":"RICOH","p":295.9,"u":true},{"n":"TONER RICOH 842124 MP 2554/3054/3554,IM 2500, IM 3000","c":"Tóner","m":"RICOH","p":344.9,"u":true},{"n":"TONER RICOH BLACK MP C2503/ C2003 / C2004 (841918) 15,000 PAGINAS","c":"Tóner","m":"RICOH","p":385.9,"u":false},{"n":"TONER RICOH CYAN MP C2503/ C2003 / C2004 (841921) 9,500 PAGINAS","c":"Tóner","m":"RICOH","p":920.9,"u":false},{"n":"TONER RICOH IM 430 / P502 (419078) ORIGINAL","c":"Tóner","m":"RICOH","p":261.9,"u":false},{"n":"TONER RICOH IM C2510H BLACK (842591) 30,000 PAGINAS","c":"Tóner","m":"RICOH","p":544.9,"u":false},{"n":"TONER RICOH IM600 BLACK (418477) 25.000 PAGINAS","c":"Tóner","m":"RICOH","p":586.9,"u":false},{"n":"TONER RICOH MAGENTA MP C2503/ C2003 / C2004 (841920) 9,500 PAGINAS","c":"Tóner","m":"RICOH","p":920.9,"u":false},{"n":"TONER RICOH MP 6054 MP 4055-5055-MP 6055-IM 4000-IM 5000-IM 6000 ( 842126 )","c":"Tóner","m":"RICOH","p":358.9,"u":false},{"n":"TONER RICOH YELLOW MP C2503/ C2003 / C2004 (841919) 9,500 PAGINAS","c":"Tóner","m":"RICOH","p":920.9,"u":false},{"n":"TONER YELLOW RICOH IM C2510H (842592 ) 18,000 PAGINAS","c":"Tóner","m":"RICOH","p":1021.9,"u":false},{"n":"BLACK TONER 006R04677 CARTRIDGE (2.4K) VERSALINK C410 / C415","c":"Tóner","m":"XEROX","p":595.9,"u":false},{"n":"MFP HIGH CAPACITY 006R04644 BLACK TONER CARTRIDGE (25K), C625","c":"Tóner","m":"XEROX","p":1243.9,"u":false},{"n":"MFP HIGH CAPACITY 006R04645 CYAN TONER CARTRIDGE (16K), C625","c":"Tóner","m":"XEROX","p":1399.9,"u":false},{"n":"MFP HIGH CAPACITY 006R04646 MAGENTA TONER CARTRIDGE (16K), C625","c":"Tóner","m":"XEROX","p":1399.9,"u":false},{"n":"MFP HIGH CAPACITY 006R04647 YELLOW TONER CARTRIDGE (16K), C625","c":"Tóner","m":"XEROX","p":1358.9,"u":false},{"n":"STANDARD CAPACITY 006R04621 CYAN TONER CARTRIDGE (6K), C625","c":"Tóner","m":"XEROX","p":921.9,"u":true},{"n":"STANDARD CAPACITY 006R04622 MAGENTA TONER CARTRIDGE (6K), C625V","c":"Tóner","m":"XEROX","p":921.9,"u":true},{"n":"STANDARD CAPACITY 006R04623 YELLOW TONER CARTRIDGE (6K), C625V","c":"Tóner","m":"XEROX","p":921.9,"u":true},{"n":"TONER 006R04672 STANDARD BLACK (25K) B620/B625","c":"Tóner","m":"XEROX","p":983.9,"u":false},{"n":"TONER BLACK XEROX 006R04404 B230 / B235 6K PÁG EXTRA HIGH","c":"Tóner","m":"XEROX","p":744.9,"u":false},{"n":"TONER CARTRIDGE 006R04674 METERED (55K) VERSALINK B620 / B625","c":"Tóner","m":"XEROX","p":946.9,"u":false},{"n":"TONER STANDARD 006R04673 BLACK (42K) B620/B625","c":"Tóner","m":"XEROX","p":1245.9,"u":false},{"n":"TONER XEROX 006R01160 DMO BK WC 5325 / 5330 / 5335","c":"Tóner","m":"XEROX","p":815.9,"u":true},{"n":"TONER XEROX 006R01517 BLACK PARA WC 7500/7525/7530","c":"Tóner","m":"XEROX","p":901.9,"u":true},{"n":"TONER XEROX 006R01518 YELLOW (WC 7500/7525/7530/7535)","c":"Tóner","m":"XEROX","p":928.9,"u":true},{"n":"TONER XEROX 006R01519 MAGENTA PARA WC 75XX","c":"Tóner","m":"XEROX","p":928.9,"u":true},{"n":"TONER XEROX 006R01520 CIAN PARA WC 7500 SERIES","c":"Tóner","m":"XEROX","p":928.9,"u":true},{"n":"TONER XEROX 006R01701 BLACK PARA ALTALINK C80XX","c":"Tóner","m":"XEROX","p":1007.9,"u":false},{"n":"TONER XEROX 006R01702 CIAN PARA ALTALINK C80XX","c":"Tóner","m":"XEROX","p":648.9,"u":false},{"n":"TONER XEROX 006R01703 MAGENTA PARA ALTALINK C80XX","c":"Tóner","m":"XEROX","p":620.9,"u":false},{"n":"TONER XEROX 006R01704 YELLOW PARA ALTALINK C80XX","c":"Tóner","m":"XEROX","p":648.9,"u":false},{"n":"TONER XEROX 006R01731 PARA B1025","c":"Tóner","m":"XEROX","p":313.9,"u":false},{"n":"TONER XEROX 006R01743 CYAN - METERED 28K PAG C8100","c":"Tóner","m":"XEROX","p":668.9,"u":false},{"n":"TONER XEROX 006R01754 BLACK C8230 / C8235 59K PAG","c":"Tóner","m":"XEROX","p":573.9,"u":false},{"n":"TONER XEROX 006R01755 CYAN C8230 / C8235 28K PAG","c":"Tóner","m":"XEROX","p":804.9,"u":false},{"n":"TONER XEROX 006R01756 MAGENTA C8230 / C8235 28K PAG","c":"Tóner","m":"XEROX","p":799.9,"u":false},{"n":"TONER XEROX 006R01757 YELLOW C8230/ C8235 28K PAG","c":"Tóner","m":"XEROX","p":804.9,"u":false},{"n":"TONER XEROX 006R01758 BLACK C8245 / C8255 / C8270 59K PAG","c":"Tóner","m":"XEROX","p":511.9,"u":false},{"n":"TONER XEROX 006R01759 CYAN C8245 / C8255 / C8270 28K PAG","c":"Tóner","m":"XEROX","p":774.9,"u":false},{"n":"TONER XEROX 006R01760 MAGENTA C8245 / C8255 / C8270 28K PAG","c":"Tóner","m":"XEROX","p":774.9,"u":false},{"n":"TONER XEROX 006R01772 BLACK PARA B8145 B8155","c":"Tóner","m":"XEROX","p":431.9,"u":false},{"n":"TONER XEROX 006R01817 NEGRO METERED - 36.5K B7125 / B7130 / B7135","c":"Tóner","m":"XEROX","p":387.9,"u":false},{"n":"TONER XEROX 006R01819 NEGRO VERSALINK B7125 / B7130 / B7135 34.3K PAG","c":"Tóner","m":"XEROX","p":533.9,"u":false},{"n":"TONER XEROX 006R01820 NEGRO - METERED - 31.3K PAG C7120 / C7125 / C7130","c":"Tóner","m":"XEROX","p":329.9,"u":true},{"n":"TONER XEROX 006R01828 NEGRO VERSALINK C7120 / C7125 / C7130 / 31.3K PAGINAS","c":"Tóner","m":"XEROX","p":503.9,"u":false},{"n":"TONER XEROX 006R01829 CYAN PARA C7120 / C7125/ C7130 18.5K PAG","c":"Tóner","m":"XEROX","p":566.9,"u":false},{"n":"TONER XEROX 006R01830 MAGENTA VERSALINK C7120 / C7125 / C7130 18.5K PAG","c":"Tóner","m":"XEROX","p":566.9,"u":false},{"n":"TONER XEROX 006R01831 AMARILLO VERSALINK C7120 / C7125 / C7130 18.5K PAG.","c":"Tóner","m":"XEROX","p":566.9,"u":false},{"n":"TONER XEROX 006R04380 PARA B310/B315 TONER CARTRIDGE 8K PAGINAS","c":"Tóner","m":"XEROX","p":531.9,"u":false},{"n":"TONER XEROX 006R04381 B310/B315 20K PÁGS","c":"Tóner","m":"XEROX","p":1113.9,"u":false},{"n":"TONER XEROX 006R04403 - PARA B230/B235 (3K)","c":"Tóner","m":"XEROX","p":334.9,"u":false},{"n":"TONER XEROX 006R04678 CYAN 2K PARA C410/C415","c":"Tóner","m":"XEROX","p":650.9,"u":false},{"n":"TONER XEROX 006R04679 MAGENTA 2K PARA C410/C415","c":"Tóner","m":"XEROX","p":650.9,"u":false},{"n":"TONER XEROX 006R04694 METERED CYAN (10K) VERSALINK C410 / C415","c":"Tóner","m":"XEROX","p":982.9,"u":true},{"n":"TONER XEROX 006R04695 MAGENTA METERED (10K) VERSALINK C410 / C415","c":"Tóner","m":"XEROX","p":982.9,"u":true},{"n":"TONER XEROX 006R04764 HIGH-CAPACITY BLACK TONER CARTRIDGE (10.5K) - C415V","c":"Tóner","m":"XEROX","p":690.9,"u":false},{"n":"TONER XEROX 006R04765 HIGH-CAPACITY CYAN TONER CARTRIDGE (7K) - C415V","c":"Tóner","m":"XEROX","p":792.9,"u":false},{"n":"TONER XEROX 006R04766 HIGH-CAPACITY MAGENTA TONER CARTRIDGE (7K) - C415V","c":"Tóner","m":"XEROX","p":792.9,"u":false},{"n":"TONER XEROX 006R04767 HIGH-CAPACITY YELLOW TONER CARTRIDGE (7K)- C415V","c":"Tóner","m":"XEROX","p":792.9,"u":false},{"n":"TONER XEROX 006R04824 CYAN 1 800 PÁGINAS C325V","c":"Tóner","m":"XEROX","p":452.9,"u":false},{"n":"TONER XEROX 006R04825 MAGENTA 1 800 PÁGINAS C325V","c":"Tóner","m":"XEROX","p":461.9,"u":false},{"n":"TONER XEROX 006R04826 YELLOW 1 800 PÁGINAS C325V","c":"Tóner","m":"XEROX","p":461.9,"u":false},{"n":"TONER XEROX 006R04827 BLACK 2 200 PÁGINAS C325V","c":"Tóner","m":"XEROX","p":434.9,"u":false},{"n":"TONER XEROX 006R04845 BLACK PARA B8245 / B8255 52K","c":"Tóner","m":"XEROX","p":405.9,"u":false},{"n":"TONER XEROX 006R04846 BLACK PARA B8270 52K","c":"Tóner","m":"XEROX","p":413.9,"u":false},{"n":"TONER XEROX 106R02306 NEGRO PH 3320 11K PGS","c":"Tóner","m":"XEROX","p":1022.9,"u":false},{"n":"TONER XEROX 106R02741 WC 3655 / 25,900 PAGS ALTA CAP.","c":"Tóner","m":"XEROX","p":1467.9,"u":false},{"n":"TONER XEROX 106R02762 YELLOW PARA PHASER 6020/6022","c":"Tóner","m":"XEROX","p":311.9,"u":false},{"n":"TONER XEROX 106R02763 BLACK (PH 6020/6022 / WC 6025/6027)","c":"Tóner","m":"XEROX","p":453.9,"u":true},{"n":"TONER XEROX 106R02778 PARA 3225 - 3260","c":"Tóner","m":"XEROX","p":265.9,"u":false},{"n":"TONER XEROX 106R03392 - METERED - 30K PAG. B7025 / B7030 / B7035","c":"Tóner","m":"XEROX","p":631.9,"u":false},{"n":"TONER XEROX 106R03396 BLACK VERSALINK B70XX 31KPAG","c":"Tóner","m":"XEROX","p":440.9,"u":false},{"n":"TONER XEROX 106R03509 YELLOW PARA C400 C405","c":"Tóner","m":"XEROX","p":679.9,"u":false},{"n":"TONER XEROX 106R03511 MAGENTA PARA C400 C405","c":"Tóner","m":"XEROX","p":650.9,"u":true},{"n":"TONER XEROX 106R03520 BLACK PARA C400/C405","c":"Tóner","m":"XEROX","p":615.9,"u":false},{"n":"TONER XEROX 106R03521 YELLOW PARA C400/C405","c":"Tóner","m":"XEROX","p":1052.9,"u":false},{"n":"TONER XEROX 106R03522 CIAN PARA C400/C405","c":"Tóner","m":"XEROX","p":1052.9,"u":false},{"n":"TONER XEROX 106R03523 MAGENTA PARA C400/C405","c":"Tóner","m":"XEROX","p":1052.9,"u":false},{"n":"TONER XEROX 106R03533 YELLOW PARA C400/C405","c":"Tóner","m":"XEROX","p":1427.9,"u":true},{"n":"TONER XEROX 106R03534 CYAN PARA C400/C405","c":"Tóner","m":"XEROX","p":1427.9,"u":true},{"n":"TONER XEROX 106R03535 MAGENTA PARA C400/C405","c":"Tóner","m":"XEROX","p":1427.9,"u":true},{"n":"TONER XEROX 106R03537 AMARILLO METERED - 8.3K PAG C400/C405","c":"Tóner","m":"XEROX","p":1416.9,"u":true},{"n":"TONER XEROX 106R03581 PARA B400/B405","c":"Tóner","m":"XEROX","p":570.9,"u":false},{"n":"TONER XEROX 106R03621 WC 3335 3345 HC","c":"Tóner","m":"XEROX","p":617.9,"u":true},{"n":"TONER XEROX 106R03745 BLACK VERSALINK C7020 / C7025 / C7030 23.6K","c":"Tóner","m":"XEROX","p":452.9,"u":false},{"n":"TONER XEROX 106R03746 YELLOW VERSALINK C7020 / C7025 / C7030 16.5K","c":"Tóner","m":"XEROX","p":545.9,"u":false},{"n":"TONER XEROX 106R03747 MAGENTA VERSALINK C7020 / C7025 / C7030 16.5K","c":"Tóner","m":"XEROX","p":545.9,"u":false},{"n":"TONER XEROX 106R03748 CYAN VERSALINK C7020 / C7025 / C7030 16.5K","c":"Tóner","m":"XEROX","p":545.9,"u":false},{"n":"TONER XEROX 106R03924 CYAN","c":"Tóner","m":"XEROX","p":1134.9,"u":false},{"n":"TONER XEROX 106R03925 MAGENTA","c":"Tóner","m":"XEROX","p":1168.9,"u":false},{"n":"TONER XEROX 106R03926 AMARILLO","c":"Tóner","m":"XEROX","p":1184.9,"u":false},{"n":"TONER XEROX 106R03927 NEGRO","c":"Tóner","m":"XEROX","p":1022.9,"u":false},{"n":"TONER XEROX 106R03938 AMARILLO 16.8K","c":"Tóner","m":"XEROX","p":1063.9,"u":false},{"n":"TONER XEROX 106R03943 VERSALINK B600 25 KPGS","c":"Tóner","m":"XEROX","p":1302.9,"u":false},{"n":"TONER XEROX 106R03945 VERSALINK B600 / B610 / B605 / B615 /","c":"Tóner","m":"XEROX","p":1730.9,"u":false},{"n":"TONER XEROX 106R04042 CYAN PARA C8000","c":"Tóner","m":"XEROX","p":1223.9,"u":true},{"n":"TONER XEROX 106R04043 MAGENTA PARA C8000","c":"Tóner","m":"XEROX","p":1223.9,"u":false},{"n":"TONER XEROX 106R04057 NEGRO HIGH","c":"Tóner","m":"XEROX","p":1369.9,"u":false},{"n":"TONER XEROX 106R04348 NEGRO PARA B210 B215 B205","c":"Tóner","m":"XEROX","p":320.9,"u":true},{"n":"TONER XEROX 106R04349 DUAL PACK PARA B210 B215 B205","c":"Tóner","m":"XEROX","p":515.9,"u":false}];
+    const WHATSAPP = '51998370501';
+    const POR_PAGINA = 60;
+
+    const qEl = document.getElementById('q');
+    const marcaEl = document.getElementById('marca');
+    const sortEl = document.getElementById('sort');
+    const grid = document.getElementById('grid');
+    const emptyEl = document.getElementById('empty');
+    const masBox = document.getElementById('masBox');
+    let catSel = '';
+    let filtrados = [];
+    let mostrados = 0;
+
+    /* ---- BÚSQUEDA TOLERANTE (misma en todas las páginas de binacorsac.com) ----
+       Se usa solo cuando la búsqueda normal no encuentra nada. Entiende:
+       espacios mal puestos ("cor ei5" = "core i5"), letras que suenan igual ("disko" = "disco",
+       "rizen" = "ryzen", "bga" = "vga") y una o dos letras equivocadas ("monitr", "procesdor"). */
+    const Busqueda = (() => {
+      const base = s => (s || '').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/(\d)\s+(gb|tb|ghz|hz|mp|w)\b/g, '$1$2');
+      const sonido = s => s.replace(/qu([ei])/g, 'k$1').replace(/c([ei])/g, 's$1').replace(/[ckq]/g, 'k')
+        .replace(/z/g, 's').replace(/v/g, 'b').replace(/y/g, 'i').replace(/([a-z])\1+/g, '$1');
+      function dist(a, b) {   // letras distintas entre dos palabras (cambiada, de más, de menos o invertida)
+        const d = [];
+        for (let i = 0; i <= a.length; i++) { d[i] = [i]; }
+        for (let j = 1; j <= b.length; j++) { d[0][j] = j; }
+        for (let i = 1; i <= a.length; i++) {
+          for (let j = 1; j <= b.length; j++) {
+            const c = a[i - 1] === b[j - 1] ? 0 : 1;
+            d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+            if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+          }
+        }
+        return d[a.length][b.length];
+      }
+      function preparar(texto) {
+        const b = base(texto).trim();
+        return { palabras: b.split(/\s+/).filter(Boolean).map(sonido), junto: sonido(b.replace(/[^a-z0-9]/g, '')) };
+      }
+      function parecido(pq, texto) {
+        const h = sonido(base(texto));
+        if (pq.junto.length >= 4 && h.replace(/[^a-z0-9]/g, '').includes(pq.junto)) return true;   // "cor ei5"
+        let partes = null;
+        return pq.palabras.every(w => {
+          if (/^\d+$/.test(w)) return new RegExp('(^|[^\\d.])' + w + '(?![\\d.]\\d|\\d|x)').test(h);   // "7" = numero completo
+          if (h.includes(w)) return true;
+          const lim = w.length >= 8 ? 2 : w.length >= 4 ? 1 : 0;
+          if (!lim) return false;
+          partes = partes || h.split(/[^a-z0-9]+/).filter(t => t.length >= 3);
+          return partes.some(t => (Math.abs(t.length - w.length) <= lim && dist(t, w) <= lim) ||
+                                  (t.length > w.length && dist(t.slice(0, w.length), w) <= lim));
+        });
+      }
+      // "Más relevantes": mayor puntaje = más parecido a lo que escribió el cliente
+      const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      function puntaje(texto, nombre, resto) {
+        const q = base(texto).trim();
+        if (!q) return 0;
+        const n = base(nombre), r = base(resto);
+        const palabras = q.split(/\s+/);
+        let s = 0;
+        if (n.includes(q)) s += 40;                         // frase completa y en el mismo orden, en el nombre
+        else if (r.includes(q)) s += 15;                    // ... o en la descripción
+        else if (new RegExp(palabras.map(escRe).join('.*')).test(n)) s += 10;   // mismo orden, separadas
+        if (n.startsWith(palabras[0])) s += 8;              // el nombre empieza con lo buscado
+        palabras.forEach(w => {
+          if (new RegExp('(^|[^a-z0-9])' + escRe(w)).test(n)) s += 12;   // palabra en el nombre
+          else if (n.includes(w)) s += 6;                   // parte de una palabra del nombre
+          else if (r.includes(w)) s += 2;                   // solo en la descripción
+        });
+        return s - Math.min(n.length, 200) / 50;            // empate: nombre más corto (más preciso) primero
+      }
+      return { preparar, parecido, puntaje };
+    })();
+
+    // En suministros los códigos se escriben con o sin guion: "TN-3609" = "TN3609", "HL-L5210DN" = "HLL5210DN"
+    function norm(s) {
+      return (s || '').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/(\d)\s+(gb|tb|ghz|hz|mp|w|ml|mm)\b/g, '$1$2').replace(/([a-z0-9])-(?=[a-z0-9])/g, '$1');
+    }
+    // colores y tipos en inglés y en español, para que "toner negro" encuentre "BLACK TONER"
+    const SINONIMOS = [[/black|negro|\bbk\b/, 'negro black'], [/yellow|amarill/, 'amarillo yellow'],
+      [/cyan|cian/, 'cian cyan'], [/magenta/, 'magenta'], [/\bdrum\b|tambor/, 'tambor drum'],
+      [/fusor|fuser/, 'fusor fuser'], [/waste|desperdicio/, 'desperdicio residuos waste'],
+      [/maintenance|mant\.?\b|mantenimiento/, 'mantenimiento maintenance'], [/hewlett|\bhp\b/, 'hp']];
+    function esc(s) {
+      return (s || '').toString().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function soles(n) {
+      return 'S/ ' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>';
+
+    function fila(p) {
+      const msg = 'Hola Binacor, me interesa: ' + p.n + (p.p ? ' a ' + soles(p.p) : '') + '. ¿Está disponible?';
+      const precio = p.p ? `<div class="precio">${soles(p.p)}</div>` : '<div class="precio consultar">Precio a consultar</div>';
+      return `
+        <div class="fila">
+          <div>
+            <div class="nombre">${esc(p.n)}</div>
+            <div class="meta"><span class="cat">${esc(p.c)}</span><span>${esc(p.m)}</span>
+              <span class="badge ok">Stock disponible</span>${p.u ? '<span class="badge warn">Pocas unidades</span>' : ''}</div>
+          </div>
+          ${precio}
+          <a class="quiero" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${WA_ICON} ${p.p ? 'Lo quiero' : 'Consultar'}</a>
+        </div>`;
+    }
+
+    function filtrar() {
+      const q = norm(qEl.value.trim());
+      // número corto suelto ("7") = número completo; números de 3+ cifras ("664") pueden ser parte de un código ("T664320")
+      const pruebas = (q ? q.split(/\s+/) : []).map(w => /^\d{1,2}$/.test(w)
+        ? (h => new RegExp('(^|[^\\d.])' + w + '(?![\\d.]\\d|\\d|x)').test(h))
+        : (h => h.includes(w)));
+      const marca = marcaEl.value, sort = sortEl.value;
+      const pasa = p => (!catSel || p.c === catSel) && (!marca || p.m === marca);
+      filtrados = PRODUCTS.filter(p => pasa(p) && pruebas.every(f => f(p._hay)));
+      let parecidos = false;
+      if (q && !filtrados.length) {   // nada exacto: probar con tolerancia a errores de escritura
+        const pq = Busqueda.preparar(q);
+        filtrados = PRODUCTS.filter(p => pasa(p) && Busqueda.parecido(pq, p._hay));
+        parecidos = filtrados.length > 0;
+      }
+      document.getElementById('parecidos').textContent = parecidos ? ` parecidos a «${qEl.value.trim()}»` : '';
+      const conPrecio = (a, b) => (!a.p) - (!b.p);   // los "a consultar" al final
+      if (sort === 'rel' && q) {
+        const pts = new Map(filtrados.map(p => [p, Busqueda.puntaje(q, norm(p.n), p._hay)]));
+        filtrados.sort((a, b) => pts.get(b) - pts.get(a) || conPrecio(a, b) || a.p - b.p);
+      }
+      else if (sort === 'price-asc') filtrados.sort((a, b) => conPrecio(a, b) || a.p - b.p);
+      else if (sort === 'price-desc') filtrados.sort((a, b) => conPrecio(a, b) || b.p - a.p);
+      else if (sort === 'name') filtrados.sort((a, b) => a.n.localeCompare(b.n));
+      else filtrados.sort((a, b) => posCat(a.c) - posCat(b.c) || a.m.localeCompare(b.m) || a.n.localeCompare(b.n));   // tintas y tóner primero
+      document.getElementById('resultCount').textContent = filtrados.length.toLocaleString('en-US');
+      grid.innerHTML = '';
+      mostrados = 0;
+      if (!filtrados.length) {
+        const txt = qEl.value.trim();
+        const msg = 'Hola Binacor, ¿tienen ' + (txt || 'este suministro') + '?';
+        emptyEl.innerHTML = 'No encontramos ese suministro en la lista. ' +
+          `<a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Pregúntenos por WhatsApp</a>: lo conseguimos.`;
+        emptyEl.style.display = 'block';
+        grid.style.display = 'none';
+        masBox.style.display = 'none';
+        return;
+      }
+      emptyEl.style.display = 'none';
+      grid.style.display = '';
+      mostrarMas();
+    }
+
+    function mostrarMas() {
+      const lote = filtrados.slice(mostrados, mostrados + POR_PAGINA);
+      grid.insertAdjacentHTML('beforeend', lote.map(fila).join(''));
+      mostrados += lote.length;
+      const quedan = filtrados.length - mostrados;
+      masBox.style.display = quedan > 0 ? 'flex' : 'none';
+      document.getElementById('masBtn').textContent = `Ver más productos (${quedan.toLocaleString('en-US')} restantes)`;
+    }
+
+    // datos para buscar
+    PRODUCTS.forEach(p => {
+      let h = norm([p.n, p.m, p.c].join(' '));
+      SINONIMOS.forEach(([re, extra]) => { if (re.test(h)) h += ' ' + extra; });
+      p._hay = h;
+    });
+
+    // botones de categoría con su cantidad
+    const cuenta = {};
+    PRODUCTS.forEach(p => { cuenta[p.c] = (cuenta[p.c] || 0) + 1; });
+    const ORDEN = ['Tintas', 'Tóner', 'Cintas y etiquetas', 'Papel', 'Repuestos y mantenimiento', 'Accesorios de impresora', 'Impresoras y escáneres'];
+    const posCat = c => (ORDEN.indexOf(c) + 1) || 99;
+    const cats = Object.keys(cuenta).sort((a, b) => posCat(a) - posCat(b) || a.localeCompare(b));
+    const chips = document.getElementById('chips');
+    chips.innerHTML = `<button class="chip activo" type="button" data-cat="">Todo <span>${PRODUCTS.length}</span></button>` +
+      cats.map(c => `<button class="chip" type="button" data-cat="${esc(c)}">${esc(c)} <span>${cuenta[c]}</span></button>`).join('');
+    chips.addEventListener('click', e => {
+      const b = e.target.closest('.chip');
+      if (!b) return;
+      catSel = b.dataset.cat;
+      chips.querySelectorAll('.chip').forEach(x => x.classList.toggle('activo', x === b));
+      filtrar();
+    });
+    [...new Set(PRODUCTS.map(p => p.m))].sort().forEach(m => {
+      const o = document.createElement('option'); o.value = m; o.textContent = m; marcaEl.appendChild(o);
+    });
+
+    let tiempo;
+    qEl.addEventListener('input', () => { clearTimeout(tiempo); tiempo = setTimeout(filtrar, 200); });
+    [marcaEl, sortEl].forEach(el => el.addEventListener('change', filtrar));
+    document.getElementById('masBtn').addEventListener('click', mostrarMas);
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      qEl.value = ''; marcaEl.value = ''; sortEl.value = 'rel'; catSel = '';
+      chips.querySelectorAll('.chip').forEach(x => x.classList.toggle('activo', !x.dataset.cat));
+      filtrar();
+    });
+    const qUrl = new URLSearchParams(location.search).get('q');
+    if (qUrl) qEl.value = qUrl;
+    filtrar();
+  </script>
+</body>
+</html>
