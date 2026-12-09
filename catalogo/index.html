@@ -68,7 +68,8 @@
     .precio { font-size: 22px; font-weight: 700; color: #0b5f3c; }
     .badges { display: flex; gap: 6px; flex-wrap: wrap; }
     .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .badge.pedido { background: var(--info-bg); color: var(--info); border: 1px solid #d3e0f0; }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #cde8d8; }
+    .badge.transito { background: var(--info-bg); color: var(--info); border: 1px solid #d3e0f0; }
     .badge.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #f2dfb8; }
     .quiero { margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 7px; background: #1faa53; color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; padding: 9px 12px; border-radius: 7px; }
     .quiero:hover { background: #178a43; }
@@ -220,9 +221,17 @@
     }
     const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>';
 
+    // nivel de stock (nunca la cantidad): d disponible, p pocas unidades, t en transito
+    function estado(p) { return p.e || (p.u ? 'p' : 'd'); }
+    function estadoStock(p) {
+      const e = estado(p);
+      if (e === 't') return `<span class="badge transito">En tránsito${p.f ? ' &middot; llega aprox. ' + esc(p.f) : ''}</span>`;
+      return '<span class="badge ok">Stock disponible &middot; 24/48 h</span>' +
+             (e === 'p' ? '<span class="badge warn">Pocas unidades</span>' : '');
+    }
     function tarjeta(p, idx) {
-      const msg = 'Hola Binacor, me interesa este producto por pedido: ' + p.n + (p.pn ? ' (N° parte ' + p.pn + ')' : '') +
-        ' a ' + soles(p.p) + '. ¿Está disponible?';
+      const msg = 'Hola Binacor, me interesa este producto ' + (estado(p) === 't' ? '(en tránsito)' : 'por pedido') + ': ' +
+        p.n + (p.pn ? ' (N° parte ' + p.pn + ')' : '') + ' a ' + soles(p.p) + '. ¿Está disponible?';
       const foto = p.i
         ? `<button class="foto" type="button" data-idx="${idx}" aria-label="Ampliar foto"><img src="${esc(p.i)}" alt="${esc(p.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML='<div class=&quot;foto sin&quot;>Sin imagen</div>'" /></button>`
         : `<div class="foto sin">Sin imagen</div>`;
@@ -235,10 +244,7 @@
             <div class="desc">${esc(p.n)}</div>
             ${p.d ? `<div class="det">${esc(p.d)}</div>` : ''}
             <div class="code">${esc(p.m)}${p.pn ? ' &middot; N° parte ' + esc(p.pn) : ''}${gar}</div>
-            <div class="badges">
-              <span class="badge pedido">Por pedido &middot; 24/48 h</span>
-              ${p.u ? '<span class="badge warn">Últimas unidades</span>' : ''}
-            </div>
+            <div class="badges">${estadoStock(p)}</div>
             <div class="precios"><span class="precio">${soles(p.p)}</span></div>
             <a class="quiero" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${WA_ICON} Lo quiero</a>
           </div>
