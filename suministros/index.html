@@ -332,7 +332,7 @@
 
     // datos para buscar
     PRODUCTS.forEach(p => {
-      let h = norm([p.n, p.m, p.c].join(' '));
+      let h = norm([p.n, p.m, p.c, 'suministros de impresora impresoras'].join(' '));   // "suministros" desde el buscador del inicio
       SINONIMOS.forEach(([re, extra]) => { if (re.test(h)) h += ' ' + extra; });
       p._hay = h;
     });
