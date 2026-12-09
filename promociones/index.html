@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promociones - BINACOR</title>
+  <meta name="description" content="Promociones de Binacor: productos de tecnología con stock a precios especiales." />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --ink: #1f2a37;
+      --muted: #5f6b7a;
+      --line: #dbe3ee;
+      --brand: #0f5f9c;
+      --brand-dark: #0b4a79;
+      --ok: #1a7a46;
+      --ok-bg: #e8f6ee;
+      --warn: #a35a00;
+      --warn-bg: #fff5e3;
+      --promo: #c8102e;
+      --shadow: 0 2px 8px rgba(20, 35, 52, 0.06);
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.4;
+    }
+    .wrap { max-width: 1480px; margin: 0 auto; padding: 24px 20px 40px; }
+    header.hero {
+      background: linear-gradient(135deg, #0b4a79 0%, #1270b3 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 28px 28px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .hero-top { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .brand-block h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: 0.5px; }
+    .brand-block .sub { margin: 0; font-size: 15px; opacity: 0.95; }
+    .brand-block .ruc { margin-top: 8px; font-size: 13px; opacity: 0.9; }
+    .contact { text-align: right; font-size: 13px; line-height: 1.7; opacity: 0.95; }
+    .contact a { color: #fff; text-decoration: underline; }
+    .hero-meta {
+      margin-top: 18px; padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.25);
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-end;
+    }
+    .hero-meta h2 { margin: 0; font-size: 22px; font-weight: 600; }
+    .hero-meta .updated { font-size: 13px; opacity: 0.92; }
+    .note-bar {
+      background: #fff9e8; border: 1px solid #f0e2b8; color: #5c4a12;
+      padding: 12px 16px; border-radius: 8px; font-size: 13px; margin-bottom: 18px;
+    }
+    .note-bar strong { color: #3d310b; }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+    .stat .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat .value { font-size: 24px; font-weight: 700; color: var(--brand-dark); margin-top: 4px; }
+
+    .toolbar {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 16px; box-shadow: var(--shadow); margin-bottom: 16px;
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; min-width: 160px; flex: 1 1 180px; }
+    .field.search { flex: 2 1 280px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .field input, .field select {
+      padding: 10px 12px; border: 1px solid #cfd9e5; border-radius: 7px; font-size: 14px;
+      color: var(--ink); background: #fff; min-height: 40px;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: #6aa7d8; box-shadow: 0 0 0 3px rgba(18, 112, 179, 0.1); }
+    .toolbar-actions { display: flex; gap: 8px; align-items: flex-end; flex: 0 0 auto; }
+    .btn {
+      padding: 10px 14px; border-radius: 7px; border: 1px solid #c7d6e6; background: #fff;
+      color: var(--ink); font-size: 13px; cursor: pointer; min-height: 40px; white-space: nowrap;
+    }
+    .btn:hover { background: #f6f9fc; }
+    .btn.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .btn.primary:hover { background: var(--brand-dark); }
+
+    .results-bar {
+      display: flex; justify-content: space-between; gap: 12px; align-items: center;
+      margin: 10px 2px 12px; font-size: 13px; color: var(--muted); flex-wrap: wrap;
+    }
+    .results-bar .count strong { color: var(--ink); }
+
+    /* tarjetas de producto */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden; position: relative;
+    }
+    .card .foto {
+      background: #fff; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid #eef2f7; cursor: zoom-in; padding: 10px; border: 0; width: 100%;
+    }
+    .card .foto img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .card .foto.sin { cursor: default; color: #a7b2bf; font-size: 13px; }
+    .dto {
+      position: absolute; top: 10px; left: 10px; background: var(--promo); color: #fff;
+      font-weight: 700; font-size: 13px; padding: 4px 9px; border-radius: 999px;
+    }
+    .card .info { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .cat { font-size: 11px; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 0.4px; }
+    .desc { font-size: 13.5px; font-weight: 600; color: #2c3a4a; }
+    .code { font-family: Consolas, "SFMono-Regular", monospace; font-size: 11.5px; color: #55657a; }
+    .precios { margin-top: auto; padding-top: 6px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .precio { font-size: 22px; font-weight: 700; color: #0b5f3c; }
+    .antes { font-size: 13.5px; color: #8a96a3; text-decoration: line-through; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; align-self: flex-start; }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #cde8d8; }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #f2dfb8; }
+    .quiero {
+      margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 7px;
+      background: #1faa53; color: #fff; text-decoration: none; font-weight: 600; font-size: 14px;
+      padding: 9px 12px; border-radius: 7px;
+    }
+    .quiero:hover { background: #178a43; }
+    .quiero svg { width: 17px; height: 17px; fill: currentColor; }
+
+    .empty { padding: 40px 20px; text-align: center; color: var(--muted); font-size: 15px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+
+    /* foto ampliada */
+    .visor { position: fixed; inset: 0; background: rgba(10, 18, 28, 0.8); display: none; align-items: center; justify-content: center; z-index: 10; padding: 20px; }
+    .visor.abierto { display: flex; }
+    .visor figure { margin: 0; background: #fff; border-radius: 12px; padding: 16px; max-width: min(720px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 10px; }
+    .visor img { max-width: 100%; max-height: 70vh; object-fit: contain; }
+    .visor figcaption { font-size: 14px; color: var(--ink); }
+    .visor button { align-self: flex-end; }
+
+    footer {
+      margin-top: 22px; padding: 16px 4px; font-size: 12px; color: #667587;
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line);
+    }
+    .footer-note { max-width: 900px; }
+
+    @media (max-width: 800px) {
+      .contact { text-align: left; }
+      .hero-top { flex-direction: column; }
+      .brand-block h1 { font-size: 26px; }
+      .wrap { padding: 14px 12px 28px; }
+      header.hero { padding: 20px 18px; }
+    }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .card .info { padding: 10px; }
+      .desc { font-size: 12.5px; }
+      .precio { font-size: 18px; }
+      .quiero { font-size: 13px; padding: 8px; }
+    }
+    @page { size: A4 portrait; margin: 8mm; }
+    @media print {
+      body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .wrap { max-width: none; padding: 0; }
+      header.hero { box-shadow: none; border-radius: 8px; padding: 14px 16px; margin-bottom: 10px; }
+      .brand-block h1 { font-size: 22px; }
+      .hero-meta h2 { font-size: 16px; }
+      .note-bar { margin-bottom: 10px; padding: 8px 10px; font-size: 10px; }
+      .stats, .toolbar, .toolbar-actions, .results-bar, .quiero, .visor { display: none !important; }
+      .grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .card { box-shadow: none; break-inside: avoid; }
+      .card .foto { padding: 6px; }
+      .card .info { padding: 8px; gap: 3px; }
+      .desc { font-size: 9.5px; }
+      .cat, .code, .badge { font-size: 8px; }
+      .precio { font-size: 14px; }
+      .antes { font-size: 9.5px; }
+      .dto { font-size: 9px; }
+      footer { margin-top: 10px; font-size: 9px; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand-block">
+          <h1>BINACOR</h1>
+          <p class="sub">Binary Corporation S.A.C.</p>
+          <p class="ruc">RUC 20555780525</p>
+        </div>
+        <div class="contact">
+          <div>WhatsApp: 998 370 501 &middot; 923 012 612</div>
+          <div>Email: <a href="mailto:ventas@binacorsac.com">ventas@binacorsac.com</a></div>
+          <div>Web: <a href="https://binacorsac.com/" target="_blank" rel="noopener">https://binacorsac.com/</a></div>
+          <div>Av. Bolivia 148, tienda 619, Pje. H, Primer Piso &ndash; Cercado de Lima</div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <h2>Promociones</h2>
+        <div class="updated">Válidas hasta el 07/01/2027 o hasta agotar stock</div>
+      </div>
+    </header>
+
+    <div class="note-bar">
+      <strong>Precios en soles (S/), IGV incluido.</strong> Válidos hasta la fecha indicada o hasta agotar stock. Confirme disponibilidad antes de su compra.
+      &nbsp;|&nbsp; Pague con transferencia, depósito o tarjeta Visa (recargo de 5%). <a href="https://binacorsac.com/#pagos">Ver medios de pago</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="label">Productos en promoción</div>
+        <div class="value" id="statTotal">0</div>
+      </div>
+      <div class="stat">
+        <div class="label">Categorías</div>
+        <div class="value" id="statCats">0</div>
+      </div>
+      <div class="stat">
+        <div class="label">Mostrando</div>
+        <div class="value" id="statShowing">0</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="field search">
+        <label for="q">Buscar (código, producto, marca, etc.)</label>
+        <input id="q" type="search" placeholder="Ej: monitor, SSD, Logitech, tinta..." />
+      </div>
+      <div class="field">
+        <label for="cat">Categoría</label>
+        <select id="cat">
+          <option value="">Todas las categorías</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sort">Ordenar por</label>
+        <select id="sort">
+          <option value="cat">Categoría y precio</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+          <option value="dto">Mayor descuento</option>
+        </select>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn" id="clearBtn" type="button">Limpiar</button>
+        <button class="btn primary" id="printBtn" type="button">Imprimir / PDF</button>
+      </div>
+    </div>
+
+    <div class="results-bar">
+      <div class="count"><strong id="resultCount">0</strong> productos encontrados</div>
+      <div>Moneda: Soles (PEN) &middot; IGV incluido</div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div id="empty" class="empty" style="display:none;">No se encontraron productos con los filtros seleccionados.</div>
+
+    <footer>
+      <div class="footer-note">
+        BINACOR - Binary Corporation S.A.C. &middot; RUC 20555780525 &middot; Av. Bolivia 148, tienda 619, Pje. H, Primer Piso &ndash; Cercado de Lima<br />
+        Promociones válidas hasta la fecha indicada o hasta agotar stock. Imágenes referenciales.
+      </div>
+      <div><a href="https://binacorsac.com/">binacorsac.com</a> &middot; <a href="https://binacorsac.com/laptops/">Precios de Laptops</a></div>
+    </footer>
+  </div>
+
+  <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto del producto">
+    <figure>
+      <button class="btn" type="button" id="cerrarVisor">Cerrar ✕</button>
+      <img id="visorImg" alt="" />
+      <figcaption id="visorTxt"></figcaption>
+    </figure>
+  </div>
+
+  <script>
+    const PRODUCTS = [{"Codigo": "100110", "Categoria": "Accesorios", "Descripcion": "FUNDA PARA LAPTOP SULING 14\"", "PN": "FAB NACIONAL", "Precio": 15.0, "Antes": 18.1, "Ultimas": true, "Img": true}, {"Codigo": "100111", "Categoria": "Accesorios", "Descripcion": "FUNDA PARA LAPTOP SULING 15\"", "PN": "FAB NACIONAL", "Precio": 15.0, "Antes": 18.1, "Ultimas": false, "Img": true}, {"Codigo": "100066", "Categoria": "Accesorios", "Descripcion": "PRESENTADOR INALÁMBRICO GENÉRICO PARA DIAPOSITIVAS", "PN": "", "Precio": 30.0, "Antes": 40.0, "Ultimas": true, "Img": true}, {"Codigo": "100434", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR CONVERTIDOR GLINK HDMI A VGA + AUDIO 1080P GL-001", "PN": "GL-001", "Precio": 30.0, "Antes": 37.05, "Ultimas": true, "Img": true}, {"Codigo": "100276", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR DE AUDIO GENERICO SPLITTER JACK A 2 AUDIFONOS HEMBRAS 3.5MM", "PN": "EXT2*1", "Precio": 5.5, "Antes": 7.45, "Ultimas": true, "Img": true}, {"Codigo": "100268", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR DONGLE BLUETOOTH CSR 5.0 USB", "PN": "", "Precio": 25.0, "Antes": 38.16, "Ultimas": true, "Img": true}, {"Codigo": "100003", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR GENERICO DE AUDIO JACK HEMBRA A 2 RCA MACHO 3.5MM", "PN": "EXT1*2", "Precio": 15.0, "Antes": 20.0, "Ultimas": false, "Img": true}, {"Codigo": "100005", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR GENERICO DISPLAYPORT MACHO (CPU) A HDMI HEMBRA (MONITOR) (4K) 1.8MTS", "PN": "DP-HDMI4K", "Precio": 15.0, "Antes": 20.0, "Ultimas": false, "Img": true}, {"Codigo": "100006", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR GENERICO DISPLAYPORT MACHO (CPU) A VGA HEMBRA (MONITOR)", "PN": "", "Precio": 16.0, "Antes": 22.0, "Ultimas": false, "Img": true}, {"Codigo": "100009", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR GENERICO SATA III A USB 3.0 + USB 2.0", "PN": "SATA-USB3.0", "Precio": 16.0, "Antes": 21.95, "Ultimas": true, "Img": true}, {"Codigo": "100010", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR GENERICO TIPO C MACHO A HDMI HEMBRA", "PN": "", "Precio": 20.0, "Antes": 30.0, "Ultimas": false, "Img": true}, {"Codigo": "100011", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR GENERICO USB 3.0 A RJ45 USB LAN ETHERNET + HUB 3 PUERTOS", "PN": "RJ45-UTP5M", "Precio": 30.0, "Antes": 40.17, "Ultimas": true, "Img": true}, {"Codigo": "100012", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR GIGABIT LAN RJ45 A USB 3.0 10/100/1000MBPS", "PN": "LV-SW08", "Precio": 30.0, "Antes": 38.74, "Ultimas": true, "Img": true}, {"Codigo": "100113", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR HUB GENERICO TIPO C A 3 PUERTOS USB + PUERTO LAN", "PN": "RJ45-UTP3M", "Precio": 35.0, "Antes": 44.35, "Ultimas": true, "Img": true}, {"Codigo": "100269", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR LV-UW06 NANO WIFI INALÁMBRICO USB 950MBPS USB", "PN": "", "Precio": 20.0, "Antes": 22.99, "Ultimas": false, "Img": true}, {"Codigo": "100270", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR LV-UW06RK NANO WIFI INALÁMBRICO USB 1200MBPS USB", "PN": "", "Precio": 20.0, "Antes": 22.63, "Ultimas": false, "Img": true}, {"Codigo": "100507", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR OTG TIPO C A USB-A 3.0", "PN": "6983646411967", "Precio": 12.0, "Antes": 20.0, "Ultimas": true, "Img": true}, {"Codigo": "100271", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR SOUND AUDIO USB CONTROLLER - AUDIO JACK A USB CONVERTIDOR", "PN": "", "Precio": 7.5, "Antes": 10.0, "Ultimas": false, "Img": true}, {"Codigo": "100008", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR TYPE-C A INTERNET (RJ45) PARA COMPUTADORAS Y CELULARES. MATERIAL: ALEACION DE ALUMINIO.", "PN": "LV-SW05", "Precio": 25.0, "Antes": 35.0, "Ultimas": true, "Img": true}, {"Codigo": "100365", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR UGREEN CM209 50922 USB 3.0 A RJ45", "PN": "50922", "Precio": 50.0, "Antes": 82.4, "Ultimas": true, "Img": true}, {"Codigo": "100363", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR UGREEN DVI MACHO A HDMI HEMBRA 22CM NEGRO BIDIRECCIONAL", "PN": "20118", "Precio": 30.0, "Antes": 63.88, "Ultimas": true, "Img": true}, {"Codigo": "100355", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR USB TP-LINK AC1300 ARCHER T3U NANO", "PN": "ARCHER T3U NANO", "Precio": 35.0, "Antes": 61.59, "Ultimas": true, "Img": true}, {"Codigo": "100013", "Categoria": "Adaptadores", "Descripcion": "ADAPTADOR USB3.0 A HDMI. CONECTA UNA COMPUTADORA A TRAVÉS DE USB 3.0 A HDTV, MONITOR O PROYECTORES CON HDMI. COMBINA TARJETAS DE VIDEO Y AUDIO A TRAVÉS DE UN SOLO CABLE USB Y UN CABLE HDMI.", "PN": "", "Precio": 20.0, "Antes": 30.0, "Ultimas": true, "Img": true}, {"Codigo": "100407", "Categoria": "Adaptadores", "Descripcion": "CABLE DE PODER TC TECHNOLOGY TIPO D", "PN": "", "Precio": 3.5, "Antes": 4.93, "Ultimas": true, "Img": true}, {"Codigo": "100029", "Categoria": "Adaptadores", "Descripcion": "CABLE DE PODER TC TECHNOLOGY TIPO TREBOL 1.5MTS PARA LAPTOP", "PN": "PM3L-1.5M", "Precio": 4.5, "Antes": 8.69, "Ultimas": false, "Img": true}, {"Codigo": "100030", "Categoria": "Adaptadores", "Descripcion": "CABLE DELCOM VGA M/M 3MTS", "PN": "VGA-M/M", "Precio": 20.0, "Antes": 21.2, "Ultimas": true, "Img": true}, {"Codigo": "100034", "Categoria": "Adaptadores", "Descripcion": "CABLE EXTENSION DE AUDIO ESTEREO PLUG 3.5MM 1.5MTS.", "PN": "AUDM/H1.5M", "Precio": 15.0, "Antes": 20.76, "Ultimas": true, "Img": true}, {"Codigo": "100038", "Categoria": "Adaptadores", "Descripcion": "CABLE HDMI UGREEN HD104 2.0 4K 30HZ 15 METROS (10111)", "PN": "10111", "Precio": 90.0, "Antes": 118.7, "Ultimas": true, "Img": true}, {"Codigo": "100032", "Categoria": "Adaptadores", "Descripcion": "CABLE HDTV PREMIUM HIGH SPEED 4K 3MTS", "PN": "HDMI-4K3M", "Precio": 15.0, "Antes": 23.03, "Ultimas": true, "Img": true}, {"Codigo": "100033", "Categoria": "Adaptadores", "Descripcion": "CABLE HIGH SPEED HDTV HDMI A HDMI 1.8MTS", "PN": "HDMI-M/M1.8M", "Precio": 10.0, "Antes": 15.0, "Ultimas": false, "Img": true}, {"Codigo": "100405", "Categoria": "Adaptadores", "Descripcion": "CABLE TC TECHNOLOGY DISPLAYPORT A MINI DISPLAYPORT", "PN": "", "Precio": 25.0, "Antes": 36.73, "Ultimas": true, "Img": true}, {"Codigo": "100035", "Categoria": "Adaptadores", "Descripcion": "CABLE TC TECHNOLOGY HDMI A HDMI 1.5MTS", "PN": "HDMIM/M1.5M", "Precio": 10.0, "Antes": 12.14, "Ultimas": true, "Img": true}, {"Codigo": "100036", "Categoria": "Adaptadores", "Descripcion": "CABLE TC TECHNOLOGY USB 3.0 A USB MICRO B 20CM AZUL", "PN": "USB3.0MB20CM", "Precio": 10.0, "Antes": 13.9, "Ultimas": false, "Img": true}, {"Codigo": "100037", "Categoria": "Adaptadores", "Descripcion": "CABLE UGREEN 40104 HDMI A HDMI DE 10 MTS 4K", "PN": "40104", "Precio": 90.0, "Antes": 140.16, "Ultimas": true, "Img": true}, {"Codigo": "100366", "Categoria": "Adaptadores", "Descripcion": "CABLE UGREEN DISPLAYPORT MACHO A DVI MACHO DE 2M (10221) NEGRO", "PN": "10221", "Precio": 25.0, "Antes": 34.93, "Ultimas": true, "Img": true}, {"Codigo": "100007", "Categoria": "Adaptadores", "Descripcion": "CONVERTIDOR GENERICO HDMI MACHO (CPU) A VGA HEMBRA (MONITOR) + AUDIO", "PN": "RV-33 N/B", "Precio": 15.0, "Antes": 22.0, "Ultimas": false, "Img": true}, {"Codigo": "100403", "Categoria": "Adaptadores de Red", "Descripcion": "ADAPTADOR DE RED TP-LINK ARCHER T2U PLUS AC600", "PN": "AC600-T2UPLUS", "Precio": 50.0, "Antes": 63.88, "Ultimas": true, "Img": true}, {"Codigo": "100234", "Categoria": "Adaptadores de Red", "Descripcion": "TARJETA DE RED TP-LINK TL-WN781ND", "PN": "TL-WN781ND", "Precio": 40.0, "Antes": 49.28, "Ultimas": true, "Img": true}, {"Codigo": "100428", "Categoria": "All in One", "Descripcion": "AIO HP ALL IN ONE 205 G8 R7-5700U/ 8GB/ 512GB/ W10PRO/ 637L5LT/ 23.8AIO HP ALL IN ONE 205 G8 R7-5700U/ 8GB/ 512GB/ W10PRO/ 637L5LT/ 23.8 PULGADAS", "PN": "5Z7B7LA#ABM", "Precio": 2200.0, "Antes": 2500.0, "Ultimas": true, "Img": true}, {"Codigo": "100019", "Categoria": "Antivirus", "Descripcion": "ANTIVIRUS ESET NOD32 EDICIÓN 2024 - 5 EQUIPOS LICENCIA 1 AÑO", "PN": "S11010219", "Precio": 150.0, "Antes": 197.24, "Ultimas": true, "Img": true}, {"Codigo": "100021", "Categoria": "Audio", "Descripcion": "AUDIFONO CAT EAR P39M LED", "PN": "EAR P39M", "Precio": 25.0, "Antes": 30.66, "Ultimas": true, "Img": true}, {"Codigo": "100026", "Categoria": "Audio", "Descripcion": "AUDIFONO GAMER 7.1 USB HALION HA-Z40 RGB", "PN": "HA-Z40", "Precio": 120.0, "Antes": 136.52, "Ultimas": true, "Img": true}, {"Codigo": "100027", "Categoria": "Audio", "Descripcion": "AUDIFONO GAMING LOGITECH G335 BLACK", "PN": "981-000977", "Precio": 180.0, "Antes": 210.49, "Ultimas": true, "Img": true}, {"Codigo": "100025", "Categoria": "Audio", "Descripcion": "AUDIFONO HALION PARA PC HALION T21", "PN": "T21", "Precio": 25.0, "Antes": 35.88, "Ultimas": true, "Img": true}, {"Codigo": "100467", "Categoria": "Audio", "Descripcion": "AUDIFONOS GAMING TEROS TE-8171N RGB", "PN": "TE8171N", "Precio": 40.0, "Antes": 52.5, "Ultimas": true, "Img": true}, {"Codigo": "100140", "Categoria": "Audio", "Descripcion": "MICROFONO OMNIDIRECCIONAL M-306 USB", "PN": "CEL-BOLSA", "Precio": 12.0, "Antes": 17.81, "Ultimas": true, "Img": true}, {"Codigo": "100022", "Categoria": "Audio", "Descripcion": "MICROFONO Y AUDIFONO HALION HA-305 ROJO", "PN": "HA-305-ROJO", "Precio": 25.0, "Antes": 35.88, "Ultimas": true, "Img": true}, {"Codigo": "100354", "Categoria": "Audio", "Descripcion": "MICRÓFONO REDRAGON FIFINE K669PRO3 CON SOPORTE", "PN": "10020871", "Precio": 180.0, "Antes": 224.84, "Ultimas": true, "Img": true}, {"Codigo": "100450", "Categoria": "Audio", "Descripcion": "PARLANTE CREATIVE PEBBLE SE RGB 2.0 4.4W / 8.8W 3.5MM USB-POWER BLACK (51MF1725AA000)", "PN": "51MF1725AA000", "Precio": 80.0, "Antes": 97.46, "Ultimas": true, "Img": true}, {"Codigo": "100187", "Categoria": "Audio", "Descripcion": "PARLANTE HALION 2.1 GAMER USB HA-S25 RGB", "PN": "HA-S25 RGB", "Precio": 50.0, "Antes": 77.56, "Ultimas": true, "Img": true}, {"Codigo": "100191", "Categoria": "Audio", "Descripcion": "PARLANTE INALAMBRICO HALION HA-R63 POWER 150W", "PN": "HA-R63", "Precio": 220.0, "Antes": 250.94, "Ultimas": true, "Img": true}, {"Codigo": "100192", "Categoria": "Audio", "Descripcion": "PARLANTE INALAMBRICO HOPESTAR P32 MINI LED", "PN": "P32MINI", "Precio": 115.0, "Antes": 131.4, "Ultimas": true, "Img": true}, {"Codigo": "100194", "Categoria": "Audio", "Descripcion": "PARLANTE INALÁMBRICO KISONLI Q3 BLUETOOTH Q3", "PN": "Q3", "Precio": 40.0, "Antes": 47.5, "Ultimas": true, "Img": true}, {"Codigo": "100195", "Categoria": "Audio", "Descripcion": "PARLANTE MARVO SG-118 PARA JUEGOS RGB", "PN": "SG-118", "Precio": 40.0, "Antes": 49.28, "Ultimas": true, "Img": true}, {"Codigo": "100189", "Categoria": "Audio", "Descripcion": "PARLANTE USB HALION HA-S269 LED, BOCINA 2×2″ – 6W", "PN": "HA-S269", "Precio": 25.0, "Antes": 31.12, "Ultimas": true, "Img": true}, {"Codigo": "100448", "Categoria": "Balanceador de Carga", "Descripcion": "BALANCEADOR DE CARGA TP-LINK OMADA ER605 - ENRUTADOR VPN GIGABIT", "PN": "ER605", "Precio": 320.0, "Antes": 362.57, "Ultimas": true, "Img": true}, {"Codigo": "100422", "Categoria": "Bateria de Laptops", "Descripcion": "BATERIA COMPATIBLE ASUS X555 X555LA X555LD X555ILN C21N1347", "PN": "COMPATIBLE", "Precio": 100.0, "Antes": 120.0, "Ultimas": true, "Img": true}, {"Codigo": "100487", "Categoria": "Bateria de Laptops", "Descripcion": "BATERIA HP MB04XL", "PN": "", "Precio": 150.0, "Antes": 182.4, "Ultimas": true, "Img": true}, {"Codigo": "100423", "Categoria": "Caja Pase", "Descripcion": "CAJA PASE 85X85X50 PVC C/CONO BLANCO TKL", "PN": "", "Precio": 4.5, "Antes": 6.0, "Ultimas": true, "Img": true}, {"Codigo": "100292", "Categoria": "Calculadora", "Descripcion": "CALCULADORA DE ESCRITORIO CASIO MS-80S/B/F", "PN": "MS-80S/B/F", "Precio": 35.0, "Antes": 42.9, "Ultimas": true, "Img": true}, {"Codigo": "100039", "Categoria": "Camara Web", "Descripcion": "CAMARA WEB GENERICA HIGH SOLUTION USB 2.0", "PN": "", "Precio": 38.0, "Antes": 48.09, "Ultimas": true, "Img": true}, {"Codigo": "100418", "Categoria": "Camaras", "Descripcion": "CAMARA DOMO HD TV 720P 2.8 IR 20 12VDC ST-D100TVI", "PN": "D100TVI", "Precio": 15.0, "Antes": 21.08, "Ultimas": true, "Img": true}, {"Codigo": "100367", "Categoria": "Camaras", "Descripcion": "CAMARA DOMO IP HIKVISION 2MP SMART HYBRID LIGHT 2.8MM CON IR Y AUDIO (2CD1123G2-LIU)", "PN": "DS2CD1123G2-LIU", "Precio": 150.0, "Antes": 172.31, "Ultimas": true, "Img": true}, {"Codigo": "100297", "Categoria": "Camaras", "Descripcion": "CAMARA HIKVISION (DS-2CD1143G0-I) H.265+ 4 MP", "PN": "DS-2CD1143G0-I", "Precio": 200.0, "Antes": 247.0, "Ultimas": true, "Img": true}, {"Codigo": "100457", "Categoria": "Camaras", "Descripcion": "CAMARA HIKVISION TUBO 2MP SMART HYBRID LIGHT IR 40M 2.8MM C/AUDIO 2 VIAS Y SIRENA", "PN": "DS2CE17D0T-LXTS", "Precio": 80.0, "Antes": 109.26, "Ultimas": true, "Img": true}, {"Codigo": "100291", "Categoria": "Camaras", "Descripcion": "CAMARA PTZ EXTERIOR E INTERIOR EWS-Q206A", "PN": "EWS-Q206A", "Precio": 200.0, "Antes": 225.25, "Ultimas": true, "Img": true}, {"Codigo": "100417", "Categoria": "Camaras", "Descripcion": "CAMARA TUBO IR TECNOLOGÍA HD-TVI HD720P – ST-T100TVI | STV", "PN": "ST-T100TVI", "Precio": 15.0, "Antes": 25.46, "Ultimas": true, "Img": true}, {"Codigo": "100299", "Categoria": "Camaras", "Descripcion": "CÁMARA DE INTERIOR HIKVISION 5MP (DS-2CE56HOT-ITPF) 2,8MM", "PN": "DS-2CE56HOT-ITPF", "Precio": 60.0, "Antes": 107.4, "Ultimas": true, "Img": true}, {"Codigo": "100296", "Categoria": "Camaras", "Descripcion": "CÁMARA HIKVISION DOMO DS-2CE71H0T-PIRLO 5MP DETECCIÓN PIR, ALARMA DE LUZ ESTROBOSCÓPICA, SALIDA DE ALARMA, LENTE DE 2.8MM 20MTS", "PN": "DS2CE71H0T-PIRLO", "Precio": 190.0, "Antes": 221.35, "Ultimas": true, "Img": true}, {"Codigo": "100290", "Categoria": "Camaras", "Descripcion": "CÁMARA TUBO EXTERIOR IR HD-TVI HD720P – ST-TV110HYB", "PN": "ST-TV110HYB", "Precio": 15.0, "Antes": 20.08, "Ultimas": true, "Img": true}, {"Codigo": "100040", "Categoria": "Cargadores", "Descripcion": "CARGADOR AC ASUS EXA0801XA (UL)", "PN": "", "Precio": 25.0, "Antes": 35.88, "Ultimas": true, "Img": true}, {"Codigo": "100041", "Categoria": "Cargadores", "Descripcion": "CARGADOR AC DANTRON (3892A327) PUNTA AMARILLA", "PN": "", "Precio": 25.0, "Antes": 35.88, "Ultimas": true, "Img": true}, {"Codigo": "100044", "Categoria": "Cargadores", "Descripcion": "CARGADOR AC HP PPP012L PA-1900-08R1 (393954-001) PUNTA AMARILLA", "PN": "", "Precio": 25.0, "Antes": 35.88, "Ultimas": true, "Img": true}, {"Codigo": "100043", "Categoria": "Cargadores", "Descripcion": "CARGADOR AC HP PPP09L PA-1650-02HC (380467-001) PUNTA AMARILLA", "PN": "", "Precio": 25.0, "Antes": 35.88, "Ultimas": true, "Img": true}, {"Codigo": "100042", "Categoria": "Cargadores", "Descripcion": "CARGADOR AC HP PPP09L PA-1650-02HN (463958-001) PUNTA AMARILLA", "PN": "", "Precio": 25.0, "Antes": 35.88, "Ultimas": true, "Img": true}, {"Codigo": "100045", "Categoria": "Cargadores", "Descripcion": "CARGADOR AC HP PPP09LH PA-1650-02HC (380467-001) PUNTA NEGRA", "PN": "", "Precio": 25.0, "Antes": 35.88, "Ultimas": true, "Img": true}, {"Codigo": "100046", "Categoria": "Cargadores", "Descripcion": "CARGADOR AC LENOVO ADP-90RH B (R33030) PUNTA AMARILLA", "PN": "", "Precio": 25.0, "Antes": 35.88, "Ultimas": true, "Img": true}, {"Codigo": "100497", "Categoria": "Cargadores", "Descripcion": "CARGADOR ASUS ADP-45BW A 19V 2.37A 45W, PUNTA 5.5*2.5MM", "PN": "ADP-45BW A", "Precio": 25.0, "Antes": 31.0, "Ultimas": true, "Img": true}, {"Codigo": "100498", "Categoria": "Cargadores", "Descripcion": "CARGADOR COMPATIBLE CON TOSHIBA SATELLITE PA3822U-1ACA", "PN": "PA3822U-1ACA", "Precio": 20.0, "Antes": 25.0, "Ultimas": true, "Img": true}, {"Codigo": "100047", "Categoria": "Cargadores", "Descripcion": "CARGADOR TOSHIBA PA-1900-24 PA3516U-1ACA (NSW21956)", "PN": "", "Precio": 25.0, "Antes": 35.88, "Ultimas": true, "Img": true}, {"Codigo": "100492", "Categoria": "Cases", "Descripcion": "CASE ANTRYX XTREME CERTIFICADO E230 PLUS 450W", "PN": "AC-XE230PSN-450CPR1", "Precio": 255.0, "Antes": 275.66, "Ultimas": true, "Img": true}, {"Codigo": "100277", "Categoria": "Cases", "Descripcion": "CASE ANTRYX XTREME NEO II B500W ARGB FAN X2 AC-XN02KW-500CP", "PN": "AC-XN02KW-500CP", "Precio": 230.0, "Antes": 248.93, "Ultimas": true, "Img": true}, {"Codigo": "100050", "Categoria": "Cases", "Descripcion": "CASE CYBERTEL CYBERMAX GAMING STRIKER CBX 5013 - BLANCO SIN FUENTE DE PODER", "PN": "CBX 5013W", "Precio": 95.0, "Antes": 118.7, "Ultimas": true, "Img": true}, {"Codigo": "100479", "Categoria": "Cases", "Descripcion": "CASE DATAONE ORION STAR 504 FUENTE 230 / 600W (STAR 504) NEGRO", "PN": "STAR 504", "Precio": 90.0, "Antes": 107.4, "Ultimas": false, "Img": true}, {"Codigo": "100463", "Categoria": "Cases", "Descripcion": "CASE ENKORE MISTIQUE ENK C2001 BLACK CON FUENTE 230W USB 2.0", "PN": "MISTIQUE - ENK C2001", "Precio": 90.0, "Antes": 109.5, "Ultimas": false, "Img": true}, {"Codigo": "100491", "Categoria": "Cases", "Descripcion": "CASE GAMER POLARIS CR13 ATX 500W", "PN": "500W POLARIS CR13", "Precio": 195.0, "Antes": 204.06, "Ultimas": true, "Img": true}, {"Codigo": "100482", "Categoria": "Cases", "Descripcion": "CASE HALION DRAGON FUENTE 500W (W-CF 500 DRAGON CR15) PANEL DE VIDRIO, 4 VENTILADORES, LED RGB, NEGRO", "PN": "CR15-B", "Precio": 199.0, "Antes": 208.5, "Ultimas": true, "Img": true}, {"Codigo": "100054", "Categoria": "Cases", "Descripcion": "CASE HALION MARTE CR28 FUENTE 500W", "PN": "CR28", "Precio": 180.0, "Antes": 197.36, "Ultimas": false, "Img": true}, {"Codigo": "100055", "Categoria": "Cases", "Descripcion": "CASE HALION SLIM SUPRA S609 MICRO ATX 350W", "PN": "S609A", "Precio": 160.0, "Antes": 180.42, "Ultimas": true, "Img": true}, {"Codigo": "100056", "Categoria": "Cases", "Descripcion": "CASE HALION STUKA CR11 ATX - FUENTE DE PODER 500W", "PN": "STUKA CR11", "Precio": 160.0, "Antes": 178.05, "Ultimas": true, "Img": true}, {"Codigo": "100481", "Categoria": "Cases", "Descripcion": "CASE ITVISIOU IT 1714 FUENTE 600W MICRO ATX USB 2.0 *2 FUENTE 230W HDD *2, SSD*3 AUDIO HD MEDIDA: 305 X 170 X 350 MM (LARGO X ANCHO X ALTO)", "PN": "1714", "Precio": 85.0, "Antes": 107.4, "Ultimas": false, "Img": true}, {"Codigo": "100062", "Categoria": "Cases", "Descripcion": "CASE ITVISIOU IT1709 FUENTE 600W MICRO-ATX MINI-ATX", "PN": "IT1709", "Precio": 80.0, "Antes": 92.76, "Ultimas": true, "Img": true}, {"Codigo": "100483", "Categoria": "Cases", "Descripcion": "CASE SLIM HALION SLIM S613 RGB FUENTE 350W", "PN": "S613", "Precio": 150.0, "Antes": 167.54, "Ultimas": false, "Img": true}, {"Codigo": "100480", "Categoria": "Cases", "Descripcion": "CASES SLIM HALION SUPRA ( MICRO ATX S607A ) 350W | NEGRO", "PN": "S607A", "Precio": 160.0, "Antes": 171.84, "Ultimas": false, "Img": true}, {"Codigo": "100061", "Categoria": "Cases para Disco", "Descripcion": "CASE HDD KESU K103 2.5\" INCH HARD DRIVE ENCLOSURE", "PN": "2.5HDD-2.0", "Precio": 25.0, "Antes": 32.97, "Ultimas": true, "Img": true}, {"Codigo": "100063", "Categoria": "Cases para Disco", "Descripcion": "CASE SSD GENERICO M.2 MIX COLOR MINI EXTERNAL USB 3.0", "PN": "", "Precio": 70.0, "Antes": 82.5, "Ultimas": true, "Img": true}, {"Codigo": "100064", "Categoria": "Cases para Disco", "Descripcion": "CASE SSD ORICO M.2 SOLIDO AZUL TRANSPARENTE TIPO-C", "PN": "TCM2M-C3-BL-BP", "Precio": 30.0, "Antes": 39.53, "Ultimas": true, "Img": true}, {"Codigo": "100065", "Categoria": "Cases para Disco", "Descripcion": "CASE SSD UGREEN M.2 NVME SATA SSD ENCLOSURE USB 3.2 GEN 2 10GBPS ALUMINIUM MOD. CM559 (15511)", "PN": "90408", "Precio": 30.0, "Antes": 39.91, "Ultimas": true, "Img": true}, {"Codigo": "100298", "Categoria": "Cintas", "Descripcion": "CINTA COMPATIBLE CON EPSON ERC-31 NEGRO", "PN": "ERC-31", "Precio": 10.0, "Antes": 15.53, "Ultimas": false, "Img": true}, {"Codigo": "100505", "Categoria": "Cintas", "Descripcion": "CINTA DE EMBALAJE TRANSPARENTE SHURTAPE A-900 3\" X 55 YDS. (68MM X 50.2M.) (4 UNIDADES)", "PN": "A-900", "Precio": 7.5, "Antes": 12.0, "Ultimas": true, "Img": true}, {"Codigo": "100440", "Categoria": "Conmutador KVM", "Descripcion": "CONMUTADOR TRENDNET TK-217I - SWITCH KVM VGA-USB DE 2 PUERTOS (USADO)", "PN": "TK-217I", "Precio": 60.0, "Antes": 70.0, "Ultimas": true, "Img": true}, {"Codigo": "100321", "Categoria": "Cooler | Enfriadores", "Descripcion": "COOLER 1STPLAYER THUNDERSTORM TS2 360 ENFRIAMIENTO LIQUIDO X3", "PN": "TS2 360 RGB", "Precio": 230.0, "Antes": 252.03, "Ultimas": true, "Img": true}, {"Codigo": "100067", "Categoria": "Cooler | Enfriadores", "Descripcion": "COOLER INTEL E97379-003 CPU 3.5\" DC12V 0.2A", "PN": "E97379-003", "Precio": 45.0, "Antes": 47.25, "Ultimas": true, "Img": true}, {"Codigo": "100069", "Categoria": "Cooler | Enfriadores", "Descripcion": "COOLER THERMALTAKE TH120 ARGB SYNC AIO LIQUID COOLER", "PN": "CL-W285-PL12SW-A", "Precio": 300.0, "Antes": 315.74, "Ultimas": true, "Img": true}, {"Codigo": "100488", "Categoria": "Cooler | Enfriadores", "Descripcion": "ENFRIAMIENTO LIQUIDO 1STPLAYER THUNDERSTORM TS1 240 (TS1-240-BK) NEGRO,", "PN": "MLX-D24M-A25PZ-R1", "Precio": 480.0, "Antes": 492.14, "Ultimas": true, "Img": true}, {"Codigo": "100484", "Categoria": "Coolers para Laptop", "Descripcion": "COOLER CYBERCOOL HA-80 ALUMINIO", "PN": "HA-80", "Precio": 55.0, "Antes": 58.18, "Ultimas": true, "Img": true}, {"Codigo": "100486", "Categoria": "Coolers para Laptop", "Descripcion": "COOLER CYBERCOOL HA-K9", "PN": "HA-K9", "Precio": 60.0, "Antes": 65.0, "Ultimas": true, "Img": true}, {"Codigo": "100485", "Categoria": "Coolers para Laptop", "Descripcion": "COOLER GAMER CYBERCOOL HA-K4", "PN": "HA-K4", "Precio": 70.0, "Antes": 73.84, "Ultimas": true, "Img": true}, {"Codigo": "100314", "Categoria": "Coolers para Laptop", "Descripcion": "COOLER GAMER PARA LAPTOP CYBERCOOL HA-K7 RGB DISPLAY", "PN": "HA-K7", "Precio": 85.0, "Antes": 91.25, "Ultimas": true, "Img": true}, {"Codigo": "100503", "Categoria": "Disco Duro", "Descripcion": "DISCO DURO SEAGATE PIPELINE ST3500312CS 5900RPM", "PN": "9GW132-671", "Precio": 80.0, "Antes": 115.0, "Ultimas": true, "Img": true}, {"Codigo": "100502", "Categoria": "Disco Duro", "Descripcion": "DISCO DURO TOSHIBA DT01ACA100 3.5\" SATA III 7200RPM 1TB", "PN": "661699-003", "Precio": 160.0, "Antes": 180.0, "Ultimas": true, "Img": true}, {"Codigo": "100071", "Categoria": "Disco Externo", "Descripcion": "DISCO DURO EXTERNO PORTATIL SEAGATE STGX4000400, 4TB, USB 3.0, NEGRO", "PN": "STGX4000400", "Precio": 700.0, "Antes": 884.0, "Ultimas": true, "Img": true}, {"Codigo": "100074", "Categoria": "Disco Solido", "Descripcion": "DISCO SOLIDO ACER FA100 1TB M2 2280 NVME PCIE GEN3 (BL.9BWWA.120)", "PN": "BL.9BWWA.120", "Precio": 250.0, "Antes": 275.0, "Ultimas": true, "Img": true}, {"Codigo": "100070", "Categoria": "Disco Solido", "Descripcion": "DISCO SOLIDO DAHUA C800A DE 128 GB, 2,5\" Y SATA3, 550/460 (SSD-C800AS128G)", "PN": "DHI-SSD-C800AS128G", "Precio": 80.0, "Antes": 90.0, "Ultimas": true, "Img": true}, {"Codigo": "100075", "Categoria": "Disco Solido", "Descripcion": "DISCO SOLIDO HIKSEMI WAVE 512GB NAND/ SATA III 6GB/ S 2.5\" SATA III", "PN": "HS-SSD-WAVE(S)512G", "Precio": 320.0, "Antes": 360.0, "Ultimas": true, "Img": true}, {"Codigo": "100078", "Categoria": "Disco Solido", "Descripcion": "DISCO SOLIDO HP SSD S650 480GB SATA III 6GB/S 345M9AA/ 2.5\"", "PN": "345M9AA#ABB", "Precio": 315.0, "Antes": 350.0, "Ultimas": true, "Img": true}, {"Codigo": "100477", "Categoria": "Disco Solido", "Descripcion": "DISCO SOLIDO LEXAR NM610 PRO 500GB M.2 NVME", "PN": "LNM610P500G-RNNNG", "Precio": 310.0, "Antes": 345.0, "Ultimas": true, "Img": true}, {"Codigo": "100085", "Categoria": "Disco Solido", "Descripcion": "DISCO SOLIDO LEXAR NM620 256GB M.2-2280 PCIE 3.0 X4 NVME", "PN": "LNM620X256G-RNNNG", "Precio": 85.0, "Antes": 92.0, "Ultimas": true, "Img": true}, {"Codigo": "100087", "Categoria": "Disco Solido", "Descripcion": "DISCO SOLIDO MSI M450 SPATIUM S78-440L1G0-P83 1TB 2280 NVME M.2 PCIE 4.0", "PN": "824142304174", "Precio": 225.0, "Antes": 245.92, "Ultimas": true, "Img": true}, {"Codigo": "100089", "Categoria": "Disco Solido", "Descripcion": "DISCO SOLIDO MSI S270 SPATIUM 480GB SATA 2.5″", "PN": "824142297735", "Precio": 250.0, "Antes": 267.0, "Ultimas": true, "Img": true}, {"Codigo": "100432", "Categoria": "Disco Solido", "Descripcion": "DISCO SOLIDO TEAMGROUP MP33 256GB M.2", "PN": "TM8FP6256G0C101", "Precio": 220.0, "Antes": 232.0, "Ultimas": true, "Img": true}, {"Codigo": "100093", "Categoria": "Disco Solido", "Descripcion": "DISCO SOLIDO WESTER DIGITAL GREEN SN350 WDS100T2G0C 1TB M.2 SSD", "PN": "WDS100T2G0C-00CDH0", "Precio": 590.0, "Antes": 632.2, "Ultimas": true, "Img": true}, {"Codigo": "100315", "Categoria": "Disco Solido", "Descripcion": "DISCO SOLIDO WESTERN DIGITAL GREEN SN350 NVME, 500GB M.2 2280", "PN": "WDS500G2G0C-00CDH0", "Precio": 480.0, "Antes": 493.0, "Ultimas": true, "Img": true}, {"Codigo": "100449", "Categoria": "Discos Duros Externo", "Descripcion": "DISCO DURO EXTERNO TOSHIBA CANVIO BASICS, 4TB, USB 3.0.", "PN": "HDTB540XK3CA", "Precio": 725.0, "Antes": 745.0, "Ultimas": true, "Img": true}, {"Codigo": "100301", "Categoria": "Electrodomestico", "Descripcion": "RADIO PORTÁTIL MADRID (KS07-MS121) / 3 MODOS DE CONEXIÓN / COLOR MARRÓN OSCURO", "PN": "KS07-MS121", "Precio": 85.0, "Antes": 108.58, "Ultimas": true, "Img": true}, {"Codigo": "100229", "Categoria": "Energia", "Descripcion": "SUPRESOR DE PICO FORZA PS-001B 6 TOMAS", "PN": "PS-001B", "Precio": 20.0, "Antes": 25.46, "Ultimas": false, "Img": true}, {"Codigo": "100098", "Categoria": "Estabilizador", "Descripcion": "ESTABILIZADOR FORZA 900VA / 450W 8 TOMAS, FRECUENCIA FRECUENCIA: 50/60HZ, DIMENSION 16 X 9.1 X 9.2 CM, INTERRUPTOR ILUMINADO, COLOR NEGRO (FVR-902)", "PN": "FVR-902", "Precio": 45.0, "Antes": 50.51, "Ultimas": true, "Img": true}, {"Codigo": "100095", "Categoria": "Estabilizador", "Descripcion": "ESTABILIZADOR FORZA FVR-1002 4 TOMAS + 2 PUERTOS RJ45 1000VA/500W", "PN": "FVR-1002", "Precio": 50.0, "Antes": 59.31, "Ultimas": true, "Img": true}, {"Codigo": "100096", "Categoria": "Estabilizador", "Descripcion": "ESTABILIZADOR FORZA FVR-1222 8 TOMAS + 2 PUERTOS USB 2.4A 1200VA/600W", "PN": "FVR-1222USB", "Precio": 75.0, "Antes": 82.12, "Ultimas": true, "Img": true}, {"Codigo": "100419", "Categoria": "Etiquetas", "Descripcion": "ROLLO DE ETIQUETAS ADHESIVAS 20MM X 30MM, 4000 ETIQUETAS, 2 COLUMNAS", "PN": "", "Precio": 50.0, "Antes": 67.13, "Ultimas": true, "Img": true}, {"Codigo": "100295", "Categoria": "Ferreteria", "Descripcion": "CANDADO YALE Y120/50 (0010438)", "PN": "10438", "Precio": 50.0, "Antes": 56.58, "Ultimas": true, "Img": true}, {"Codigo": "100294", "Categoria": "Ferreteria", "Descripcion": "CANDADO YALE Y220/61 (0008816)", "PN": "8816", "Precio": 50.0, "Antes": 56.58, "Ultimas": true, "Img": true}, {"Codigo": "100425", "Categoria": "Fuentes de Camara", "Descripcion": "ADAPTADOR DE CORRIENTE AC PARA CÁMARA DE SEGURIDAD DVR NVR AHD CCTV, FUENTE DE ALIMENTACION 12VDC/1AMP", "PN": "PSU1210-D", "Precio": 15.0, "Antes": 19.99, "Ultimas": false, "Img": true}, {"Codigo": "100102", "Categoria": "Fuentes de Poder", "Descripcion": "FUENTE AVATEC 550W ENERMAX ATX, NO MODULAR, COLOR NEGRO (PSA-PRP550)", "PN": "PSA-PRP550", "Precio": 95.0, "Antes": 100.74, "Ultimas": true, "Img": true}, {"Codigo": "100109", "Categoria": "Fuentes de Poder", "Descripcion": "FUENTE DE PODER 1STPLAYER 550W ATX, NO MODULAR, COLOR NEGRO (PS-550FK)", "PN": "PS-550FK", "Precio": 110.0, "Antes": 120.63, "Ultimas": true, "Img": true}, {"Codigo": "100409", "Categoria": "Fuentes de Poder", "Descripcion": "FUENTE DE PODER 1STPLAYER ACK 650W 80 PLUS 230V EU BLACK US", "PN": "100409", "Precio": 165.0, "Antes": 182.88, "Ultimas": true, "Img": true}, {"Codigo": "100408", "Categoria": "Fuentes de Poder", "Descripcion": "FUENTE DE PODER 1STPLAYER PS-600AX PREMIUN, 80 PLUS BRONZE, 600W", "PN": "PS-600AX", "Precio": 180.0, "Antes": 195.07, "Ultimas": true, "Img": true}, {"Codigo": "100101", "Categoria": "Fuentes de Poder", "Descripcion": "FUENTE DE PODER AVATEC 600W F600W (AV-PSA-F600W BOX) ATX | NO MODULAR | GRIS", "PN": "AV-PSA-F600W BOX", "Precio": 45.0, "Antes": 49.28, "Ultimas": true, "Img": true}, {"Codigo": "100103", "Categoria": "Fuentes de Poder", "Descripcion": "FUENTE DE PODER AVATEC PSA-SFX350W ENHANCED MICRO REAL 350W", "PN": "PSA-SFX350W", "Precio": 60.0, "Antes": 69.12, "Ultimas": true, "Img": true}, {"Codigo": "100104", "Categoria": "Fuentes de Poder", "Descripcion": "FUENTE DE PODER DEEPCOOL DQ1000M-V3L 1000W 80 PLUS GOLD MODULAR", "PN": "DQ1000-M-V3L", "Precio": 550.0, "Antes": 613.2, "Ultimas": true, "Img": true}, {"Codigo": "100105", "Categoria": "Fuentes de Poder", "Descripcion": "FUENTE DE PODER ENKORE SX2000 ATX POWER SUPPLY (600W)", "PN": "SX2000", "Precio": 35.0, "Antes": 43.12, "Ultimas": false, "Img": true}, {"Codigo": "100106", "Categoria": "Fuentes de Poder", "Descripcion": "FUENTE DE PODER ITVISION POWER SUPPLIES MODEL 650W", "PN": "IT650W", "Precio": 120.0, "Antes": 131.4, "Ultimas": true, "Img": true}, {"Codigo": "100108", "Categoria": "Fuentes de Poder", "Descripcion": "FUENTE DE PODER THERMALTAKE 550W ATX, BRONZE 80 PLUS, SMART BM2 SEMI MODUILAR, COLOR NEGRO (PS-SPD-0550MNFABU-1)", "PN": "PS-SPD-0550MNFABU-1", "Precio": 300.0, "Antes": 321.2, "Ultimas": true, "Img": true}, {"Codigo": "100313", "Categoria": "Gabinetes", "Descripcion": "GABINETE DE RED 44X60CM PISO O PARED 12RU - USADO", "PN": "NACIONAL", "Precio": 315.0, "Antes": 331.8, "Ultimas": true, "Img": true}, {"Codigo": "100094", "Categoria": "Gavetas de Dinero", "Descripcion": "CAJA REGISTRADORA GAVETA PARA DINERO - CBX CS300", "PN": "CS300-3B4C", "Precio": 100.0, "Antes": 147.78, "Ultimas": true, "Img": true}, {"Codigo": "100275", "Categoria": "Impresoras", "Descripcion": "IMPRESORA HP LASERJET PRO 4003DW B/N 2Z610A#697", "PN": "2Z610A#697", "Precio": 1450.0, "Antes": 1501.9, "Ultimas": true, "Img": true}, {"Codigo": "100509", "Categoria": "Impresoras", "Descripcion": "IMPRESORA PÓRTATIL BIXOLON SPP-R310", "PN": "SPP'R310BK-USA", "Precio": 1150.0, "Antes": 1280.0, "Ultimas": false, "Img": true}, {"Codigo": "100120", "Categoria": "Impresoras Termicas", "Descripcion": "IMPRESORA TERMICA CN710-UB THERMAL RECEIPT PRINTER", "PN": "CN710-UB", "Precio": 400.0, "Antes": 415.54, "Ultimas": true, "Img": true}, {"Codigo": "100504", "Categoria": "Impresoras Termicas", "Descripcion": "IMPRESORA TÉRMICA ADVANCE ADV-8010, VELOCIDAD DE IMPRESIÓN 300 MM/SEG, USB + LAN", "PN": "ADV-8010", "Precio": 120.0, "Antes": 320.0, "Ultimas": true, "Img": true}, {"Codigo": "100350", "Categoria": "Keycaps", "Descripcion": "KEYCAPS REDRAGON SCARAB A130B-SP, SPANISH BLACK", "PN": "10020600", "Precio": 60.0, "Antes": 77.56, "Ultimas": true, "Img": true}, {"Codigo": "100353", "Categoria": "Keycaps", "Descripcion": "KEYCAPS REDRAGON SCARAB A130P, ENGLISH PINK", "PN": "10020732", "Precio": 50.0, "Antes": 62.28, "Ultimas": true, "Img": true}, {"Codigo": "100352", "Categoria": "Keycaps", "Descripcion": "KEYCAPS REDRAGON SCARAB A130W-SP, SPANISH WHITE", "PN": "10020601", "Precio": 50.0, "Antes": 61.59, "Ultimas": true, "Img": true}, {"Codigo": "100351", "Categoria": "Kit Switch", "Descripcion": "KIT SWITCHES REDRAGON A113 BULLET QT", "PN": "10020697", "Precio": 50.0, "Antes": 61.59, "Ultimas": true, "Img": true}, {"Codigo": "100303", "Categoria": "Lectores de Codigo", "Descripcion": "LECTOR DE CODIGO DE BARRAS CBX I-1915", "PN": "CBX I-1915", "Precio": 80.0, "Antes": 91.52, "Ultimas": false, "Img": true}, {"Codigo": "100304", "Categoria": "Lectores de Codigo", "Descripcion": "LECTOR DE CODIGO DE BARRAS LÁSER DE MANO CBX-N10, IMAGEN 1D/2D(QR), USB", "PN": "W2303A", "Precio": 200.0, "Antes": 225.25, "Ultimas": true, "Img": true}, {"Codigo": "100134", "Categoria": "Memorias Micro SD", "Descripcion": "MEMORIA MICRO SD HIKSEMI 256GB", "PN": "HS-TF-D1/256G", "Precio": 80.0, "Antes": 99.0, "Ultimas": false, "Img": true}, {"Codigo": "100135", "Categoria": "Memorias Micro SD", "Descripcion": "MEMORIA MICRO SD HIKSEMI 64GB HS-TF-D1", "PN": "HS-TF-D1", "Precio": 20.0, "Antes": 33.0, "Ultimas": true, "Img": true}, {"Codigo": "100293", "Categoria": "Modems 4G Portatiles / MiFi", "Descripcion": "MODEM INALÁMBRICO ZTE MF920U", "PN": "MF920U", "Precio": 25.0, "Antes": 36.47, "Ultimas": true, "Img": true}, {"Codigo": "100142", "Categoria": "Monitores", "Descripcion": "MONITOR ASUS 23.6 PULGADAS, GAMING LED TUF VG24VQE FHD, PUERTO 2 HDMI DISPLAYPORT, 1MS, FRECUENCIA165HZ (VG24VQE)", "PN": "90LM0575-B011B0", "Precio": 650.0, "Antes": 764.42, "Ultimas": true, "Img": true}, {"Codigo": "100143", "Categoria": "Monitores", "Descripcion": "MONITOR CURVO 1800R SAMSUNG CF390 23.5″ LC24F390FHLXPE", "PN": "LC24F390FHLXPE", "Precio": 480.0, "Antes": 534.0, "Ultimas": true, "Img": true}, {"Codigo": "100489", "Categoria": "Monitores", "Descripcion": "MONITOR GAMER LG 27\" ULTRAGEAR PLANO FHD IPS (1920X1080) HDMI/DP/HP-OUT", "PN": "27GS65F-B", "Precio": 760.0, "Antes": 779.0, "Ultimas": true, "Img": true}, {"Codigo": "100146", "Categoria": "Monitores", "Descripcion": "MONITOR HP 21.5 PULGADAS M22F (2D9J9AA) FRECUENCIA 75HZ, 5MS, FHD, 1 HDMI, 1 VGA", "PN": "2D9J9AA#ABA", "Precio": 329.0, "Antes": 493.0, "Ultimas": false, "Img": true}, {"Codigo": "100330", "Categoria": "Monitores", "Descripcion": "MONITOR LG 22 PULG, LED 22MN430M B IPS PLANO, RESOLUCION 1920 X 1080 FULL HD, PUERTO 1 VGA 2 HDMI, FRECUENCIA 75HZ, 5MS (22MN430M-B)", "PN": "22MN430M-B", "Precio": 310.0, "Antes": 410.0, "Ultimas": false, "Img": true}, {"Codigo": "100148", "Categoria": "Monitores", "Descripcion": "MONITOR LG 22MR410-B, 21.45\" FHD VA (1920X1080) HDMIX1/VGAX1/HP-OUT", "PN": "22MR410", "Precio": 290.0, "Antes": 338.0, "Ultimas": false, "Img": true}, {"Codigo": "100490", "Categoria": "Monitores", "Descripcion": "MONITOR LG 27U421A-B CURVO (1500R) 27\", FHD VA / HDMI / USB-C (15W) / AUDIO-OUT", "PN": "27U421A-B", "Precio": 560.0, "Antes": 719.0, "Ultimas": true, "Img": true}, {"Codigo": "100151", "Categoria": "Monitores", "Descripcion": "MONITOR PLANO SAMSUNG LS32B300NWNXGO ESSENTIAL 32″ FHD VA 75HZ FREESYNC", "PN": "LS32B300NWNXGO", "Precio": 650.0, "Antes": 736.0, "Ultimas": true, "Img": true}, {"Codigo": "100152", "Categoria": "Monitores", "Descripcion": "MONITOR PLANO SAMSUNG S24C330GAL ESSENTIAL 24\" 100HZ", "PN": "S24C330GAL", "Precio": 290.0, "Antes": 344.0, "Ultimas": false, "Img": true}, {"Codigo": "100362", "Categoria": "Monitores", "Descripcion": "MONITOR SAMSUNG ESSENTIAL LS24C310EALXPE 24\"", "PN": "LS24C310EALXPE", "Precio": 300.0, "Antes": 329.0, "Ultimas": true, "Img": true}, {"Codigo": "100144", "Categoria": "Monitores", "Descripcion": "MONITOR TEROS TE-3131, 23.8\" IPS, 75HZ, 1920X1080 FULL HD, VGA, HDMI, CURVO", "PN": "TE-3131", "Precio": 350.0, "Antes": 369.0, "Ultimas": false, "Img": true}, {"Codigo": "100494", "Categoria": "PCs", "Descripcion": "CPU HP CORE I5-4590 / 8GB DDR3 / SSD 480GB / MONITOR HP 18.5\"", "PN": "", "Precio": 500.0, "Antes": 543.91, "Ultimas": true, "Img": true}, {"Codigo": "100198", "Categoria": "PCs", "Descripcion": "PC DELL PRECISION TOWER 3430 INTEL CORE I7-8700 / NVIDIA QUADRO P1000 4GB GDDR5 / 16GB DDR4 / 1TB HDD + 240GB SSD", "PN": "P343I7S161TW10P3W", "Precio": 1200.0, "Antes": 1350.0, "Ultimas": true, "Img": true}, {"Codigo": "100401", "Categoria": "Pad Mouses", "Descripcion": "PAD MOUSE GAMER GENERICO 40X90CM NEGRO", "PN": "100401", "Precio": 20.0, "Antes": 28.29, "Ultimas": false, "Img": true}, {"Codigo": "100185", "Categoria": "Pad Mouses", "Descripcion": "PAD MOUSE GAMER XL ANTIDESLIZANTE NEGRO BORDE COSIDO 70X30CM COLOR NEGRO CON BODES ROJO", "PN": "", "Precio": 15.0, "Antes": 22.0, "Ultimas": true, "Img": true}, {"Codigo": "100183", "Categoria": "Pad Mouses", "Descripcion": "PAD MOUSE GENERICO 30X27CM NEGRO", "PN": "", "Precio": 8.5, "Antes": 10.51, "Ultimas": true, "Img": true}, {"Codigo": "100279", "Categoria": "Pad Mouses", "Descripcion": "PAD MOUSE GENERICO W-02 JUEGOS", "PN": "", "Precio": 20.0, "Antes": 22.63, "Ultimas": false, "Img": true}, {"Codigo": "100182", "Categoria": "Pad Mouses", "Descripcion": "PAD MOUSE TCS TECHNOLOGY GAMING PM-D2529 25X29CM", "PN": "PAD-25*29", "Precio": 7.5, "Antes": 10.0, "Ultimas": true, "Img": true}, {"Codigo": "100184", "Categoria": "Pad Mouses", "Descripcion": "PAD MOUSE XTECH YT-402 40X35CM JUEGO", "PN": "YT-402", "Precio": 7.5, "Antes": 10.22, "Ultimas": true, "Img": true}, {"Codigo": "100499", "Categoria": "Papel Termico", "Descripcion": "ROLLOS DE PAPEL TÉRMICO 80MM X 40MM (10 UNIDADES", "PN": "", "Precio": 25.0, "Antes": 45.0, "Ultimas": true, "Img": true}, {"Codigo": "100410", "Categoria": "Pastas Termicas", "Descripcion": "PASTAS TERMICA ARCTIC MX-6 4GRS", "PN": "MX-6 4GRS", "Precio": 50.0, "Antes": 54.75, "Ultimas": true, "Img": true}, {"Codigo": "100500", "Categoria": "Redes", "Descripcion": "CAJA MODULAR PLASTICA OROPLAST C/TORNILLO", "PN": "", "Precio": 3.5, "Antes": 10.5, "Ultimas": true, "Img": true}, {"Codigo": "100445", "Categoria": "Router", "Descripcion": "ROUTER TPLINK SISTEMA WI-FI MESH TP-LINK DECO X50-POE AX3000 (PACK DE 3 UNIDADES)", "PN": "DECO X50-POE-3", "Precio": 1100.0, "Antes": 1126.51, "Ultimas": true, "Img": true}, {"Codigo": "100328", "Categoria": "Scotters", "Descripcion": "SCOTTER ELCTRICO RAZOR POWER CORE E90 ROSA", "PN": "CORE-E90", "Precio": 750.0, "Antes": 999.0, "Ultimas": true, "Img": true}, {"Codigo": "100305", "Categoria": "Smart House", "Descripcion": "ALARMA BROADLINK S1C HOME AUTOMATION SYSTEM SECURITY REMOTE", "PN": "BL-S2KIT - KIT", "Precio": 40.0, "Antes": 57.03, "Ultimas": true, "Img": true}, {"Codigo": "100300", "Categoria": "Smart House", "Descripcion": "ENCHUFE WIFI BROADLINK SP3 REMOTO", "PN": "SP3", "Precio": 15.0, "Antes": 23.37, "Ultimas": true, "Img": true}, {"Codigo": "100415", "Categoria": "Smart House", "Descripcion": "MODULO REMOTO UNIVERSAL RESIDENCIAL BROADLINK BL-RMPRO", "PN": "2ACDZRM3", "Precio": 100.0, "Antes": 150.0, "Ultimas": true, "Img": true}, {"Codigo": "100427", "Categoria": "Soportes de Camara", "Descripcion": "SOPORTE DE CAMARA TUBO AMERICAN RACK 30CMT", "PN": "AMCA30TUB", "Precio": 40.0, "Antes": 48.33, "Ultimas": true, "Img": true}, {"Codigo": "100426", "Categoria": "Soportes de Camara", "Descripcion": "SOPORTE DE CAMARA TUBO AMERICAN RACK L", "PN": "AMCA30DOB", "Precio": 55.0, "Antes": 67.13, "Ultimas": true, "Img": true}, {"Codigo": "100451", "Categoria": "Switch", "Descripcion": "SWITCH HIKVISION DS-3E1526P-EI/M ADMINISTRABLE 24 PUERTOS POE GIGABIT + 1 UPLINK RJ45 + 1 SFP, 230W BAJO CONSUMO", "PN": "DS-3E1526P-EI/M", "Precio": 799.0, "Antes": 840.0, "Ultimas": true, "Img": true}, {"Codigo": "100496", "Categoria": "Switch", "Descripcion": "SWITCH TP-LINK TL-SG1016D 16 PUERTOS 10/100/1000 MBPS GIGABIT METAL", "PN": "TL-SG1016D", "Precio": 100.0, "Antes": 144.0, "Ultimas": true, "Img": true}, {"Codigo": "100446", "Categoria": "Switch", "Descripcion": "SWITCH TP-LINK TL-SG3428MP OMADA JETSTREAM 28 PUERTOS GIGABIT L2 CON POE+ 24 PUERTOS", "PN": "TL-SG3428MP", "Precio": 1350.0, "Antes": 1444.5, "Ultimas": true, "Img": true}, {"Codigo": "100230", "Categoria": "Switches KVM", "Descripcion": "SWITCH UGREEN CM293 HDMI 4 EN 1 OUT KVM", "PN": "CM293", "Precio": 180.0, "Antes": 200.0, "Ultimas": true, "Img": true}, {"Codigo": "100231", "Categoria": "Switch HDMI", "Descripcion": "SELECTOR DE VIDEO HDMI UGREEN CM561 2.1 ULTRA HD 8K 60HZ SPLITTER 2 EN 1", "PN": "CM561 - 90385", "Precio": 80.0, "Antes": 92.9, "Ultimas": true, "Img": true}, {"Codigo": "100332", "Categoria": "Switches y Cableado", "Descripcion": "CABLE SATRA PATCH CORD CAT. 6 PC 6 LSZH 2M - AZUL NIVEL COMPONENTE", "PN": "102050204", "Precio": 15.0, "Antes": 24.04, "Ultimas": false, "Img": true}, {"Codigo": "100232", "Categoria": "Switch HDMI", "Descripcion": "SELECTOR DE VIDEO HDMI UGREEN CM598 2.0 4K 3D HDR DOLBY SPLITTER 3 EN 1", "PN": "CM598", "Precio": 120.0, "Antes": 148.92, "Ultimas": true, "Img": true}, {"Codigo": "100421", "Categoria": "Tarjeta PVC", "Descripcion": "TARJETA PVC CR80 ZEBRA 104523-111/500 PARA CARNET O FOTOCHEK BLANCO GROSOR 30MIL PACK X 100 UNID", "PN": "104523-111", "Precio": 30.0, "Antes": 47.25, "Ultimas": true, "Img": true}, {"Codigo": "100247", "Categoria": "Teclados y Mouses", "Descripcion": "KIT DE TECLADO ALAMBRICO LOGITECH MK120 + MOUSE", "PN": "920-004428", "Precio": 25.0, "Antes": 47.0, "Ultimas": false, "Img": true}, {"Codigo": "100244", "Categoria": "Teclados y Mouses", "Descripcion": "KIT LOGITECH INALAMBRICO MK235 (920-007901) TECLADO, MOUSE, 1000 DPI, NEGRO", "PN": "920-007901", "Precio": 60.0, "Antes": 82.12, "Ultimas": true, "Img": true}, {"Codigo": "100245", "Categoria": "Teclados y Mouses", "Descripcion": "KIT LOGITECH MK270 (920-004432) WIRELESS | TECLADO + MOUSE", "PN": "920-004432", "Precio": 80.0, "Antes": 100.74, "Ultimas": true, "Img": true}, {"Codigo": "100249", "Categoria": "Teclados y Mouses", "Descripcion": "KIT TECLADO Y MOUSE TEROS TE-4062N, USB, ACABADO ELEGANTE, NEGRO, ESPAÑOL / ÓPTICO", "PN": "TE4062N", "Precio": 20.0, "Antes": 30.04, "Ultimas": true, "Img": true}, {"Codigo": "100171", "Categoria": "Teclados y Mouses", "Descripcion": "MOUSE ALÁMBRICO GENIUS DX110", "PN": "31010116100", "Precio": 15.0, "Antes": 22.63, "Ultimas": true, "Img": true}, {"Codigo": "100172", "Categoria": "Teclados y Mouses", "Descripcion": "MOUSE ALÁMBRICO HALION HA-M202 USB", "PN": "HA-M202", "Precio": 20.0, "Antes": 25.04, "Ultimas": true, "Img": true}, {"Codigo": "100278", "Categoria": "Teclados y Mouses", "Descripcion": "MOUSE HELLO KITTY COLOR ROSADO BEBE", "PN": "HELLOKITTY", "Precio": 25.0, "Antes": 31.76, "Ultimas": true, "Img": true}, {"Codigo": "100433", "Categoria": "Teclados y Mouses", "Descripcion": "MOUSE INALAMBRICO 1600DPI OPTICAL 6 BOTONES, COLORES ROJO, PLOMO", "PN": "", "Precio": 15.0, "Antes": 20.36, "Ultimas": true, "Img": true}, {"Codigo": "100349", "Categoria": "Teclados y Mouses", "Descripcion": "MOUSE REDRAGON CENTROPHORUS M601-RGB", "PN": "10020293", "Precio": 80.0, "Antes": 92.76, "Ultimas": true, "Img": true}, {"Codigo": "100345", "Categoria": "Teclados y Mouses", "Descripcion": "MOUSE REDRAGON GAINER M656 WIRELESS", "PN": "10020889", "Precio": 90.0, "Antes": 102.97, "Ultimas": true, "Img": true}, {"Codigo": "100346", "Categoria": "Teclados y Mouses", "Descripcion": "MOUSE REDRAGON GRIFFIN M607W WHITE", "PN": "10020511", "Precio": 95.0, "Antes": 107.79, "Ultimas": true, "Img": true}, {"Codigo": "100343", "Categoria": "Teclados y Mouses", "Descripcion": "MOUSE REDRAGON K1NG M724 (1KHZ) WHITE", "PN": "10020920", "Precio": 95.0, "Antes": 107.79, "Ultimas": true, "Img": true}, {"Codigo": "100344", "Categoria": "Teclados y Mouses", "Descripcion": "MOUSE REDRAGON PREDATOR M612 BLACK", "PN": "10020915", "Precio": 100.0, "Antes": 115.68, "Ultimas": true, "Img": true}, {"Codigo": "100176", "Categoria": "Teclados y Mouses", "Descripcion": "MOUSE RETRACTIL HALION HA-480 MINI HERMES", "PN": "HA-480", "Precio": 20.0, "Antes": 25.04, "Ultimas": false, "Img": true}, {"Codigo": "100175", "Categoria": "Teclados y Mouses", "Descripcion": "MOUSE RETRACTIL HALION HA-M1858 MINI HERMES", "PN": "HA-M1858", "Precio": 20.0, "Antes": 25.04, "Ultimas": true, "Img": true}, {"Codigo": "100177", "Categoria": "Teclados y Mouses", "Descripcion": "MOUSE RETRACTIL XTECH XTM-150", "PN": "XTM-150", "Precio": 20.0, "Antes": 25.04, "Ultimas": true, "Img": true}, {"Codigo": "100179", "Categoria": "Teclados y Mouses", "Descripcion": "MOUSE XTECH XTM-195 OPTICO USB 1000DPI", "PN": "XTM-195", "Precio": 20.0, "Antes": 22.63, "Ultimas": true, "Img": true}, {"Codigo": "100178", "Categoria": "Teclados y Mouses", "Descripcion": "MOUSE ÓPTICO TEROS TE-5076N, 1600 DPI, USB, 4 BOTONES", "PN": "TE5076N", "Precio": 20.0, "Antes": 22.61, "Ultimas": true, "Img": true}, {"Codigo": "100241", "Categoria": "Teclados y Mouses", "Descripcion": "TECLADO HALION HA-K706 STANDARD (UNO EN EXHIBICION)", "PN": "HA-K706", "Precio": 20.0, "Antes": 24.89, "Ultimas": true, "Img": true}, {"Codigo": "100251", "Categoria": "Teclados y Mouses", "Descripcion": "TECLADO INALAMBRICO BLUETOOTH HELLO KITTY SANRIO A PILAS ROSADO", "PN": "HELLOKITTY", "Precio": 30.0, "Antes": 49.28, "Ultimas": true, "Img": true}, {"Codigo": "100243", "Categoria": "Teclados y Mouses", "Descripcion": "TECLADO INALAMBRICO LOGITECH K400 MEDIA PLUS", "PN": "920-007123", "Precio": 70.0, "Antes": 99.86, "Ultimas": true, "Img": true}, {"Codigo": "100248", "Categoria": "Teclados y Mouses", "Descripcion": "TECLADO NUMERICO HALION HA-K119 USB", "PN": "NUMERICOK-119", "Precio": 15.0, "Antes": 19.16, "Ultimas": true, "Img": true}, {"Codigo": "100339", "Categoria": "Teclados y Mouses", "Descripcion": "TECLADO REDRAGON YAMA K550 BLACK SPANISH-SPS PURPLE SWITCH", "PN": "10020933", "Precio": 250.0, "Antes": 269.0, "Ultimas": true, "Img": true}, {"Codigo": "100340", "Categoria": "Teclados y Mouses", "Descripcion": "TECLADO REDRAGON YAMA K550 WHITE SPANISH-SPS PURPLE SWITCH", "PN": "10020884", "Precio": 250.0, "Antes": 269.0, "Ultimas": true, "Img": true}, {"Codigo": "100267", "Categoria": "Tintas", "Descripcion": "TINTA COMPATIBLE TOPJET X LITRO UV BX ALTA CALIDAD AMARILLO", "PN": "TOPJETLTY", "Precio": 25.0, "Antes": 36.47, "Ultimas": true, "Img": true}, {"Codigo": "100265", "Categoria": "Tintas", "Descripcion": "TINTA COMPATIBLE TOPJET X LITRO UV BX ALTA CALIDAD CIAN", "PN": "TLAE1000DC", "Precio": 25.0, "Antes": 36.47, "Ultimas": true, "Img": true}, {"Codigo": "100266", "Categoria": "Tintas", "Descripcion": "TINTA COMPATIBLE TOPJET X LITRO UV BX ALTA CALIDAD MAGENTA", "PN": "TOPJETLTM", "Precio": 25.0, "Antes": 36.47, "Ultimas": true, "Img": true}, {"Codigo": "100264", "Categoria": "Tintas", "Descripcion": "TINTA COMPATIBLE TOPJET X LITRO UV BX ALTA CALIDAD NEGRO", "PN": "TLAE1000DB", "Precio": 25.0, "Antes": 36.47, "Ultimas": true, "Img": true}, {"Codigo": "100256", "Categoria": "Tintas", "Descripcion": "TINTA TOPJET 544 NEGRO 70ML", "PN": "TOPJET544B", "Precio": 10.0, "Antes": 13.33, "Ultimas": false, "Img": true}, {"Codigo": "100257", "Categoria": "Tintas", "Descripcion": "TINTA TOPJET 544/504 AMARILLO 70ML", "PN": "TOPJET544/504", "Precio": 10.0, "Antes": 14.1, "Ultimas": false, "Img": true}, {"Codigo": "100258", "Categoria": "Tintas", "Descripcion": "TINTA TOPJET 544/504 CYAN 70ML", "PN": "TOPJET544/504C", "Precio": 10.0, "Antes": 14.1, "Ultimas": false, "Img": true}, {"Codigo": "100259", "Categoria": "Tintas", "Descripcion": "TINTA TOPJET 544/504 MAGENTA 70ML", "PN": "TOPJET544/504M", "Precio": 10.0, "Antes": 14.1, "Ultimas": false, "Img": true}, {"Codigo": "100263", "Categoria": "Tintas", "Descripcion": "TINTA TOPJET 664 AMARILLO 70ML", "PN": "TOPJET664Y", "Precio": 10.0, "Antes": 12.67, "Ultimas": false, "Img": true}, {"Codigo": "100261", "Categoria": "Tintas", "Descripcion": "TINTA TOPJET 664 CYAN 70ML", "PN": "TOPJET664C", "Precio": 10.0, "Antes": 12.67, "Ultimas": false, "Img": true}, {"Codigo": "100262", "Categoria": "Tintas", "Descripcion": "TINTA TOPJET 664 MAGENTA 70ML", "PN": "TOPJET664M", "Precio": 10.0, "Antes": 12.67, "Ultimas": false, "Img": true}, {"Codigo": "100260", "Categoria": "Tintas", "Descripcion": "TINTA TOPJET 664 NEGRO 70ML", "PN": "TOPJET664B", "Precio": 10.0, "Antes": 12.67, "Ultimas": false, "Img": true}, {"Codigo": "100501", "Categoria": "Toners", "Descripcion": "TAMBOR PARA IMPRESORA CANON GPR-42/43 4025/4235/4245/4251 - NEGRO", "PN": "", "Precio": 800.0, "Antes": 1068.2, "Ultimas": true, "Img": true}, {"Codigo": "100289", "Categoria": "Toners", "Descripcion": "TONER COMPATIBLE HP BOTELLA 1000 GRAMOS", "PN": "", "Precio": 40.0, "Antes": 56.58, "Ultimas": true, "Img": true}, {"Codigo": "100287", "Categoria": "Toners", "Descripcion": "TONER COMPATIBLE SMART BOX CF280A/", "PN": "SMARTBOX80A", "Precio": 25.0, "Antes": 31.17, "Ultimas": true, "Img": true}, {"Codigo": "100284", "Categoria": "Toners", "Descripcion": "TONER COMPATIBLE TOPJET 36A CB436A", "PN": "TOPJET36A", "Precio": 25.0, "Antes": 31.17, "Ultimas": true, "Img": true}, {"Codigo": "100281", "Categoria": "Toners", "Descripcion": "TONER COMPATIBLE TOPJET 78A CE278A BLACK", "PN": "TOPJET78A", "Precio": 25.0, "Antes": 31.17, "Ultimas": true, "Img": true}, {"Codigo": "100282", "Categoria": "Toners", "Descripcion": "TONER COMPATIBLE TOPJET 83A CF283A", "PN": "TOPJET83A", "Precio": 25.0, "Antes": 31.17, "Ultimas": false, "Img": true}, {"Codigo": "100283", "Categoria": "Toners", "Descripcion": "TONER COMPATIBLE TOPJET 85A CE285A BLACK", "PN": "TOPJET85A", "Precio": 25.0, "Antes": 31.17, "Ultimas": false, "Img": true}, {"Codigo": "100285", "Categoria": "Toners", "Descripcion": "TONER HP 414A BLACK (W2020A) LASERJET M454/M479 2400 PAG.", "PN": "W2020A", "Precio": 385.0, "Antes": 415.0, "Ultimas": true, "Img": true}, {"Codigo": "100288", "Categoria": "Toners", "Descripcion": "TONER KONICA MINOLTA TN-511/024B PARA BIZHUB 420/421/500/501 32,000PG", "PN": "TN-511", "Precio": 250.0, "Antes": 331.8, "Ultimas": true, "Img": true}, {"Codigo": "100286", "Categoria": "Toners", "Descripcion": "TONER ORIGINAL HP CE285A 85A ORIGINAL PARA HP LASERJET P1102", "PN": "CE285A", "Precio": 250.0, "Antes": 333.24, "Ultimas": true, "Img": true}, {"Codigo": "100442", "Categoria": "Toners", "Descripcion": "TONER ORIGINAL KONICA MINOLTA TN-516 (AAJ7090) 26,000 PAG NEGRO (BIZHUB 558E, 658E)", "PN": "AAJ7090", "Precio": 350.0, "Antes": 514.01, "Ultimas": true, "Img": true}];
+    const WHATSAPP = '51998370501';
+
+    const qEl = document.getElementById('q');
+    const catEl = document.getElementById('cat');
+    const sortEl = document.getElementById('sort');
+    const grid = document.getElementById('grid');
+    const emptyEl = document.getElementById('empty');
+
+    function norm(s) {
+      return (s || '').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    }
+    function esc(s) {
+      return (s || '').toString().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function soles(n) {
+      const entero = Math.abs(n - Math.round(n)) < 0.005;
+      return 'S/ ' + n.toLocaleString('en-US', { minimumFractionDigits: entero ? 0 : 2, maximumFractionDigits: 2 });
+    }
+    function dto(p) {
+      return p.Antes && p.Antes > p.Precio ? Math.round((1 - p.Precio / p.Antes) * 100) : 0;
+    }
+    const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
+
+    function tarjeta(p) {
+      const d = dto(p);
+      const msg = 'Hola Binacor, me interesa la promoción: ' + p.Descripcion + ' (Cód. ' + p.Codigo + ') a ' + soles(p.Precio);
+      const foto = p.Img
+        ? `<button class="foto" type="button" data-codigo="${esc(p.Codigo)}" aria-label="Ampliar foto"><img src="img/${esc(p.Codigo)}.jpg" alt="${esc(p.Descripcion)}" loading="lazy" /></button>`
+        : `<div class="foto sin">Sin imagen</div>`;
+      return `
+        <article class="card">
+          ${foto}
+          ${d >= 1 ? `<span class="dto">-${d}%</span>` : ''}
+          <div class="info">
+            <div class="cat">${esc(p.Categoria)}</div>
+            <div class="desc">${esc(p.Descripcion)}</div>
+            <div class="code">Cód. ${esc(p.Codigo)}${p.PN ? ' &middot; ' + esc(p.PN) : ''}</div>
+            ${p.Ultimas ? '<span class="badge warn">Últimas unidades</span>' : '<span class="badge ok">Disponible</span>'}
+            <div class="precios">
+              <span class="precio">${soles(p.Precio)}</span>
+              ${d >= 1 ? `<span class="antes">${soles(p.Antes)}</span>` : ''}
+            </div>
+            <a class="quiero" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${WA_ICON} Lo quiero</a>
+          </div>
+        </article>`;
+    }
+
+    function render() {
+      const q = norm(qEl.value.trim());
+      const cat = catEl.value;
+      const sort = sortEl.value;
+      const items = PRODUCTS.filter(p => {
+        if (cat && p.Categoria !== cat) return false;
+        if (q && !norm([p.Codigo, p.Categoria, p.Descripcion, p.PN].join(' ')).includes(q)) return false;
+        return true;
+      });
+      items.sort((a, b) => {
+        if (sort === 'price-asc') return a.Precio - b.Precio;
+        if (sort === 'price-desc') return b.Precio - a.Precio;
+        if (sort === 'dto') return dto(b) - dto(a) || a.Precio - b.Precio;
+        return a.Categoria.localeCompare(b.Categoria, 'es') || a.Precio - b.Precio;
+      });
+      grid.innerHTML = items.map(tarjeta).join('');
+      emptyEl.style.display = items.length ? 'none' : 'block';
+      document.getElementById('resultCount').textContent = items.length;
+      document.getElementById('statShowing').textContent = items.length;
+    }
+
+    // categorias y totales salen de los datos
+    const cats = [...new Set(PRODUCTS.map(p => p.Categoria))].sort((a, b) => a.localeCompare(b, 'es'));
+    catEl.insertAdjacentHTML('beforeend', cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join(''));
+    document.getElementById('statTotal').textContent = PRODUCTS.length;
+    document.getElementById('statCats').textContent = cats.length;
+
+    // foto ampliada
+    const visor = document.getElementById('visor');
+    grid.addEventListener('click', e => {
+      const b = e.target.closest('.foto[data-codigo]');
+      if (!b) return;
+      const p = PRODUCTS.find(x => x.Codigo === b.dataset.codigo);
+      document.getElementById('visorImg').src = 'img/' + p.Codigo + '.jpg';
+      document.getElementById('visorImg').alt = p.Descripcion;
+      document.getElementById('visorTxt').textContent = p.Descripcion + ' — ' + soles(p.Precio);
+      visor.classList.add('abierto');
+    });
+    function cerrar() { visor.classList.remove('abierto'); }
+    document.getElementById('cerrarVisor').addEventListener('click', cerrar);
+    visor.addEventListener('click', e => { if (e.target === visor) cerrar(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+
+    qEl.addEventListener('input', render);
+    catEl.addEventListener('change', render);
+    sortEl.addEventListener('change', render);
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      qEl.value = ''; catEl.value = ''; sortEl.value = 'cat'; render();
+    });
+    // antes de imprimir, cargar todas las fotos (normalmente cargan al bajar la pagina)
+    document.getElementById('printBtn').addEventListener('click', async () => {
+      const imgs = [...grid.querySelectorAll('img')];
+      imgs.forEach(i => { i.loading = 'eager'; });
+      await Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+      window.print();
+    });
+    render();
+  </script>
+</body>
+</html>
