@@ -298,7 +298,8 @@
     const emptyEl = document.getElementById('empty');
 
     function norm(s) {
-      return (s || '').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+      return (s || '').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/(\d)\s+(gb|tb|ghz|hz|mp|w)\b/g, '$1$2');   // "16 GB" = "16gb"
     }
     function esc(s) {
       return (s || '').toString().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -343,7 +344,10 @@
       const sort = sortEl.value;
       const items = PRODUCTS.filter(p => {
         if (cat && p.Categoria !== cat) return false;
-        if (q && !norm([p.Codigo, p.Categoria, p.Descripcion, p.PN].join(' ')).includes(q)) return false;
+        if (q) {   // todas las palabras, en cualquier orden
+          const hay = norm([p.Codigo, p.Categoria, p.Descripcion, p.PN].join(' '));
+          if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
+        }
         return true;
       });
       items.sort((a, b) => {
@@ -393,6 +397,9 @@
       await Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
       window.print();
     });
+    // busqueda que llega por enlace (ej. desde el buscador de la pagina principal): ?q=monitor
+    const qUrl = new URLSearchParams(location.search).get('q');
+    if (qUrl) qEl.value = qUrl;
     render();
   </script>
 </body>

@@ -461,7 +461,8 @@
         .toString()
         .toLowerCase()
         .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/(\d)\s+(gb|tb|ghz|hz|mp|w)\b/g, '$1$2');   // "16 GB" = "16gb"
     }
 
     function priceNum(p) {
@@ -509,7 +510,7 @@
             p['Procesador'], p['RAM'], p['Almacenamiento'], p['Pantalla'],
             p['Graficos'], p['Precio'], p['Disponibilidad']
           ].join(' '));
-          if (!hay.includes(q)) return false;
+          if (!q.split(/\s+/).every(w => hay.includes(w))) return false;   // todas las palabras, en cualquier orden
         }
         return true;
       });
@@ -552,6 +553,9 @@
     });
     document.getElementById('printBtn').addEventListener('click', () => window.print());
 
+    // busqueda que llega por enlace (ej. desde el buscador de la pagina principal): ?q=ryzen 16gb
+    const qUrl = new URLSearchParams(location.search).get('q');
+    if (qUrl) qEl.value = qUrl;
     render();
   </script>
 </body>
