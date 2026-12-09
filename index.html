@@ -396,6 +396,7 @@
       <div class="field">
         <label for="sort">Ordenar por</label>
         <select id="sort">
+          <option value="rel">Más relevantes</option>
           <option value="brand">Marca y precio</option>
           <option value="price-asc">Precio: menor a mayor</option>
           <option value="price-desc">Precio: mayor a menor</option>
@@ -497,7 +498,26 @@
                                   (t.length > w.length && dist(t.slice(0, w.length), w) <= lim));
         });
       }
-      return { preparar, parecido };
+      // "Más relevantes": mayor puntaje = más parecido a lo que escribió el cliente
+      const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      function puntaje(texto, nombre, resto) {
+        const q = base(texto).trim();
+        if (!q) return 0;
+        const n = base(nombre), r = base(resto);
+        const palabras = q.split(/\s+/);
+        let s = 0;
+        if (n.includes(q)) s += 40;                         // frase completa y en el mismo orden, en el nombre
+        else if (r.includes(q)) s += 15;                    // ... o en la descripción
+        else if (new RegExp(palabras.map(escRe).join('.*')).test(n)) s += 10;   // mismo orden, separadas
+        if (n.startsWith(palabras[0])) s += 8;              // el nombre empieza con lo buscado
+        palabras.forEach(w => {
+          if (new RegExp('(^|[^a-z0-9])' + escRe(w)).test(n)) s += 12;   // palabra en el nombre
+          else if (n.includes(w)) s += 6;                   // parte de una palabra del nombre
+          else if (r.includes(w)) s += 2;                   // solo en la descripción
+        });
+        return s - Math.min(n.length, 200) / 50;            // empate: nombre más corto (más preciso) primero
+      }
+      return { preparar, parecido, puntaje };
     })();
 
     function norm(s) {
@@ -548,7 +568,8 @@
       const hayDe = p => norm([
         p['Codigo'], p['Marca'], p['Modelo'], p['Part Number'],
         p['Procesador'], p['RAM'], p['Almacenamiento'], p['Pantalla'],
-        p['Graficos'], p['Precio'], p['Disponibilidad']
+        p['Graficos'], p['Precio'], p['Disponibilidad'],
+        'laptop notebook portatil'   // todas son laptops: "core i5 intel laptop" también encuentra
       ].join(' '));
       const pasa = p => (!brand || p['Marca'] === brand) && (!avail || (p['Disponibilidad'] || '').trim() === avail);
       // todas las palabras, en cualquier orden
@@ -561,7 +582,11 @@
       }
       document.getElementById('parecidos').textContent = parecidos ? ` parecidos a «${qEl.value.trim()}»` : '';
 
+      const pts = sort === 'rel' && q
+        ? new Map(items.map(p => [p, Busqueda.puntaje(qEl.value, [p['Marca'], p['Modelo'], p['Procesador']].join(' '), hayDe(p))]))
+        : null;
       items.sort((a, b) => {
+        if (pts) return pts.get(b) - pts.get(a) || priceNum(a['Precio']) - priceNum(b['Precio']);   // más relevantes
         if (sort === 'price-asc') return priceNum(a['Precio']) - priceNum(b['Precio']) || (a['Marca']||'').localeCompare(b['Marca']||'');
         if (sort === 'price-desc') return priceNum(b['Precio']) - priceNum(a['Precio']) || (a['Marca']||'').localeCompare(b['Marca']||'');
         if (sort === 'model') return (a['Modelo']||'').localeCompare(b['Modelo']||'', 'es') || (a['Marca']||'').localeCompare(b['Marca']||'');
@@ -595,7 +620,7 @@
     availEl.addEventListener('change', render);
     sortEl.addEventListener('change', render);
     document.getElementById('clearBtn').addEventListener('click', () => {
-      qEl.value = ''; brandEl.value = ''; availEl.value = ''; sortEl.value = 'brand'; render();
+      qEl.value = ''; brandEl.value = ''; availEl.value = ''; sortEl.value = 'rel'; render();
     });
     document.getElementById('printBtn').addEventListener('click', () => window.print());
 
