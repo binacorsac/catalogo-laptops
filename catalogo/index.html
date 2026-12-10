@@ -427,11 +427,11 @@
           const partes = (p.d || '').split(' · ');
           const tit = partes[0];
           if (tit && tit.length > p.n.length && tit.length <= 170 && !tit.endsWith('…')) {
-            p._hay = norm([p.n, p.d, p.m, p.c, p.s, p.pn].join(' '));
+            p._hay = norm([p.n, p.d, p.m, p.c, p.s, p.pn, p.k].join(' '));   // k = código Deltron
             p.n = tit;
             p.d = partes.slice(1).join(' · ');
           } else {
-            p._hay = norm([p.n, p.d, p.m, p.c, p.s, p.pn].join(' '));
+            p._hay = norm([p.n, p.d, p.m, p.c, p.s, p.pn, p.k].join(' '));   // k = código Deltron
           }
         });
         document.getElementById('actualizado').textContent = 'Actualizado: ' + data.actualizado;
