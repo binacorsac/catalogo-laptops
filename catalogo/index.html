@@ -99,6 +99,9 @@
     footer .libro svg { width: 18px; height: 18px; }
     .falta { font-size: 12px; background: #fff5e3; border: 1px dashed #e0b866; border-radius: 6px; padding: 6px 8px; color: #5c4a12; word-break: break-all; }
     .falta a { display: inline-block; margin-top: 3px; color: var(--brand-dark); font-weight: 600; }
+    .copiar { display: inline-block; margin: 4px 8px 0 0; padding: 3px 9px; border: 1px solid #c7a24a; border-radius: 5px; background: #fff; color: #5c4a12; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .copiar:hover { background: #fdf1d6; }
+    .copiar.listo { background: var(--ok-bg); border-color: #9fd4b3; color: var(--ok); }
   </style>
 </head>
 <body>
@@ -313,6 +316,7 @@
       const archivo = (p.k || p.pn || '').replace(/[^A-Za-z0-9._-]/g, '');
       const revision = SIN_FOTO
         ? `<div class="falta">Guardar la foto como <b>${esc(archivo)}.jpg</b>
+             <button class="copiar" type="button" data-codigo="${esc(archivo)}">Copiar código</button>
              <a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent((p.m || '') + ' ' + (p.pn || p.n))}" target="_blank" rel="noopener">Buscar foto</a></div>`
         : '';
       return `
@@ -389,6 +393,24 @@
     document.getElementById('masBtn').addEventListener('click', mostrarMas);
     document.getElementById('clearBtn').addEventListener('click', () => {
       qEl.value = ''; catEl.value = ''; marcaEl.value = ''; sortEl.value = 'rel'; filtrar();
+    });
+
+    // Modo ?sinfoto: copiar el código Deltron para nombrar la foto sin errores de escritura
+    grid.addEventListener('click', e => {
+      const b = e.target.closest('.copiar');
+      if (!b) return;
+      const codigo = b.dataset.codigo;
+      const avisar = () => {
+        b.textContent = '✓ Copiado'; b.classList.add('listo');
+        setTimeout(() => { b.textContent = 'Copiar código'; b.classList.remove('listo'); }, 1500);
+      };
+      const respaldo = () => {   // navegadores sin acceso al portapapeles moderno
+        const t = document.createElement('textarea');
+        t.value = codigo; t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); avisar();
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(codigo).then(avisar, respaldo);
+      else respaldo();
     });
 
     const visor = document.getElementById('visor');
