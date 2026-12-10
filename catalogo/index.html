@@ -97,6 +97,8 @@
     }
     footer .libro { display: inline-flex; align-items: center; gap: 6px; color: #c8102e; font-weight: 600; text-decoration: none; border: 1px solid #e3b4bc; border-radius: 7px; padding: 4px 10px; background: #fff; }
     footer .libro svg { width: 18px; height: 18px; }
+    .falta { font-size: 12px; background: #fff5e3; border: 1px dashed #e0b866; border-radius: 6px; padding: 6px 8px; color: #5c4a12; word-break: break-all; }
+    .falta a { display: inline-block; margin-top: 3px; color: var(--brand-dark); font-weight: 600; }
   </style>
 </head>
 <body>
@@ -195,6 +197,11 @@
   <script>
     // Datos generados cada día en el hosting por deltron_sync/sincronizar.php (solo precios Binacor)
     const DATA_URL = '/catalogo-datos/deltron.json';
+    // Fotos propias: archivos subidos a public_html/catalogo-datos/fotos/ con el código Deltron o N° de parte como nombre
+    const FOTOS_URL = '/catalogo-datos/fotos.php';
+    // ?sinfoto en la dirección = modo de revisión: solo productos sin foto, con el nombre de archivo a usar
+    const SIN_FOTO = new URLSearchParams(location.search).has('sinfoto');
+    const clave = s => (s || '').toString().toLowerCase().replace(/[^a-z0-9]/g, '');
     const WHATSAPP = '51998370501';
     const POR_PAGINA = 48;
 
@@ -303,6 +310,11 @@
         ? `<button class="foto" type="button" data-idx="${idx}" aria-label="Ampliar foto"><img src="${esc(p.i)}" alt="${esc(p.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML='<div class=&quot;foto sin&quot;>Sin imagen</div>'" /></button>`
         : `<div class="foto sin">Sin imagen</div>`;
       const gar = p.g && p.g.length > 3 ? ' &middot; ' + esc(p.g) : '';
+      const archivo = (p.k || p.pn || '').replace(/[^A-Za-z0-9._-]/g, '');
+      const revision = SIN_FOTO
+        ? `<div class="falta">Guardar la foto como <b>${esc(archivo)}.jpg</b>
+             <a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent((p.m || '') + ' ' + (p.pn || p.n))}" target="_blank" rel="noopener">Buscar foto</a></div>`
+        : '';
       return `
         <article class="card">
           ${foto}
@@ -311,6 +323,7 @@
             <div class="desc">${esc(p.n)}</div>
             ${p.d ? `<div class="det">${esc(p.d)}</div>` : ''}
             <div class="code">${esc(p.m)}${p.pn ? ' &middot; N° parte ' + esc(p.pn) : ''}${gar}</div>
+            ${revision}
             <div class="badges">${estadoStock(p)}</div>
             <div class="precios"><span class="precio">${soles(p.p)}</span></div>
             <a class="quiero" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${WA_ICON} Lo quiero</a>
@@ -391,10 +404,23 @@
     visor.addEventListener('click', e => { if (e.target === visor) visor.classList.remove('abierto'); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') visor.classList.remove('abierto'); });
 
-    fetch(DATA_URL, { cache: 'no-cache' })
-      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(data => {
+    const fotosPropias = fetch(FOTOS_URL, { cache: 'no-cache' })
+      .then(r => r.ok ? r.json() : {}).catch(() => ({}));   // si falla, se usan solo las fotos de Deltron
+    Promise.all([fetch(DATA_URL, { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), fotosPropias])
+      .then(([data, fotos]) => {
         PRODUCTS = (data.productos || []).filter(p => !/deltron/i.test(p.m || ''));   // sin merchandising del proveedor
+        PRODUCTS.forEach(p => {   // foto propia (por código Deltron o N° de parte): reemplaza a la de Deltron
+          const f = (p.k && fotos[clave(p.k)]) || (p.pn && fotos[clave(p.pn)]);
+          if (f) p.i = '/catalogo-datos/' + f;
+        });
+        if (SIN_FOTO) {
+          PRODUCTS = PRODUCTS.filter(p => !p.i);
+          document.querySelector('.hero-meta h2').textContent = 'Revisión: productos sin foto';
+          document.querySelector('.note-bar').innerHTML = '<strong>Modo de revisión (no lo comparta).</strong> ' +
+            'Guarde cada foto con el nombre indicado y súbala en cPanel a <b>public_html/catalogo-datos/fotos/</b>. ' +
+            'Aparece al instante; al recargar, el producto sale de esta lista. Formatos: .jpg, .png o .webp, cuadrada de preferencia.';
+        }
         PRODUCTS.forEach(p => {
           // la descripcion de Deltron empieza con un titulo claro ("Case con fuente TEROS ..."):
           // se usa como nombre y el nombre corto ("CASE STD ATX TE1037") queda para la busqueda
