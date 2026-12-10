@@ -104,6 +104,11 @@
     .copiar.listo { background: var(--ok-bg); border-color: #9fd4b3; color: var(--ok); }
     .marca-copia { color: var(--ok); font-weight: 600; margin-top: 3px; }
     .marca-copia:empty { display: none; }
+    .interno { font-size: 12px; background: #eef3fa; border: 1px dashed #9db6d8; border-radius: 6px; padding: 5px 8px; color: var(--info); word-break: break-all; }
+    .interno b { font-family: Consolas, monospace; font-size: 12.5px; }
+    .interno a { color: var(--brand-dark); font-weight: 600; margin-left: 4px; }
+    .copiar-cod { margin-left: 4px; padding: 2px 8px; border: 1px solid #9db6d8; border-radius: 5px; background: #fff; color: var(--info); font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .aviso-interno { background: #eef3fa; border: 1px solid #9db6d8; color: var(--info); padding: 8px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .falta a.todas { font-weight: 400; margin-left: 4px; color: var(--muted); }
     .quitar-marca { border: 0; background: none; padding: 0; color: #8a5a00; text-decoration: underline; font-size: 12px; cursor: pointer; }
     .card.copiado { border: 2px solid #7cc79a; }
@@ -219,6 +224,16 @@
     const FOTOS_URL = '/catalogo-datos/fotos.php';
     // ?sinfoto en la dirección = modo de revisión: solo productos sin foto, con el nombre de archivo a usar
     const SIN_FOTO = new URLSearchParams(location.search).has('sinfoto');
+    // Modo interno (solo en el navegador donde se activa): muestra el código Deltron y un enlace a Deltron.
+    // Activar: abrir una vez la página con ?codigos   ·   Desactivar: ?codigos=0 o el botón del aviso
+    const INTERNO_KEY = 'binacor_ver_codigos';
+    (() => {
+      const v = new URLSearchParams(location.search).get('codigos');
+      try { if (v === '0') localStorage.removeItem(INTERNO_KEY); else if (v !== null) localStorage.setItem(INTERNO_KEY, '1'); } catch (e) {}
+    })();
+    let VER_CODIGOS = false;
+    try { VER_CODIGOS = localStorage.getItem(INTERNO_KEY) === '1'; } catch (e) {}
+    const urlDeltron = cod => 'https://www.deltron.com.pe/modulos/productos/items/buscadorWeb_v2.php?category=Todos&q=' + encodeURIComponent(cod);
     const clave = s => (s || '').toString().toLowerCase().replace(/[^a-z0-9]/g, '');
     const archivoDe = p => (p.k || p.pn || '').replace(/[^A-Za-z0-9._-]/g, '');   // nombre de la foto propia
     // ?sinfoto: códigos ya copiados, guardados en este navegador (sobreviven a cerrar la página)
@@ -347,7 +362,13 @@
              <button class="copiar${marca ? ' listo' : ''}" type="button" data-codigo="${esc(archivo)}">${marca ? '✓ Copiado' : 'Copiar código'}</button>
              <a href="https://www.google.com/search?tbm=isch&tbs=isz:l&q=${busqueda(p)}" target="_blank" rel="noopener" title="Solo imágenes grandes">Buscar foto</a>
              <a class="todas" href="https://www.google.com/search?tbm=isch&q=${busqueda(p)}" target="_blank" rel="noopener" title="Si no salen imágenes grandes">(todas)</a>
+             ${p.k ? `&middot; <a href="${urlDeltron(p.k)}" target="_blank" rel="noopener">Ver en Deltron</a>` : ''}
              <div class="marca-copia">${marca ? marcaTexto(marca) : ''}</div></div>`
+        : '';
+      const interno = VER_CODIGOS && !SIN_FOTO && p.k   // en ?sinfoto ya está el bloque de revisión
+        ? `<div class="interno">Deltron: <b>${esc(p.k)}</b>
+             <button class="copiar-cod" type="button" data-codigo="${esc(p.k)}">Copiar</button>
+             <a href="${urlDeltron(p.k)}" target="_blank" rel="noopener">Ver en Deltron</a></div>`
         : '';
       const clases = 'card' + (marca ? ' copiado' : '') + (ultimo ? ' ultimo' : '');
       return `
@@ -358,6 +379,7 @@
             <div class="desc">${esc(p.n)}</div>
             ${p.d ? `<div class="det">${esc(p.d)}</div>` : ''}
             <div class="code">${esc(p.m)}${p.pn ? ' &middot; N° parte ' + esc(p.pn) : ''}${gar}</div>
+            ${interno}
             ${revision}
             <div class="badges">${estadoStock(p)}</div>
             <div class="precios"><span class="precio">${soles(p.p)}</span></div>
@@ -428,6 +450,12 @@
     });
 
     // Modo ?sinfoto: copiar el código Deltron para nombrar la foto sin errores de escritura
+    grid.addEventListener('click', e => {   // modo interno: copiar el código Deltron
+      const b = e.target.closest('.copiar-cod');
+      if (!b) return;
+      const ok = () => { b.textContent = '✓ Copiado'; setTimeout(() => { b.textContent = 'Copiar'; }, 1500); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(b.dataset.codigo).then(ok, () => {});
+    });
     grid.addEventListener('click', e => {   // quitar la marca de una tarjeta (ej. la foto salió chica y hay que buscar otra)
       const q = e.target.closest('.quitar-marca');
       if (!q) return;
@@ -530,6 +558,15 @@
           document.getElementById('borrarMarcas').addEventListener('click', () => {
             if (!confirm('¿Quitar todas las marcas de "copiado"? (no borra ninguna foto)')) return;
             copiados = {}; guardarCopiados(); filtrar(); actualizarPanel();
+          });
+        }
+        if (VER_CODIGOS && !SIN_FOTO) {
+          document.querySelector('.note-bar').insertAdjacentHTML('afterend',
+            `<div class="aviso-interno"><span><b>Modo interno:</b> ves el código Deltron de cada producto. Solo en este navegador; los clientes no lo ven.</span>
+             <button class="btn" type="button" id="apagarInterno">Desactivar</button></div>`);
+          document.getElementById('apagarInterno').addEventListener('click', () => {
+            try { localStorage.removeItem(INTERNO_KEY); } catch (e) {}
+            location.href = location.pathname;
           });
         }
         PRODUCTS.forEach(p => {
