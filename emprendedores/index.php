@@ -116,16 +116,21 @@ if ($a === 'registro' && $post) {
     }
     $r = $res['nuevo'];
     $enlace = WEB . '?a=revisar&id=' . $r['id'] . '&t=' . $r['tok_admin'];
-    enviar_correo(ADMIN, "Nuevo emprendedor por aprobar: {$r['razon']}",
-        "Nueva solicitud de emprendedor (N° {$r['id']}):\n\n"
-        . "  {$r['tipo_doc']}: {$r['doc']}\n  Razón social / nombre: {$r['razon']}\n  Contacto: {$r['contacto']}\n"
-        . "  WhatsApp: {$r['whatsapp']}\n  Correo: {$r['correo']}\n  Ciudad: {$r['ciudad']}\n  Negocio: {$r['negocio']}\n"
-        . '  Acepta ofertas: ' . ($r['ofertas'] ? 'Sí' : 'No') . "\n\n"
-        . "Para APROBAR o RECHAZAR abra este enlace (es privado, no lo reenvíe):\n$enlace\n", $r['correo']);
-    enviar_correo($r['correo'], 'Recibimos su solicitud de emprendedor - Binacor',
-        "Hola {$r['contacto']}:\n\nRecibimos su solicitud para acceder a la lista de precios para emprendedores de Binacor.\n"
-        . "La revisaremos y, al aprobarla, le enviaremos a este correo su clave personal de descarga.\n\n"
-        . "Saludos,\n" . EMPRESA . "\nWhatsApp 998 370 501 · " . ADMIN . "\n");
+    enviar_correo(ADMIN, "Nuevo emprendedor por aprobar: {$r['razon']}", [
+        'titulo' => 'Nueva solicitud N° ' . $r['id'],
+        'parrafos' => ['Un emprendedor pide acceso a la lista de precios:'],
+        'datos' => [$r['tipo_doc'] => $r['doc'], 'Razón social' => $r['razon'], 'Contacto' => $r['contacto'],
+                    'WhatsApp' => $r['whatsapp'], 'Correo' => $r['correo'], 'Ciudad' => $r['ciudad'],
+                    'Negocio' => $r['negocio'], 'Acepta ofertas' => $r['ofertas'] ? 'Sí' : 'No'],
+        'botones' => [['Revisar y aprobar', $enlace, '#0b5f3c']],
+        'despues' => ['Este botón es privado: no reenvíe este correo.'],
+    ], $r['correo']);
+    enviar_correo($r['correo'], 'Recibimos su solicitud - Programa Emprendedores Binacor', [
+        'titulo' => 'Recibimos su solicitud',
+        'saludo' => "Hola {$r['contacto']}:",
+        'parrafos' => ['Gracias por registrarse en el Programa Emprendedores Binacor.',
+                       'Revisaremos su solicitud y, al aprobarla, le enviaremos a este correo su clave personal para descargar la lista de precios especiales.'],
+    ]);
     aviso('Solicitud recibida', 'Gracias, <b>' . e($r['contacto']) . '</b>. Revisaremos su solicitud y le enviaremos su clave a <b>'
         . e($r['correo']) . '</b>. Si no la ve, revise la carpeta de spam.');
 }
@@ -155,14 +160,18 @@ if ($a === 'revisar') {
         });
         if ($clave) {
             $grupo = trim((string) (ajustes()['grupo_whatsapp'] ?? ''));
-            $ok = enviar_correo($r['correo'], 'Su clave de emprendedor Binacor',
-                "Hola {$r['contacto']}:\n\nBienvenido al Programa Emprendedores Binacor: su acceso está activo.\n\n"
-                . "  Correo: {$r['correo']}\n  Clave:  $clave\n\n"
-                . "Descargue la lista de precios para emprendedores (siempre actualizada) aquí:\n" . WEB . "\n\n"
-                . ($grupo && $r['ofertas'] ? "Únase a nuestro grupo de WhatsApp de emprendedores:\n$grupo\n\n" : '')
-                . "La clave es personal: la lista sale a su nombre.\n\n"
-                . "Saludos,\n" . EMPRESA . "\nWhatsApp 998 370 501 · " . ADMIN . "\n\n"
-                . "Si no desea recibir más ofertas: " . WEB . "?a=baja&id={$r['id']}&t={$r['tok_baja']}\n");
+            $botones = [['Descargar la lista de precios', WEB, '#0b5f3c']];
+            if ($grupo && $r['ofertas']) $botones[] = ['Unirme al grupo de WhatsApp', $grupo, '#25a244'];
+            $ok = enviar_correo($r['correo'], 'Bienvenido al Programa Emprendedores Binacor', [
+                'titulo' => '¡Bienvenido al Programa Emprendedores!',
+                'saludo' => "Hola {$r['contacto']}:",
+                'parrafos' => ['Su acceso está activo. Para descargar la lista de precios especiales (siempre actualizada) use su correo y esta clave:'],
+                'datos' => ['Correo' => $r['correo']],
+                'clave' => $clave,
+                'botones' => $botones,
+                'despues' => ['La clave es personal: la lista sale a su nombre.'],
+                'baja' => WEB . "?a=baja&id={$r['id']}&t={$r['tok_baja']}",
+            ]);
             $mostrar_clave = '<div class="msg ok">Listo: <b>' . e($r['razon']) . '</b> está aprobado. '
                 . ($ok ? 'Se le envió la clave a ' . e($r['correo']) . '.' : '<b>No se pudo enviar el correo</b>: envíele usted la clave.')
                 . '<br><br>Clave: <span class="clave">' . e($clave) . '</span><br><small>Solo se muestra esta vez (se guarda cifrada).</small></div>';
@@ -266,8 +275,15 @@ if ($a === 'olvide' && $post) {
         return null;
     });
     if ($r) {
-        enviar_correo($r['correo'], 'Su nueva clave de emprendedor Binacor',
-            "Hola {$r['contacto']}:\n\nSu nueva clave es:  $clave\n(la anterior ya no funciona)\n\nDescargue la lista aquí:\n" . WEB . "\n\nSaludos,\n" . EMPRESA . "\n");
+        enviar_correo($r['correo'], 'Su nueva clave - Programa Emprendedores Binacor', [
+            'titulo' => 'Su nueva clave',
+            'saludo' => "Hola {$r['contacto']}:",
+            'parrafos' => ['Pidió una clave nueva. La anterior ya no funciona.'],
+            'datos' => ['Correo' => $r['correo']],
+            'clave' => $clave,
+            'botones' => [['Descargar la lista de precios', WEB, '#0b5f3c']],
+            'despues' => ['Si usted no pidió este cambio, avísenos por WhatsApp.'],
+        ]);
     }
     aviso('Revise su correo', 'Si ese correo está registrado y aprobado, le enviamos una clave nueva. Revise también la carpeta de spam.');
 }
