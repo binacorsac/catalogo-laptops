@@ -235,6 +235,8 @@
     .col-part { font-family: Consolas, "SFMono-Regular", monospace; font-size: 11.5px; color: #55657a; min-width: 140px; }
     .col-price { white-space: nowrap; font-weight: 700; color: #0b5f3c; font-size: 14px; text-align: right; }
     .col-avail { white-space: nowrap; }
+    .lote { display: block; font-size: 10.5px; font-weight: 600; color: #8a5a00; margin-top: 2px; }
+    .lote.actual { color: #0b5f3c; }
     .badge {
       display: inline-block;
       padding: 4px 9px;
@@ -563,6 +565,24 @@
       return '<span class="badge muted">' + esc(a) + '</span>';
     }
 
+    // Mismo Part Number en varios proveedores = otra importación (otro lote, otro precio).
+    // Van juntos: el más barato es el "lote actual"; los demás, "siguiente lote".
+    const clavePN = p => (p['Part Number'] || '').toUpperCase().replace(/\s+/g, '');
+    const LOTES = new Map();
+    PRODUCTS.forEach(p => { const k = clavePN(p); if (k) LOTES.set(k, (LOTES.get(k) || []).concat(p)); });
+    LOTES.forEach((lst, k) => {
+      if (lst.length < 2) { LOTES.delete(k); return; }
+      lst.sort((a, b) => priceNum(a['Precio']) - priceNum(b['Precio']));
+    });
+    const minLote = p => { const l = LOTES.get(clavePN(p)); return l ? priceNum(l[0]['Precio']) : priceNum(p['Precio']); };
+    function notaLote(p) {
+      const l = LOTES.get(clavePN(p));
+      if (!l) return '';
+      return l[0] === p
+        ? '<span class="lote actual" title="Este modelo llega en ' + l.length + ' lotes con distinto precio">Lote actual</span>'
+        : '<span class="lote" title="Mismo modelo, otra importación: precio del siguiente lote">Siguiente lote</span>';
+    }
+
     function render() {
       const q = norm(qEl.value.trim());
       const brand = brandEl.value;
@@ -595,7 +615,9 @@
         if (sort === 'price-desc') return priceNum(b['Precio']) - priceNum(a['Precio']) || (a['Marca']||'').localeCompare(b['Marca']||'');
         if (sort === 'model') return (a['Modelo']||'').localeCompare(b['Modelo']||'', 'es') || (a['Marca']||'').localeCompare(b['Marca']||'');
         if (sort === 'ram') return ramNum(b['RAM']) - ramNum(a['RAM']) || priceNum(a['Precio']) - priceNum(b['Precio']);
-        return (a['Marca']||'').localeCompare(b['Marca']||'', 'es') || priceNum(a['Precio']) - priceNum(b['Precio']) || (a['Modelo']||'').localeCompare(b['Modelo']||'', 'es');
+        return (a['Marca']||'').localeCompare(b['Marca']||'', 'es') || minLote(a) - minLote(b) ||
+               clavePN(a).localeCompare(clavePN(b)) || priceNum(a['Precio']) - priceNum(b['Precio']) ||
+               (a['Modelo']||'').localeCompare(b['Modelo']||'', 'es');   // los lotes de un modelo, juntos
       });
 
       tbody.innerHTML = items.map(p => `
@@ -609,7 +631,7 @@
           <td>${esc(p['Almacenamiento'])}</td>
           <td>${esc(p['Pantalla'])}</td>
           <td>${esc(p['Graficos'])}</td>
-          <td class="col-price">${esc(p['Precio'])}</td>
+          <td class="col-price">${esc(p['Precio'])}${notaLote(p)}</td>
           <td class="col-avail">${badge(p['Disponibilidad'])}</td>
         </tr>
       `).join('');
