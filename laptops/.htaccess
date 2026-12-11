@@ -1,0 +1,5 @@
+# Direcciones antiguas (antes todo estaba dentro de /laptops/): llevan a la página nueva y conservan ?q=... y demás.
+# 301 = mudanza permanente (Google actualiza el enlace). 307 = conserva el envío de formularios (POST) del Excel y del chat.
+RedirectMatch 301 ^/laptops/(catalogo|promociones|suministros)(/.*)?$ /$1$2
+RedirectMatch 307 ^/laptops/(emprendedores|asesor)(/.*)?$ /$1$2
+RedirectMatch 307 ^/laptops/revendedores(/.*)?$ /emprendedores$1

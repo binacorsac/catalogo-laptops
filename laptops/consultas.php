@@ -9,7 +9,7 @@
  * guarda solo una huella cifrada del día, que se borra al día siguiente.
  * Datos en la carpeta privada (fuera de public_html): consultas.json
  */
-require __DIR__ . '/emprendedores/comun.php';
+require __DIR__ . '/../emprendedores/comun.php';
 header('Cache-Control: no-store');
 
 function responder($cod, $tipo, $txt) {

@@ -1,6 +1,6 @@
 /*
  * ASESOR VIRTUAL de Binacor: el mismo chat en todas las páginas de binacorsac.com.
- *   <script src="/laptops/asesor/widget.js" data-pagina="principal" defer></script>
+ *   <script src="/asesor/widget.js" data-pagina="principal" defer></script>
  *   data-pagina: "principal" (página de inicio) o "laptops" (página de laptops).
  * La página puede definir window.asesorVer = function (codigo) { ... } para mostrar un producto en su propia lista
  * (la de laptops lo usa); si no, la tarjeta abre la página del catálogo del producto.
@@ -12,7 +12,7 @@
 
   const script = document.currentScript;
   const PAGINA = (script && script.dataset.pagina) || 'principal';
-  const API = '/laptops/asesor/chat.php';
+  const API = '/asesor/chat.php';
   const WA = '51998370501';
   const CLAVE = 'asesorBinacor2';
   const TXT = PAGINA === 'laptops'

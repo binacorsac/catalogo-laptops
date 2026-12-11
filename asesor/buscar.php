@@ -52,10 +52,10 @@ function indice_productos() {
             'd' => ($p['PN'] ?? '') && strtoupper($p['PN']) !== 'FAB NACIONAL' ? 'P/N ' . $p['PN'] : '',
             'cat' => (string) ($p['Categoria'] ?? ''), 'p' => $precio, 'a' => $antes && $precio && $antes > $precio ? $antes : null,
             'e' => !empty($p['Ultimas']) ? 'Últimas unidades' : 'Disponible',
-            'u' => '/laptops/promociones/?q=' . rawurlencode($p['Codigo'])];
+            'u' => '/promociones/?q=' . rawurlencode($p['Codigo'])];
     }
 
-    $dlt = json_decode((string) @file_get_contents(__DIR__ . '/../../catalogo-datos/deltron.json'), true);
+    $dlt = json_decode((string) @file_get_contents(__DIR__ . '/../catalogo-datos/deltron.json'), true);
     foreach (($dlt['productos'] ?? []) as $p) {
         $cod = !empty($p['b']) ? (string) $p['b'] : 'D' . ($p['k'] ?? '');
         $e = $p['e'] ?? (!empty($p['u']) ? 'p' : 'd');
@@ -64,7 +64,7 @@ function indice_productos() {
             'm' => (string) ($p['m'] ?? ''), 'cat' => trim(($p['c'] ?? '') . (!empty($p['s']) && $p['s'] !== ($p['c'] ?? '') ? ' > ' . $p['s'] : '')),
             'p' => precio_num($p['p'] ?? null), 'a' => null,
             'e' => $e === 't' ? 'En tránsito' . (!empty($p['f']) ? ', llega aprox. ' . $p['f'] : '') : 'Por pedido, entrega 24/48 h (confirmar)' . ($e === 'p' ? ' · pocas unidades' : ''),
-            'u' => '/laptops/catalogo/?q=' . rawurlencode($cod)];
+            'u' => '/catalogo/?q=' . rawurlencode($cod)];
     }
 
     foreach (leer_products_html(__DIR__ . '/../suministros/index.html') as $p) {
@@ -72,7 +72,7 @@ function indice_productos() {
         $idx[] = ['c' => 'S' . strtoupper(substr(md5($n), 0, 6)), 'l' => 'suministros', 'n' => $n, 'd' => '',
             'm' => (string) ($p['m'] ?? ''), 'cat' => (string) ($p['c'] ?? ''), 'p' => precio_num($p['p'] ?? null), 'a' => null,
             'e' => 'Stock disponible' . (!empty($p['u']) ? ' · pocas unidades' : ''),
-            'u' => '/laptops/suministros/?q=' . rawurlencode($n)];
+            'u' => '/suministros/?q=' . rawurlencode($n)];
     }
 
     foreach ($idx as &$p) {

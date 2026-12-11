@@ -16,7 +16,7 @@
 const ADMIN        = 'ventas@binacorsac.com';   // recibe los registros para aprobar
 const REMITENTE    = 'ventas@binacorsac.com';   // cuenta del dominio que envía los correos
 const EMPRESA      = 'BINACOR - Binary Corporation S.A.C.';
-const WEB          = 'https://binacorsac.com/laptops/emprendedores/';
+const WEB          = 'https://binacorsac.com/emprendedores/';
 const HUELLA_EXCEL = 'e43672df45cc5d88aa5970c52f45066ddcb07180a91d41bfda52d6d29aac0a24';
 const MARCA_LISTA  = 'Lista exclusiva para emprendedores registrados de Binacor';  // el Excel la trae; se reemplaza por el nombre
 const MARCAS_ANTES = ['Lista exclusiva para revendedores registrados de Binacor'];   // listas subidas antes del cambio de nombre
@@ -26,10 +26,18 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: same-origin');
 
+/* /home/<usuario>: la carpeta que contiene public_html (sirve en cualquier subcarpeta de la web). */
+function carpeta_home() {
+    for ($d = __DIR__; $d !== dirname($d); $d = dirname($d)) {
+        if (basename($d) === 'public_html') return dirname($d);
+    }
+    return dirname(__DIR__, 2);                                   // public_html/emprendedores -> /home/<usuario>
+}
+
 function carpeta_datos() {
     static $dir = null;
     if ($dir !== null) return $dir;
-    $fuera = dirname(__DIR__, 3) . '/revendedores_datos';      // /home/<usuario>/revendedores_datos
+    $fuera = carpeta_home() . '/revendedores_datos';           // /home/<usuario>/revendedores_datos
     if ((is_dir($fuera) || @mkdir($fuera, 0750, true)) && is_writable($fuera)) return $dir = $fuera;
     $dentro = __DIR__ . '/datos';                               // si no se puede fuera: dentro y bloqueada
     if (!is_dir($dentro) && !@mkdir($dentro, 0750, true)) return $dir = false;

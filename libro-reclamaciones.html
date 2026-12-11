@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Libro de Reclamaciones — Binacor</title>
+  <meta name="description" content="Libro de Reclamaciones Virtual de Binary Corporation S.A.C. (Binacor), RUC 20555780525.">
+  <style>
+    :root{--rojo:#e60023;--rojo-osc:#b8001c;--tinta:#1a1a1a;--gris:#555;--linea:#dcdcdc;--fondo:#f6f6f7}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;background:var(--fondo);color:var(--tinta);line-height:1.45}
+    .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+    header{background:#fff;border-bottom:3px solid var(--rojo)}
+    header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+    header img{height:56px;max-width:50vw;object-fit:contain;display:block}
+    .inicio{padding:8px 14px;border-radius:999px;background:var(--tinta);color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+    h1{display:flex;align-items:center;gap:10px;font-size:26px;margin:22px 0 4px}
+    h1 svg{width:34px;height:34px;color:var(--rojo);flex:none}
+    .intro{color:var(--gris);margin:0 0 16px}
+    .hoja{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+    .proveedor{display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-size:14px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--linea)}
+    .proveedor .num{text-align:right;font-weight:700}
+    .proveedor .num span{display:block;font-weight:400;color:var(--gris);font-size:13px}
+    h2{font-size:15px;margin:0 0 12px;padding:7px 10px;background:var(--tinta);color:#fff;border-radius:6px;letter-spacing:.3px}
+    .fila{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .fila.tres{grid-template-columns:1fr 1fr 1fr}
+    label.c{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#333;margin-bottom:12px}
+    label.c small{font-weight:400;color:var(--gris)}
+    input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:10px 12px;border:1px solid #c9c9c9;border-radius:7px;font:inherit;font-size:15px;background:#fff}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rojo);box-shadow:0 0 0 3px rgba(230,0,35,.12)}
+    .opciones{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .opcion{flex:1 1 220px;display:flex;gap:10px;align-items:flex-start;border:1px solid #c9c9c9;border-radius:8px;padding:10px 12px;cursor:pointer;font-size:14px}
+    .opcion input{margin-top:3px;accent-color:var(--rojo)}
+    .opcion b{display:block}
+    .opcion span{color:var(--gris);font-size:12.5px}
+    .opcion:has(input:checked){border-color:var(--rojo);background:#fff5f6}
+    .casilla{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-bottom:12px;cursor:pointer}
+    .casilla input{margin-top:3px;accent-color:var(--rojo)}
+    .nota{font-size:12.5px;color:var(--gris);margin:0 0 6px}
+    .legal{font-size:12.5px;color:#444;background:#fafafa;border:1px dashed #ccc;border-radius:8px;padding:10px 12px;margin:4px 0 14px}
+    .legal p{margin:4px 0}
+    button{border:none;background:var(--rojo);color:#fff;font:inherit;font-weight:700;font-size:16px;padding:12px 22px;border-radius:8px;cursor:pointer}
+    button:hover{background:var(--rojo-osc)}
+    button:disabled{opacity:.6;cursor:wait}
+    button.sec{background:#fff;color:var(--tinta);border:1px solid #bbb;font-weight:600}
+    .error{color:#b00020;font-weight:600;margin:10px 0 0;min-height:1em}
+    .trampa{position:absolute;left:-9999px}
+    #apoderadoBox{display:none}
+    .ok{border:2px solid #1a7a46;background:#f0faf4}
+    .ok h2{background:#1a7a46}
+    .ok .grande{font-size:22px;font-weight:800;margin:4px 0}
+    .resumen{white-space:pre-wrap;font-family:Consolas,"Courier New",monospace;font-size:12.5px;background:#fff;border:1px solid var(--linea);border-radius:8px;padding:12px;margin-top:12px}
+    footer{color:#777;font-size:13px;text-align:center;padding:18px 0 30px}
+    footer a{color:#555}
+    @media (max-width:640px){ .fila,.fila.tres{grid-template-columns:1fr} h1{font-size:22px} }
+    @media print{ header,footer,.no-imprimir{display:none!important} body{background:#fff} .hoja{border:none;padding:0} }
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-libro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/><path d="M9 7h7M9 10.5h5"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a href="./"><img src="assets/logo.png" alt="Binacor - Soluciones Tecnológicas"></a>
+    <a class="inicio" href="./">&larr; Inicio</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1><svg><use href="#i-libro"/></svg>Libro de Reclamaciones</h1>
+  <p class="intro">Conforme al Código de Protección y Defensa del Consumidor, contamos con un Libro de Reclamaciones Virtual a su disposición. Al enviar, recibirá una copia de su hoja en su correo.</p>
+
+  <div id="exito" class="hoja ok" style="display:none" role="status">
+    <h2>Hoja registrada</h2>
+    <p class="grande">Hoja de Reclamación N° <span id="okNumero"></span></p>
+    <p>Registrada el <b id="okFecha"></b>. Le responderemos a su correo <b>a más tardar el <span id="okLimite"></span></b>.</p>
+    <p id="okCorreo" class="nota"></p>
+    <div class="no-imprimir" style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" id="imprimir">Imprimir / guardar PDF</button>
+      <a class="inicio" href="./" style="padding:12px 18px">Volver al inicio</a>
+    </div>
+    <div class="resumen" id="resumen"></div>
+  </div>
+
+  <form id="form-libro" class="hoja" action="reclamaciones.php" method="post" novalidate>
+    <div class="proveedor">
+      <div><b>BINARY CORPORATION S.A.C. (BINACOR)</b><br>RUC 20555780525<br>Av. Bolivia 148, tienda 619, Pje. H, Primer Piso – Cercado de Lima, Lima</div>
+      <div class="num">Hoja N° ______<span>se asigna al enviar</span><span id="hoy"></span></div>
+    </div>
+  </form>
+</main>
+
+<template id="campos">
+  <h2>1. Identificación del consumidor reclamante</h2>
+  <label class="c">Nombre completo <input type="text" name="nombre" required maxlength="120" autocomplete="name"></label>
+  <div class="fila tres">
+    <label class="c">Tipo de documento
+      <select name="tipo_doc" required>
+        <option value="DNI">DNI</option><option>Carné de extranjería</option><option>Pasaporte</option><option>RUC</option>
+      </select>
+    </label>
+    <label class="c">N° de documento <input type="text" name="num_doc" required maxlength="20" inputmode="numeric"></label>
+    <label class="c">Teléfono / celular <input type="tel" name="telefono" maxlength="30" autocomplete="tel"></label>
+  </div>
+  <div class="fila">
+    <label class="c">Domicilio <input type="text" name="domicilio" required maxlength="200" autocomplete="street-address"></label>
+    <label class="c">Correo electrónico <small>Aquí recibirá su copia y nuestra respuesta</small><input type="email" name="correo" required maxlength="150" autocomplete="email"></label>
+  </div>
+  <label class="casilla"><input type="checkbox" name="menor" value="1" id="menor"> Soy menor de edad</label>
+  <label class="c" id="apoderadoBox">Nombre del padre, madre o apoderado <input type="text" name="apoderado" maxlength="120"></label>
+
+  <h2>2. Identificación del bien contratado</h2>
+  <div class="opciones">
+    <label class="opcion"><input type="radio" name="bien" value="Producto" required><div><b>Producto</b><span>Laptop, equipo, accesorio, etc.</span></div></label>
+    <label class="opcion"><input type="radio" name="bien" value="Servicio"><div><b>Servicio</b><span>Servicio técnico, instalación, etc.</span></div></label>
+  </div>
+  <div class="fila">
+    <label class="c">Monto reclamado (S/) <small>Opcional</small><input type="text" name="monto" maxlength="20" inputmode="decimal" placeholder="Ej. 1250.00"></label>
+    <label class="c">N° de boleta o factura <small>Opcional</small><input type="text" name="comprobante" maxlength="60" placeholder="Ej. B001-000123"></label>
+  </div>
+  <label class="c">Descripción del producto o servicio <textarea name="desc_bien" rows="2" required maxlength="500"></textarea></label>
+
+  <h2>3. Detalle de la reclamación y pedido del consumidor</h2>
+  <div class="opciones">
+    <label class="opcion"><input type="radio" name="tipo" value="Reclamo" required><div><b>Reclamo</b><span>Disconformidad relacionada a los productos o servicios.</span></div></label>
+    <label class="opcion"><input type="radio" name="tipo" value="Queja"><div><b>Queja</b><span>Disconformidad no relacionada a los productos o servicios; o malestar o descontento respecto a la atención al público.</span></div></label>
+  </div>
+  <label class="c">Detalle <textarea name="detalle" rows="5" required maxlength="3000"></textarea></label>
+  <label class="c">Pedido <small>¿Qué solicita? (cambio, reparación, devolución, etc.)</small><textarea name="pedido" rows="3" required maxlength="1500"></textarea></label>
+
+  <div class="legal">
+    <p>• La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI.</p>
+    <p>• El proveedor deberá dar respuesta al reclamo o queja en un plazo no mayor a quince (15) días hábiles improrrogables.</p>
+  </div>
+  <label class="casilla"><input type="checkbox" name="acepto" value="1" required> Declaro que los datos consignados son verdaderos y autorizo a Binacor a usarlos para atender mi reclamo o queja.</label>
+  <p class="nota">Sus datos se usan solo para atender esta hoja y se conservan según la ley. Puede ejercer sus derechos de acceso, rectificación o eliminación escribiendo a reclamos@binacorsac.com.</p>
+  <div class="trampa" aria-hidden="true"><input type="text" name="sitio" tabindex="-1" autocomplete="off"></div>
+  <input type="hidden" name="t" value="">
+  <button type="submit">Enviar hoja de reclamación</button>
+  <p class="error" id="error" role="alert"></p>
+</template>
+
+<footer>
+  Binacor — Binary Corporation S.A.C. | RUC 20555780525 | <a href="mailto:reclamos@binacorsac.com">reclamos@binacorsac.com</a>
+</footer>
+
+<script>
+  const form = document.getElementById('form-libro');
+  form.appendChild(document.getElementById('campos').content.cloneNode(true));
+  document.getElementById('hoy').textContent = 'Fecha: ' + new Date().toLocaleDateString('es-PE');
+  const inicio = Date.now();   // anti-robots: se envía cuánto tardó en llenar (no la hora, que varía entre equipos)
+
+  const menor = document.getElementById('menor');
+  menor.addEventListener('change', () => {
+    document.getElementById('apoderadoBox').style.display = menor.checked ? 'flex' : 'none';
+  });
+
+  const errorEl = document.getElementById('error');
+  const enviar = form.querySelector('button[type=submit]');
+
+  function validar() {
+    const v = n => (form[n].value || '').trim();
+    if (!v('nombre') || !v('num_doc') || !v('domicilio')) return 'Complete su nombre, documento y domicilio.';
+    if (form.tipo_doc.value === 'DNI' && !/^\d{8}$/.test(v('num_doc'))) return 'El DNI debe tener 8 números.';
+    if (form.tipo_doc.value === 'RUC' && !/^\d{11}$/.test(v('num_doc'))) return 'El RUC debe tener 11 números.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('correo'))) return 'Revise su correo electrónico: ahí le enviaremos la constancia.';
+    if (menor.checked && !v('apoderado')) return 'Escriba el nombre de su padre, madre o apoderado.';
+    if (!form.bien.value) return 'Indique si se trata de un producto o un servicio.';
+    if (!v('desc_bien')) return 'Describa el producto o servicio.';
+    if (v('monto') && !/^\d{1,7}([.,]\d{1,2})?$/.test(v('monto'))) return 'Escriba el monto solo con números (ej. 1250.50).';
+    if (!form.tipo.value) return 'Indique si es un reclamo o una queja.';
+    if (!v('detalle') || !v('pedido')) return 'Complete el detalle y su pedido.';
+    if (!form.acepto.checked) return 'Marque la casilla de conformidad para enviar.';
+    return '';
+  }
+
+  function resumen(r) {
+    const v = n => (form[n].value || '').trim() || '-';
+    return `LIBRO DE RECLAMACIONES - HOJA N° ${r.numero}\nFecha: ${r.fecha}\n` +
+      `BINARY CORPORATION S.A.C. (BINACOR) | RUC 20555780525\n\n` +
+      `1. CONSUMIDOR: ${v('nombre')} | ${form.tipo_doc.value} ${v('num_doc')}\n   ${v('domicilio')} | ${v('telefono')} | ${v('correo')}` +
+      (menor.checked ? `\n   Menor de edad - Apoderado: ${v('apoderado')}` : '') +
+      `\n\n2. ${form.bien.value.toUpperCase()}: ${v('desc_bien')}\n   Monto reclamado: ${v('monto') === '-' ? '-' : 'S/ ' + v('monto')} | Comprobante: ${v('comprobante')}` +
+      `\n\n3. ${form.tipo.value.toUpperCase()}\n   Detalle: ${v('detalle')}\n   Pedido: ${v('pedido')}` +
+      `\n\n4. Respuesta del proveedor: a más tardar el ${r.limite}, al correo ${v('correo')}.`;
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = validar();
+    errorEl.textContent = msg;
+    if (msg) return;
+    enviar.disabled = true; enviar.textContent = 'Enviando…';
+    form.t.value = Date.now() - inicio;
+    try {
+      const r = await (await fetch(form.action, { method: 'POST', body: new FormData(form) })).json();
+      if (!r.ok) throw new Error(r.error || 'No se pudo enviar.');
+      document.getElementById('okNumero').textContent = r.numero;
+      document.getElementById('okFecha').textContent = r.fecha;
+      document.getElementById('okLimite').textContent = r.limite;
+      document.getElementById('okCorreo').textContent = r.constancia === false
+        ? 'No pudimos enviar la copia a su correo: imprima o guarde esta hoja como constancia.'
+        : 'Le enviamos una copia de esta hoja a su correo (revise también la carpeta de spam).';
+      document.getElementById('resumen').textContent = resumen(r);
+      form.style.display = 'none';
+      document.getElementById('exito').style.display = 'block';
+      window.scrollTo(0, 0);
+    } catch (err) {
+      errorEl.textContent = err.message === 'Failed to fetch'
+        ? 'Sin conexión. Intente de nuevo o escriba a reclamos@binacorsac.com.' : err.message;
+      enviar.disabled = false; enviar.textContent = 'Enviar hoja de reclamación';
+    }
+  });
+  document.getElementById('imprimir').addEventListener('click', () => window.print());
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 <?php
 /*
- * EMPRENDEDORES de Binacor  ->  https://binacorsac.com/laptops/emprendedores/
+ * EMPRENDEDORES de Binacor  ->  https://binacorsac.com/emprendedores/
  *   (sin a)        registro + descarga con clave
  *   a=registro     POST: guarda la solicitud (pendiente) y avisa a ADMIN con enlace para revisar
  *   a=revisar      ADMIN aprueba / rechaza / desactiva (enlace con token secreto del correo)
@@ -50,7 +50,7 @@ function pagina($titulo, $html) {
   .oculto { position: absolute; left: -5000px; }
   small { color: #52606d; }
 </style></head><body><div class="wrap">
-<nav><a href="https://binacorsac.com/">&larr; Inicio</a><a href="https://binacorsac.com/laptops/">Precios de Laptops</a><a href="https://binacorsac.com/laptops/catalogo/">Catálogo por pedido</a></nav>
+<nav><a href="https://binacorsac.com/">&larr; Inicio</a><a href="https://binacorsac.com/laptops/">Precios de Laptops</a><a href="https://binacorsac.com/catalogo/">Catálogo por pedido</a></nav>
 <?= $html ?>
 </div></body></html><?php
     exit;

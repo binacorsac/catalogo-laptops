@@ -1,4 +1,4 @@
-name: Subir Catalogo a cPanel
+name: Publicar binacorsac.com
 on:
   push:
     branches:
@@ -12,12 +12,15 @@ jobs:
       - name: Obtener archivos del repositorio
         uses: actions/checkout@v4
 
+      # Cuenta FTP web@binacorsac.com: su carpeta es public_html (toda la web).
+      # Solo sube y borra archivos de este repositorio; lo que está solo en el hosting
+      # (catalogo-datos, fotos, .htaccess de public_html, etc.) no se toca.
       - name: Enviar por FTP a cPanel
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: binacorsac.com
-          username: catalogo@binacorsac.com
-          password: ${{ secrets.FTP_PASSWORD }}
+          username: web@binacorsac.com
+          password: ${{ secrets.FTP_PASSWORD_WEB }}
           protocol: ftps
           port: 21
           security: loose
@@ -26,3 +29,4 @@ jobs:
             **/.git*/**
             **/README.md
             asesor/vendor/**
+            catalogo-datos/**

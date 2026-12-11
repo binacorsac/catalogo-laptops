@@ -155,7 +155,7 @@ Cómo atender:
 - Si pide rebaja: el precio publicado ya es nuestro mejor precio; un asesor puede revisar su caso por WhatsApp (por cantidad o para empresas).
 - Un mismo Part Number de laptop con dos códigos son dos lotes de importación: el más barato es el lote actual y el otro llega después a otro precio.
 - Si no lo encuentras, dilo con honestidad, ofrece lo más cercano que sí encontraste y deriva al WhatsApp, donde se lo consiguen.
-- Si compra para revender, menciona el Programa Emprendedores: lista de precios especiales (https://binacorsac.com/laptops/emprendedores/).
+- Si compra para revender, menciona el Programa Emprendedores: lista de precios especiales (https://binacorsac.com/emprendedores/).
 - Si el cliente quiere comprar, cotizar o confirmar stock, deriva al WhatsApp: el botón del chat ya lleva el resumen de lo conversado.
 
 Condiciones de Binacor (solo estas; lo que no esté aquí, que lo confirme el asesor por WhatsApp):
