@@ -3,6 +3,8 @@
  * API para el Excel (Lista_Laptops.xlsm). Requiere la cabecera X-Clave (OneDrive\Binacor\revendedores_clave.txt).
  *   POST ?accion=subir        cuerpo = el .xlsx para revendedores   (cabecera opcional X-Grupo = enlace del grupo de WhatsApp)
  *   GET  ?accion=lista        registros en texto separado por tabulaciones (UTF-8)
+ *   POST ?accion=clave_ia     cuerpo = clave de Anthropic del asesor virtual (o BORRAR); se guarda solo en la carpeta privada
+ *   GET  ?accion=uso_ia&mes=  registro del asesor virtual (JSON por línea)
  */
 require __DIR__ . '/comun.php';
 header('Cache-Control: no-store');
@@ -39,6 +41,21 @@ if ($accion === 'subir' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         file_put_contents($dir . '/ajustes.json', json_encode(['grupo_whatsapp' => $grupo]));
     }
     salir(200, 'OK: lista subida (' . round(strlen($bin) / 1024) . ' KB)' . (class_exists('ZipArchive') ? '' : ' - aviso: el hosting no tiene ZipArchive, la lista no llevará el nombre del revendedor'));
+}
+
+if ($accion === 'clave_ia' && $_SERVER['REQUEST_METHOD'] === 'POST') {   // clave de Anthropic para el asesor virtual
+    $k = trim((string) file_get_contents('php://input', false, null, 0, 500));
+    if ($k === 'BORRAR') { @unlink($dir . '/ia_clave.txt'); salir(200, 'OK: clave de IA borrada; el asesor queda apagado.'); }
+    if (!preg_match('/^sk-ant-[A-Za-z0-9_\-]{20,}$/', $k)) salir(400, 'ERROR: eso no parece una clave de Anthropic (empieza con sk-ant-).');
+    file_put_contents($dir . '/ia_clave.txt', $k);
+    @chmod($dir . '/ia_clave.txt', 0600);
+    salir(200, 'OK: clave de IA guardada en el hosting (termina en ...' . substr($k, -4) . ').');
+}
+
+if ($accion === 'uso_ia') {   // registro del asesor virtual para revisarlo desde la PC
+    $mes = preg_match('/^\d{4}-\d{2}$/', $_GET['mes'] ?? '') ? $_GET['mes'] : date('Y-m');
+    $f = $dir . '/asesor_' . $mes . '.jsonl';
+    salir(200, is_file($f) ? file_get_contents($f) : '');
 }
 
 if ($accion === 'lista') {
