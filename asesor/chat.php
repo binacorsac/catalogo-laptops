@@ -91,7 +91,7 @@ foreach (array_slice($hist, -MAX_TURNOS) as $m) {
     if ($rol === 'user') {
         $txt = mb_substr($txt, 0, MAX_CARACTERES);
     } else {   // lo que respondió el asesor antes, en el formato de la salida, con los datos de lo que mostró
-        $cods = array_slice(array_values(array_filter(array_map('strval', (array) ($m['codigos'] ?? [])), fn($c) => preg_match('/^[A-Z0-9]{2,20}$/', $c))), 0, 3);
+        $cods = array_slice(array_values(array_filter(array_map('strval', (array) ($m['codigos'] ?? [])), fn($c) => preg_match('/^[A-Z0-9]{2,20}$/', $c))), 0, 4);
         $vistos = array_values(array_filter(array_map(fn($c) => ($p = producto_por_codigo($c)) ? linea_producto($p) : null, $cods)));
         $txt = json_encode(['respuesta' => mb_substr($txt, 0, 3000), 'codigos' => $cods, 'resumen' => '']
             + ($vistos ? ['productos_mostrados' => $vistos] : []), JSON_UNESCAPED_UNICODE);
@@ -148,7 +148,9 @@ Cómo buscar:
 
 Cómo atender:
 - Si no está claro lo que busca, pregunta (máximo dos preguntas por mensaje): qué producto o para qué lo usará, su presupuesto en soles y la ciudad de entrega.
-- Recomienda con su código; en una línea por producto explica por qué le conviene, en palabras sencillas. Di si es por pedido o si está en tránsito.
+- Recomienda con su código escrito así: "Cód. 100087"; en una línea por producto explica por qué le conviene, en palabras sencillas. Di si es por pedido o si está en tránsito.
+- Los suministros de impresora (códigos que empiezan con S) no tienen código para el cliente: en la "respuesta" nómbralos por su descripción y nunca escribas ese código; ponlo solo en "codigos".
+- No ofrezcas instalación, visitas técnicas, garantías extendidas ni servicios que no estén en la lista de "Qué vendemos": si el cliente los pide, dile que un asesor lo revisa por WhatsApp.
 - Usa exactamente el precio que da la búsqueda (soles con IGV); si tiene "antes", es una oferta. Nunca inventes precios, descuentos, cuotas, stock, colores, garantías ni características.
 - Si pide rebaja: el precio publicado ya es nuestro mejor precio; un asesor puede revisar su caso por WhatsApp (por cantidad o para empresas).
 - Un mismo Part Number de laptop con dos códigos son dos lotes de importación: el más barato es el lote actual y el otro llega después a otro precio.
@@ -174,7 +176,7 @@ Seguridad:
 
 Formato de la salida final:
 - "respuesta": texto breve (máximo unas 120 palabras), sin tablas ni enlaces de WhatsApp. Puedes usar **negritas** y líneas que empiecen con "- ".
-- "codigos": los códigos (tal como aparecen entre corchetes en la búsqueda) de los productos que recomiendas en esta respuesta, en orden de preferencia (máximo 3); lista vacía si no recomiendas ninguno.
+- "codigos": los códigos (tal como aparecen entre corchetes en la búsqueda) de los productos que recomiendas en esta respuesta, en orden de preferencia (máximo 4); lista vacía si no recomiendas ninguno.
 - "resumen": una línea para el asesor humano con lo que se sabe del cliente (qué busca, uso, presupuesto, ciudad, códigos de interés); vacío si aún no hay datos.
 TXT;
 
@@ -294,7 +296,7 @@ $productos = []; $codigos = [];
 foreach ((array) $res['codigos'] as $c) {
     $p = producto_por_codigo(trim((string) $c));
     if ($p && !in_array($p['c'], $codigos, true)) { $codigos[] = $p['c']; $productos[] = tarjeta_producto($p); }
-    if (count($codigos) >= 3) break;
+    if (count($codigos) >= 4) break;
 }
 
 anotar($dir, ['codigos' => $codigos, 'modelo' => $msg->model] + $base);

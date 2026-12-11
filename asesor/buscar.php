@@ -132,7 +132,7 @@ function linea_producto($p) {
 /** Lo que muestra la tarjeta del chat. */
 function tarjeta_producto($p) {
     return ['cod' => $p['c'], 'linea' => LINEAS[$p['l']], 'nombre' => $p['n'], 'detalle' => mb_substr($p['d'], 0, 160),
-            'precio' => $p['p'], 'antes' => $p['a'], 'disp' => $p['e'], 'url' => $p['u'], 'codigo_visible' => $p['l'] !== 'suministros'];
+            'precio' => $p['p'] ? round($p['p'], 2) : null, 'antes' => $p['a'] ? round($p['a'], 2) : null, 'disp' => $p['e'], 'url' => $p['u'], 'codigo_visible' => $p['l'] !== 'suministros'];
 }
 
 /** Resumen de lo que vende Binacor (categorías y cantidades), para el mensaje de sistema. */
