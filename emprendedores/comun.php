@@ -1,7 +1,8 @@
 <?php
 /*
- * REVENDEDORES de Binacor - funciones comunes (no se abre directamente).
+ * PROGRAMA EMPRENDEDORES de Binacor (antes 'revendedores') - funciones comunes (no se abre directamente).
  *
+ * (Los nombres internos 'revendedores_datos', 'revendedores.json' y 'revendedores_clave.txt' se conservan.)
  * Datos PRIVADOS fuera de public_html:  /home/<usuario>/revendedores_datos/
  *   revendedores.json   registros (estado, clave cifrada, descargas)
  *   lista.xlsx          lista para revendedores (la sube el Excel con "Actualizar todo")
@@ -15,9 +16,10 @@
 const ADMIN        = 'ventas@binacorsac.com';   // recibe los registros para aprobar
 const REMITENTE    = 'ventas@binacorsac.com';   // cuenta del dominio que envía los correos
 const EMPRESA      = 'BINACOR - Binary Corporation S.A.C.';
-const WEB          = 'https://binacorsac.com/laptops/revendedores/';
+const WEB          = 'https://binacorsac.com/laptops/emprendedores/';
 const HUELLA_EXCEL = 'e43672df45cc5d88aa5970c52f45066ddcb07180a91d41bfda52d6d29aac0a24';
-const MARCA_LISTA  = 'Lista exclusiva para revendedores registrados de Binacor';  // el Excel la trae; se reemplaza por el nombre
+const MARCA_LISTA  = 'Lista exclusiva para emprendedores registrados de Binacor';  // el Excel la trae; se reemplaza por el nombre
+const MARCAS_ANTES = ['Lista exclusiva para revendedores registrados de Binacor'];   // listas subidas antes del cambio de nombre
 
 date_default_timezone_set('America/Lima');
 header('X-Content-Type-Options: nosniff');
