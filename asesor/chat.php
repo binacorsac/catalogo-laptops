@@ -12,7 +12,6 @@
  * - Registro mínimo para mejorar el servicio (preguntas y códigos recomendados), en la carpeta privada.
  */
 require __DIR__ . '/../emprendedores/comun.php';
-require __DIR__ . '/vendor/autoload.php';
 
 use Anthropic\Client;
 use Anthropic\Core\Exceptions\APIConnectionException;
@@ -38,7 +37,40 @@ function salir_json($cod, array $datos) {
     exit;
 }
 
+/*
+ * La librería de Anthropic (vendor/, ~5,000 archivos) no se sube por FTP archivo por archivo: el FTP del hosting
+ * corta la conexión. Se sube como un solo vendor.zip y aquí se descomprime la primera vez (o cuando cambia, según
+ * la huella de vendor.sha1). Para actualizarla: rehacer vendor.zip y vendor.sha1 en la PC y publicar.
+ */
+function preparar_libreria() {
+    $zip    = __DIR__ . '/vendor.zip';
+    $huella = trim((string) @file_get_contents(__DIR__ . '/vendor.sha1'));
+    $marca  = __DIR__ . '/vendor/.instalado';
+    if ($huella === '' || !is_file($zip)) return is_file(__DIR__ . '/vendor/autoload.php');
+    $lista = fn() => is_file($marca) && trim((string) file_get_contents($marca)) === $huella;
+    if ($lista()) return true;
+    $l = fopen(__DIR__ . '/vendor.lock', 'c');
+    if (!$l) return false;
+    flock($l, LOCK_EX);                       // si llegan dos clientes a la vez, solo uno descomprime
+    $ok = $lista();
+    if (!$ok) {
+        @set_time_limit(180);
+        if (class_exists('ZipArchive')) {
+            $z = new ZipArchive();
+            if ($z->open($zip) === true) { $ok = $z->extractTo(__DIR__); $z->close(); }
+        } elseif (class_exists('PharData')) {
+            try { (new PharData($zip))->extractTo(__DIR__, null, true); $ok = true; } catch (Throwable $e) { $ok = false; }
+        }
+        if ($ok) $ok = file_put_contents($marca, $huella) !== false;
+    }
+    flock($l, LOCK_UN);
+    fclose($l);
+    return $ok;
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') salir_json(405, ['error' => 'Método no permitido.']);
+if (!preparar_libreria()) salir_json(503, ['error' => 'El asesor no está disponible en este momento. ' . WHATSAPP_TXT]);
+require __DIR__ . '/vendor/autoload.php';
 $dir = carpeta_datos();
 if (!$dir) salir_json(503, ['error' => 'El asesor no está disponible en este momento. ' . WHATSAPP_TXT]);
 

@@ -1,6 +1,6 @@
 # Solo chat.php es público. La librería (vendor), composer y el catálogo interno no se abren desde la web.
 Options -Indexes
-<FilesMatch "\.(json|lock|md|txt)$">
+<FilesMatch "\.(json|lock|md|txt|zip|sha1)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
