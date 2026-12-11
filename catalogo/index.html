@@ -62,6 +62,8 @@
     .card .info { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .cat { font-size: 11px; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 0.4px; }
     .desc { font-size: 13.5px; font-weight: 600; color: #2c3a4a; }
+    .cat { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .codb { flex: none; font-family: Consolas, "SFMono-Regular", monospace; font-size: 11.5px; font-weight: 700; color: #1f2a37; background: #eef3fa; border: 1px solid #d3e0f0; border-radius: 5px; padding: 1px 6px; letter-spacing: 0.3px; text-transform: none; }
     .det { font-size: 12px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .code { font-family: Consolas, "SFMono-Regular", monospace; font-size: 11.5px; color: #55657a; }
     .precios { margin-top: auto; padding-top: 6px; }
@@ -167,7 +169,7 @@
 
     <div class="toolbar">
       <div class="field search">
-        <label for="q">Buscar (producto, marca, número de parte…)</label>
+        <label for="q">Buscar (producto, marca, código, número de parte…)</label>
         <input id="q" type="search" placeholder="Ej: ryzen 7, ssd 1tb, monitor 27, impresora epson…" />
       </div>
       <div class="field">
@@ -351,6 +353,7 @@
     }
     function tarjeta(p, idx) {
       const msg = 'Hola Binacor, me interesa este producto ' + (estado(p) === 't' ? '(en tránsito)' : 'por pedido') + ': ' +
+        (p.b ? 'código ' + p.b + ' - ' : '') +
         p.n + (p.pn ? ' (N° parte ' + p.pn + ')' : '') + ' a ' + soles(p.p) + '. ¿Está disponible?';
       const foto = p.i
         ? `<button class="foto" type="button" data-idx="${idx}" aria-label="Ampliar foto"><img src="${esc(p.i)}" alt="${esc(p.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML='<div class=&quot;foto sin&quot;>Sin imagen</div>'" /></button>`
@@ -381,7 +384,7 @@
         <article class="${clases}"${SIN_FOTO ? ` id="c-${esc(archivo)}"` : ''}>
           ${foto}
           <div class="info">
-            <div class="cat">${esc(titulo(p.s || p.c))}</div>
+            <div class="cat">${esc(titulo(p.s || p.c))}${p.b ? `<span class="codb" title="Código Binacor: cítelo al pedir">Cód. ${p.b}</span>` : ''}</div>
             <div class="desc">${esc(p.n)}</div>
             ${p.d ? `<div class="det">${esc(p.d)}</div>` : ''}
             <div class="code">${esc(p.m)}${p.pn ? ' &middot; N° parte ' + esc(p.pn) : ''}${gar}</div>
@@ -510,7 +513,7 @@
       if (!b) return;
       const p = PRODUCTS[+b.dataset.idx];
       document.getElementById('visorImg').src = p.i;
-      document.getElementById('visorTxt').textContent = p.n + ' — ' + soles(p.p);
+      document.getElementById('visorTxt').textContent = (p.b ? 'Cód. ' + p.b + ' · ' : '') + p.n + ' — ' + soles(p.p);
       visor.classList.add('abierto');
     });
     document.getElementById('cerrarVisor').addEventListener('click', () => visor.classList.remove('abierto'));
@@ -581,11 +584,11 @@
           const partes = (p.d || '').split(' · ');
           const tit = partes[0];
           if (tit && tit.length > p.n.length && tit.length <= 170 && !tit.endsWith('…')) {
-            p._hay = norm([p.n, p.d, p.m, p.c, p.s, p.pn, p.k].join(' '));   // k = código Deltron
+            p._hay = norm([p.n, p.d, p.m, p.c, p.s, p.pn, p.k, p.b].join(' '));   // k = código Deltron, b = código Binacor
             p.n = tit;
             p.d = partes.slice(1).join(' · ');
           } else {
-            p._hay = norm([p.n, p.d, p.m, p.c, p.s, p.pn, p.k].join(' '));   // k = código Deltron
+            p._hay = norm([p.n, p.d, p.m, p.c, p.s, p.pn, p.k, p.b].join(' '));   // k = código Deltron, b = código Binacor
           }
         });
         document.getElementById('actualizado').textContent = 'Actualizado: ' + data.actualizado;
