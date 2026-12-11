@@ -107,6 +107,8 @@
     .interno { font-size: 12px; background: #eef3fa; border: 1px dashed #9db6d8; border-radius: 6px; padding: 5px 8px; color: var(--info); word-break: break-all; }
     .interno b { font-family: Consolas, monospace; font-size: 12.5px; }
     .interno a { color: var(--brand-dark); font-weight: 600; margin-left: 4px; }
+    .interno .propia { margin-top: 3px; color: #6b4a00; }
+    .interno .propia a { margin-left: 0; }
     .copiar-cod { margin-left: 4px; padding: 2px 8px; border: 1px solid #9db6d8; border-radius: 5px; background: #fff; color: var(--info); font-size: 11.5px; font-weight: 600; cursor: pointer; }
     .aviso-interno { background: #eef3fa; border: 1px solid #9db6d8; color: var(--info); padding: 8px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .falta a.todas { font-weight: 400; margin-left: 4px; color: var(--muted); }
@@ -369,7 +371,10 @@
         ? `<div class="interno">Deltron: <b>${esc(p.k)}</b>
              <button class="copiar-cod" type="button" data-codigo="${esc(p.k)}">Copiar</button>
              <a href="${urlDeltron(p.k)}" target="_blank" rel="noopener">Ver en Deltron</a>
-             <a href="https://www.google.com/search?tbm=isch&tbs=isz:l&q=${busqueda(p)}" target="_blank" rel="noopener" title="Si la foto está mal: guarda la correcta con este código en fotos\\nuevas">Buscar foto</a></div>`
+             <a href="https://www.google.com/search?tbm=isch&tbs=isz:l&q=${busqueda(p)}" target="_blank" rel="noopener" title="Si la foto está mal: guarda la correcta con este código en fotos\\nuevas">Buscar foto</a>
+             ${p._propia ? `<div class="propia">Foto propia${p._deltron
+                ? ` &middot; <a href="${esc(p._deltron)}" target="_blank" rel="noopener">ver la de Deltron</a> (si es mejor: Quitar foto.bat)`
+                : ' &middot; Deltron no tiene foto'}</div>` : ''}</div>`
         : '';
       const clases = 'card' + (marca ? ' copiado' : '') + (ultimo ? ' ultimo' : '');
       return `
@@ -520,7 +525,7 @@
         PRODUCTS = (data.productos || []).filter(p => !/deltron/i.test(p.m || ''));   // sin merchandising del proveedor
         PRODUCTS.forEach(p => {   // foto propia (por código Deltron o N° de parte): reemplaza a la de Deltron
           const f = (p.k && fotos[clave(p.k)]) || (p.pn && fotos[clave(p.pn)]);
-          if (f) p.i = '/catalogo-datos/' + f;
+          if (f) { p._deltron = p.i; p._propia = true; p.i = '/catalogo-datos/' + f; }   // se recuerda la de Deltron para comparar
         });
         if (SIN_FOTO) {
           PRODUCTS = PRODUCTS.filter(p => !p.i);
