@@ -235,6 +235,6 @@ $codigos = array_values(array_slice(array_filter(array_map('strval', (array) $re
 
 $u = $msg->usage;
 anotar($dir, ['q' => $pregunta, 'codigos' => $codigos, 'modelo' => $msg->model,
-              'in' => $u->inputTokens, 'cache' => $u->cacheReadInputTokens, 'out' => $u->outputTokens]);
+              'in' => $u->inputTokens, 'cache' => $u->cacheReadInputTokens, 'cw' => $u->cacheCreationInputTokens, 'out' => $u->outputTokens]);
 
 salir_json(200, ['respuesta' => (string) $res['respuesta'], 'codigos' => $codigos, 'resumen' => mb_substr((string) ($res['resumen'] ?? ''), 0, 400)]);
