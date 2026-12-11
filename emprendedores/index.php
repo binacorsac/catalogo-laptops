@@ -160,12 +160,12 @@ if ($a === 'revisar') {
         });
         if ($clave) {
             $grupo = trim((string) (ajustes()['grupo_whatsapp'] ?? ''));
-            $botones = [['Descargar la lista de precios', WEB, '#0b5f3c']];
+            $botones = [['Descargar la lista de precios', WEB . '?correo=' . rawurlencode($r['correo']) . '#descargar', '#0b5f3c']];
             if ($grupo && $r['ofertas']) $botones[] = ['Unirme al grupo de WhatsApp', $grupo, '#25a244'];
             $ok = enviar_correo($r['correo'], 'Bienvenido al Programa Emprendedores Binacor', [
                 'titulo' => '¡Bienvenido al Programa Emprendedores!',
                 'saludo' => "Hola {$r['contacto']}:",
-                'parrafos' => ['Su acceso está activo. Para descargar la lista de precios especiales (siempre actualizada) use su correo y esta clave:'],
+                'parrafos' => ['Su acceso está activo. Presione el botón: su correo ya aparecerá escrito, solo escriba esta clave.'],
                 'datos' => ['Correo' => $r['correo']],
                 'clave' => $clave,
                 'botones' => $botones,
@@ -281,7 +281,7 @@ if ($a === 'olvide' && $post) {
             'parrafos' => ['Pidió una clave nueva. La anterior ya no funciona.'],
             'datos' => ['Correo' => $r['correo']],
             'clave' => $clave,
-            'botones' => [['Descargar la lista de precios', WEB, '#0b5f3c']],
+            'botones' => [['Descargar la lista de precios', WEB . '?correo=' . rawurlencode($r['correo']) . '#descargar', '#0b5f3c']],
             'despues' => ['Si usted no pidió este cambio, avísenos por WhatsApp.'],
         ]);
     }
@@ -305,6 +305,9 @@ if ($a === 'baja') {
 $ops = '';
 foreach ($NEGOCIOS as $n) $ops .= '<option>' . e($n) . '</option>';
 $hay_lista = ($d = carpeta_datos()) && is_file($d . '/lista.xlsx');
+// el botón del correo trae ?correo=...: se escribe solo y el cursor queda en la clave
+$pre = strtolower(trim((string) ($_GET['correo'] ?? '')));
+if (!filter_var($pre, FILTER_VALIDATE_EMAIL)) $pre = '';
 pagina('Programa Emprendedores', '
 <h1>Programa Emprendedores Binacor</h1>
 <p class="sub"><b>Compre para revender:</b> lista de precios especiales de laptops en Excel, siempre actualizada. Regístrese una vez: al aprobar su solicitud le enviamos una clave personal.</p>
@@ -333,11 +336,11 @@ pagina('Programa Emprendedores', '
     <button>Enviar solicitud</button>
   </form>
   <div>
-    <form class="caja" method="post" action="?a=descargar">
+    <form class="caja" method="post" action="?a=descargar" id="descargar"' . ($pre ? ' style="border:2px solid #0b5f3c"' : '') . '>
       <h2>2. Ya tengo mi clave</h2>
       <p class="ayuda">' . ($hay_lista ? 'Descargue la lista más reciente.' : 'La lista se está preparando.') . '</p>
-      <label for="dcorreo">Correo registrado</label><input id="dcorreo" name="correo" type="email" required autocomplete="email">
-      <label for="dclave">Clave</label><input id="dclave" name="clave" required autocomplete="current-password" placeholder="XXXX-XXXX">
+      <label for="dcorreo">Correo registrado</label><input id="dcorreo" name="correo" type="email" required autocomplete="email" value="' . e($pre) . '">
+      <label for="dclave">Clave</label><input id="dclave" name="clave" required autocomplete="current-password" placeholder="XXXX-XXXX" autocapitalize="characters"' . ($pre ? ' autofocus' : '') . '>
       <button class="verde">Descargar lista en Excel</button>
     </form>
     <form class="caja" method="post" action="?a=olvide" style="margin-top:12px">
@@ -352,4 +355,6 @@ pagina('Programa Emprendedores', '
 <script>
   var t0 = performance.now();
   document.getElementById("fReg").addEventListener("submit", function () { document.getElementById("t").value = Math.round(performance.now() - t0); });
+  var dc = document.getElementById("dcorreo"), dk = document.getElementById("dclave");
+  if (dc.value && !dk.value) { document.getElementById("descargar").scrollIntoView({ block: "center" }); dk.focus(); }
 </script>');
