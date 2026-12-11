@@ -368,7 +368,8 @@
       const interno = VER_CODIGOS && !SIN_FOTO && p.k   // en ?sinfoto ya está el bloque de revisión
         ? `<div class="interno">Deltron: <b>${esc(p.k)}</b>
              <button class="copiar-cod" type="button" data-codigo="${esc(p.k)}">Copiar</button>
-             <a href="${urlDeltron(p.k)}" target="_blank" rel="noopener">Ver en Deltron</a></div>`
+             <a href="${urlDeltron(p.k)}" target="_blank" rel="noopener">Ver en Deltron</a>
+             <a href="https://www.google.com/search?tbm=isch&tbs=isz:l&q=${busqueda(p)}" target="_blank" rel="noopener" title="Si la foto está mal: guarda la correcta con este código en fotos\\nuevas">Buscar foto</a></div>`
         : '';
       const clases = 'card' + (marca ? ' copiado' : '') + (ultimo ? ' ultimo' : '');
       return `
