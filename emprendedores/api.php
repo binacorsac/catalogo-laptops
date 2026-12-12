@@ -5,6 +5,7 @@
  *   GET  ?accion=lista        registros en texto separado por tabulaciones (UTF-8)
  *   POST ?accion=clave_ia     cuerpo = clave de Anthropic del asesor virtual (o BORRAR); se guarda solo en la carpeta privada
  *   GET  ?accion=uso_ia&mes=  registro del asesor virtual (JSON por línea)
+ *   POST ?accion=claves_wa    JSON {token, secreto, verificar} (o {borrar:true}) del asesor de WhatsApp; carpeta privada
  */
 require __DIR__ . '/comun.php';
 header('Cache-Control: no-store');
@@ -50,6 +51,22 @@ if ($accion === 'clave_ia' && $_SERVER['REQUEST_METHOD'] === 'POST') {   // clav
     file_put_contents($dir . '/ia_clave.txt', $k);
     @chmod($dir . '/ia_clave.txt', 0600);
     salir(200, 'OK: clave de IA guardada en el hosting (termina en ...' . substr($k, -4) . ').');
+}
+
+if ($accion === 'claves_wa' && $_SERVER['REQUEST_METHOD'] === 'POST') {   // claves de WhatsApp (Meta) para whatsapp/webhook.php
+    $d = json_decode((string) file_get_contents('php://input', false, null, 0, 5000), true);
+    if (($d['borrar'] ?? false) === true) { @unlink($dir . '/wa_ajustes.json'); salir(200, 'OK: claves de WhatsApp borradas; el asesor de WhatsApp queda apagado.'); }
+    $aj = is_file($dir . '/wa_ajustes.json') ? (json_decode((string) file_get_contents($dir . '/wa_ajustes.json'), true) ?: []) : [];
+    foreach (['token' => '/^[A-Za-z0-9_\-]{40,1000}$/', 'secreto' => '/^[a-f0-9]{32}$/', 'verificar' => '/^[A-Za-z0-9]{20,80}$/'] as $k => $patron) {
+        $v = trim((string) ($d[$k] ?? ''));
+        if ($v === '') continue;                                    // vacío = se conserva el anterior
+        if (!preg_match($patron, $v)) salir(400, "ERROR: el dato '$k' no tiene el formato esperado. No se guardó nada.");
+        $aj[$k] = $v;
+    }
+    file_put_contents($dir . '/wa_ajustes.json', json_encode($aj));
+    @chmod($dir . '/wa_ajustes.json', 0600);
+    $falta = array_diff(['token', 'secreto', 'verificar'], array_keys($aj));
+    salir(200, 'OK: claves de WhatsApp guardadas en el hosting' . ($falta ? ' (falta: ' . implode(', ', $falta) . ')' : '') . '.');
 }
 
 if ($accion === 'uso_ia') {   // registro del asesor virtual para revisarlo desde la PC
