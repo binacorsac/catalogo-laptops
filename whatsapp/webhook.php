@@ -22,6 +22,7 @@ const GRAPH        = 'https://graph.facebook.com/v25.0/';
 const WA_HORA      = 20;     // mensajes por cliente por hora
 const WA_DIA       = 60;     // mensajes por cliente por día
 const WA_HORAS_CONV = 24;    // pasadas estas horas sin escribir, la conversación empieza de nuevo
+const WA_HORAS_PAUSA = 12;   // si un vendedor escribe en un chat desde la app, el bot se calla ahí estas horas
 const WA_HUMANO    = 'Un vendedor de Binacor le escribirá por aquí en breve.';
 
 header('Cache-Control: no-store');
@@ -48,10 +49,13 @@ if (!hash_equals('sha256=' . hash_hmac('sha256', $crudo, (string) $aj['secreto']
 $aviso = json_decode($crudo, true);
 
 // mensajes de clientes en este aviso (los estados "entregado/leído" se ignoran)
-$entrantes = [];
+// y "ecos": lo que un vendedor escribe desde la app WhatsApp Business (coexistencia, campo smb_message_echoes)
+$entrantes = []; $ecos = [];
 foreach ((array) ($aviso['entry'] ?? []) as $e) foreach ((array) ($e['changes'] ?? []) as $c) {
     $v = $c['value'] ?? [];
-    if (($c['field'] ?? '') !== 'messages' || empty($v['messages'])) continue;
+    $campo = (string) ($c['field'] ?? '');
+    if ($campo === 'smb_message_echoes') { foreach ((array) ($v['message_echoes'] ?? []) as $m) $ecos[] = $m; continue; }
+    if ($campo !== 'messages' || empty($v['messages'])) continue;
     foreach ($v['messages'] as $m) $entrantes[] = ['m' => $m, 'tel_id' => (string) ($v['metadata']['phone_number_id'] ?? '')];
 }
 
@@ -66,7 +70,7 @@ echo 'ok';
 if (function_exists('litespeed_finish_request')) litespeed_finish_request();
 elseif (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
 else { @ob_end_flush(); flush(); }
-if (!$entrantes) exit;
+if (!$entrantes && !$ecos) exit;
 
 // ---------- funciones ----------
 function graph($ruta, array $datos, $token) {
@@ -110,11 +114,54 @@ if (!is_dir($carp_conv)) @mkdir($carp_conv, 0750, true);
 $clave_ia = is_file($dir . '/ia_clave.txt') ? trim(file_get_contents($dir . '/ia_clave.txt')) : '';
 $token = (string) $aj['token'];
 
+function huella_tel($tel) { return substr(hash('sha256', $tel . '|' . HUELLA_EXCEL), 0, 16); }
+function leer_conv($fc) {
+    $conv = is_file($fc) ? (json_decode((string) file_get_contents($fc), true) ?: []) : [];
+    if (($conv['t'] ?? 0) < time() - WA_HORAS_CONV * 3600) $conv = ['t' => time(), 'hist' => [], 'pausa' => (int) ($conv['pausa'] ?? 0)];
+    return $conv;
+}
+function guardar_conv($fc, array $conv) {
+    $conv['hist'] = array_slice($conv['hist'] ?? [], -MAX_TURNOS);
+    file_put_contents($fc, json_encode($conv, JSON_UNESCAPED_UNICODE), LOCK_EX);
+}
+
+// ---------- un vendedor respondió desde la app: el bot se calla en ese chat ----------
+// Cada mensaje del vendedor renueva la pausa (WA_HORAS_PAUSA). Si el vendedor escribe solo "#bot", el bot vuelve a atender ya.
+foreach ($ecos as $m) {
+    $id = (string) ($m['id'] ?? ''); $cli = preg_replace('/\D/', '', (string) ($m['to'] ?? ''));
+    if ($id === '' || $cli === '' || ya_visto($dir, 'eco' . $id)) continue;
+    $huella = huella_tel($cli);
+    $fc = $carp_conv . '/' . $huella . '.json';
+    $conv = leer_conv($fc);
+    $txt = trim((string) ($m['text']['body'] ?? ''));
+    if (mb_strtolower($txt) === '#bot') {
+        $conv['pausa'] = 0;
+        anotar($dir, ['q' => '[vendedor reactivó el bot]', 'pag' => 'whatsapp', 'v' => $huella, 'b' => []]);
+    } else {
+        $conv['pausa'] = time() + WA_HORAS_PAUSA * 3600;
+        // lo que dijo el vendedor queda en la conversación, para que el bot lo sepa cuando vuelva
+        $conv['hist'][] = ['rol' => 'assistant', 'texto' => '(Respuesta de un vendedor de Binacor) ' . ($txt !== '' ? mb_substr($txt, 0, MAX_CARACTERES) : '[' . ($m['type'] ?? 'archivo') . ']')];
+    }
+    $conv['t'] = time();
+    guardar_conv($fc, $conv);
+}
+
 foreach ($entrantes as ['m' => $m, 'tel_id' => $tel_id]) {
     $id = (string) ($m['id'] ?? ''); $de = preg_replace('/\D/', '', (string) ($m['from'] ?? ''));
     if ($id === '' || $de === '' || $tel_id === '' || ya_visto($dir, $id)) continue;
     if ((int) ($m['timestamp'] ?? time()) < time() - 600) continue;          // avisos atrasados (más de 10 min): no se contestan tarde
-    $huella = substr(hash('sha256', $de . '|' . HUELLA_EXCEL), 0, 16);
+    $huella = huella_tel($de);
+
+    // si un vendedor está atendiendo este chat, el bot no contesta (solo guarda el mensaje para tener el contexto)
+    $fc = $carp_conv . '/' . $huella . '.json';
+    $conv = leer_conv($fc);
+    if (($conv['pausa'] ?? 0) > time()) {
+        $t0 = (string) ($m['type'] ?? '') === 'text' ? trim((string) ($m['text']['body'] ?? '')) : '[' . ($m['type'] ?? '') . ']';
+        if ($t0 !== '') $conv['hist'][] = ['rol' => 'user', 'texto' => mb_substr($t0, 0, MAX_CARACTERES)];
+        $conv['t'] = time();
+        guardar_conv($fc, $conv);
+        continue;
+    }
 
     $tipo = (string) ($m['type'] ?? '');
     $texto = $tipo === 'text' ? trim((string) ($m['text']['body'] ?? ''))
@@ -130,10 +177,7 @@ foreach ($entrantes as ['m' => $m, 'tel_id' => $tel_id]) {
 
     leido_escribiendo($tel_id, $id, $token);
 
-    // conversación de este cliente (24 h)
-    $fc = $carp_conv . '/' . $huella . '.json';
-    $conv = is_file($fc) ? (json_decode((string) file_get_contents($fc), true) ?: []) : [];
-    if (($conv['t'] ?? 0) < time() - WA_HORAS_CONV * 3600) $conv = ['t' => time(), 'hist' => []];
+    // conversación de este cliente (24 h), ya leída arriba
     $conv['hist'][] = ['rol' => 'user', 'texto' => mb_substr($texto, 0, MAX_CARACTERES)];
 
     $motivo = controlar_uso($dir, 'wa' . $huella, WA_HORA, WA_DIA);
@@ -178,10 +222,9 @@ foreach ($entrantes as ['m' => $m, 'tel_id' => $tel_id]) {
     [$cod, $resp_meta] = enviar_texto($tel_id, $de, $txt, $token);
 
     $conv['hist'][] = ['rol' => 'assistant', 'texto' => $res['respuesta'], 'codigos' => $res['codigos']];
-    $conv['hist'] = array_slice($conv['hist'], -MAX_TURNOS);
     $conv['t'] = time();
     if ($res['resumen'] !== '') $conv['resumen'] = $res['resumen'];
-    file_put_contents($fc, json_encode($conv, JSON_UNESCAPED_UNICODE), LOCK_EX);
+    guardar_conv($fc, $conv);
 
     anotar($dir, ['codigos' => $res['codigos'], 'modelo' => $r['modelo']] + $base
         + ($cod >= 300 ? ['error' => 'WhatsApp no aceptó la respuesta: ' . $cod . ' ' . mb_substr($resp_meta, 0, 200)] : []));
