@@ -22,7 +22,7 @@ const GRAPH        = 'https://graph.facebook.com/v25.0/';
 const WA_HORA      = 20;     // mensajes por cliente por hora
 const WA_DIA       = 60;     // mensajes por cliente por día
 const WA_HORAS_CONV = 24;    // pasadas estas horas sin escribir, la conversación empieza de nuevo
-const WA_HUMANO    = 'Un asesor de Binacor le escribirá por aquí en breve.';
+const WA_HUMANO    = 'Un vendedor de Binacor le escribirá por aquí en breve.';
 
 header('Cache-Control: no-store');
 
@@ -151,6 +151,8 @@ foreach ($entrantes as ['m' => $m, 'tel_id' => $tel_id]) {
     $canal = "El cliente escribe por WhatsApp al número de Binacor. Un asesor humano de Binacor revisa este mismo chat.\n"
         . "Si el cliente quiere comprar, cotizar, confirmar stock, pagar o hablar con una persona, dile que un asesor le escribirá por aquí en breve "
         . "(atención de lunes a sábado; fuera de horario, al día siguiente) y deja en \"resumen\" todo lo que el asesor necesita.\n"
+        . "El cliente cree que ya habla con el asesor de Binacor: tú eres el asesor virtual. Cuando algo lo deba ver una persona (precio que no tienes, cotización, pago, rebaja, etc.), "
+        . "escribe \"un vendedor de Binacor\" o \"le paso con un vendedor\"; nunca digas \"el asesor\" o \"un asesor\" a secas.\n"
         . "Debajo de tu respuesta el sistema agrega solo la lista de los productos recomendados (código, nombre, precio y enlace): no repitas enlaces.";
     $r = consultar_asesor($clave_ia, $mensajes, $canal);
     $base = ['q' => mb_substr($texto, 0, 300), 'pag' => 'whatsapp', 'v' => $huella, 'b' => $r['busquedas']] + $r['uso'];
