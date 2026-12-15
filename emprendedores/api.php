@@ -6,6 +6,7 @@
  *   POST ?accion=clave_ia     cuerpo = clave de Anthropic del asesor virtual (o BORRAR); se guarda solo en la carpeta privada
  *   GET  ?accion=uso_ia&mes=  registro del asesor virtual (JSON por línea)
  *   POST ?accion=claves_wa    JSON {token, secreto, verificar} (o {borrar:true}) del asesor de WhatsApp; carpeta privada
+ *   GET  ?accion=estado_wa&waba=  cuenta, números y plantillas de WhatsApp en Meta (solo lectura)
  */
 require __DIR__ . '/comun.php';
 header('Cache-Control: no-store');
@@ -67,6 +68,25 @@ if ($accion === 'claves_wa' && $_SERVER['REQUEST_METHOD'] === 'POST') {   // cla
     @chmod($dir . '/wa_ajustes.json', 0600);
     $falta = array_diff(['token', 'secreto', 'verificar'], array_keys($aj));
     salir(200, 'OK: claves de WhatsApp guardadas en el hosting' . ($falta ? ' (falta: ' . implode(', ', $falta) . ')' : '') . '.');
+}
+
+if ($accion === 'estado_wa') {   // consulta a Meta (solo lectura) la cuenta de WhatsApp, sus números y plantillas; nunca devuelve el token
+    $waba = (string) ($_GET['waba'] ?? '');
+    if (!preg_match('/^\d{5,25}$/', $waba)) salir(400, 'ERROR: falta el identificador de la cuenta de WhatsApp (waba).');
+    $aj = is_file($dir . '/wa_ajustes.json') ? (json_decode((string) file_get_contents($dir . '/wa_ajustes.json'), true) ?: []) : [];
+    if (empty($aj['token'])) salir(503, 'ERROR: no hay token de WhatsApp guardado.');
+    $out = [];
+    foreach (['cuenta' => '?fields=id,name', 'numeros' => '/phone_numbers?fields=display_phone_number,verified_name,quality_rating',
+              'plantillas' => '/message_templates?fields=name,status,language,category&limit=50'] as $que => $ruta) {
+        $ch = curl_init('https://graph.facebook.com/v25.0/' . $waba . $ruta);
+        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $aj['token']]]);
+        $r = json_decode((string) curl_exec($ch), true);
+        $cod = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        $out[$que] = ['http' => $cod] + (isset($r['error']) ? ['error' => (string) ($r['error']['message'] ?? ''), 'codigo' => $r['error']['code'] ?? 0]
+                                                            : ['datos' => $r['data'] ?? $r]);
+    }
+    salir(200, json_encode($out, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
 }
 
 if ($accion === 'uso_ia') {   // registro del asesor virtual para revisarlo desde la PC
