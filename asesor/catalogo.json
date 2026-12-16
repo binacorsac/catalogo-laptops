@@ -1,5 +1,5 @@
 {
-"fecha": "11/12/2026",
+"fecha": "15/12/2026",
 "productos": [
 {
 "codigo": "211026",
@@ -70,23 +70,6 @@
 "oferta_hasta": ""
 },
 {
-"codigo": "231045",
-"marca": "Acer",
-"modelo": "Nitro V 16S",
-"pn": "ANV16S-71-7771",
-"procesador": "Intel Core 7 240H",
-"ram": "12 GB DDR5-5600",
-"disco": "1 TB",
-"pantalla": "16\" (1200x1920)",
-"graficos": "NVIDIA GeForce RTX 5060 8 GB GDDR7",
-"so": "Windows 11 Home",
-"uso": "Gaming",
-"precio": 6265,
-"disponibilidad": "Disponible",
-"oferta": 0,
-"oferta_hasta": ""
-},
-{
 "codigo": "231019",
 "marca": "Acer",
 "modelo": "Predator Helios Neo 18",
@@ -98,8 +81,25 @@
 "graficos": "NVIDIA GeForce RTX 5070 Ti 12 GB GDDR7",
 "so": "Windows 11 Home",
 "uso": "Gaming",
-"precio": 10375,
+"precio": 10405,
 "disponibilidad": "Disponible",
+"oferta": 0,
+"oferta_hasta": ""
+},
+{
+"codigo": "231045",
+"marca": "Acer",
+"modelo": "Nitro V 16S",
+"pn": "ANV16S-71-7771",
+"procesador": "Intel Core 7 240H",
+"ram": "12 GB DDR5-5600",
+"disco": "1 TB",
+"pantalla": "16\" (1200x1920)",
+"graficos": "NVIDIA GeForce RTX 5060 8 GB GDDR7",
+"so": "Windows 11 Home",
+"uso": "Gaming",
+"precio": 0,
+"disponibilidad": "En tránsito",
 "oferta": 0,
 "oferta_hasta": ""
 },
@@ -234,8 +234,25 @@
 "graficos": "Gráficos integrados",
 "so": "macOS",
 "uso": "Oficina / Estudio",
-"precio": 0,
-"disponibilidad": "En tránsito",
+"precio": 3882,
+"disponibilidad": "Disponible",
+"oferta": 0,
+"oferta_hasta": ""
+},
+{
+"codigo": "231034",
+"marca": "Apple",
+"modelo": "Mackbook Neo Nueva",
+"pn": "MHFC4LL/A",
+"procesador": "Apple A18 Pro",
+"ram": "8 GB LPDDR5",
+"disco": "512 GB",
+"pantalla": "13\" (2408x1506)",
+"graficos": "Gráficos integrados",
+"so": "macOS",
+"uso": "Oficina / Estudio",
+"precio": 3882,
+"disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
 },
@@ -253,23 +270,6 @@
 "uso": "Ultraportátil / Premium",
 "precio": 3987,
 "disponibilidad": "Disponible",
-"oferta": 0,
-"oferta_hasta": ""
-},
-{
-"codigo": "231034",
-"marca": "Apple",
-"modelo": "Mackbook Neo Nueva",
-"pn": "MHFC4LL/A",
-"procesador": "Apple A18 Pro",
-"ram": "8 GB LPDDR5",
-"disco": "512 GB",
-"pantalla": "13\" (2408x1506)",
-"graficos": "Gráficos integrados",
-"so": "macOS",
-"uso": "Oficina / Estudio",
-"precio": 0,
-"disponibilidad": "En tránsito",
 "oferta": 0,
 "oferta_hasta": ""
 },
@@ -302,7 +302,7 @@
 "graficos": "Gráficos integrados",
 "so": "macOS",
 "uso": "Oficina / Estudio",
-"precio": 5786,
+"precio": 5683,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -319,7 +319,7 @@
 "graficos": "Apple GPU 8-core",
 "so": "macOS",
 "uso": "Oficina / Estudio",
-"precio": 5786,
+"precio": 5683,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -353,7 +353,7 @@
 "graficos": "Gráficos integrados",
 "so": "macOS Tahoe",
 "uso": "Oficina / Estudio",
-"precio": 5786,
+"precio": 5683,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -387,7 +387,7 @@
 "graficos": "Gráficos integrados",
 "so": "macOS",
 "uso": "Oficina / Estudio",
-"precio": 6584,
+"precio": 6483,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -404,7 +404,7 @@
 "graficos": "Gráficos integrados",
 "so": "macOS",
 "uso": "Oficina / Estudio",
-"precio": 6584,
+"precio": 6483,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -421,8 +421,8 @@
 "graficos": "Gráficos integrados",
 "so": "macOS Tahoe",
 "uso": "Oficina / Estudio",
-"precio": 0,
-"disponibilidad": "En tránsito",
+"precio": 6483,
+"disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
 },
@@ -438,8 +438,8 @@
 "graficos": "Gráficos integrados",
 "so": "macOS",
 "uso": "Oficina / Estudio",
-"precio": 0,
-"disponibilidad": "En tránsito",
+"precio": 6483,
+"disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
 },
@@ -574,7 +574,7 @@
 "graficos": "NVIDIA GeForce RTX 3050 6 GB GDDR6",
 "so": "Windows 11",
 "uso": "Gaming",
-"precio": 3552,
+"precio": 3442,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -676,7 +676,7 @@
 "graficos": "NVIDIA GeForce RTX 5060 8 GB GDDR7",
 "so": "Windows 11",
 "uso": "Gaming",
-"precio": 6983,
+"precio": 7004,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -733,6 +733,23 @@
 "oferta_hasta": ""
 },
 {
+"codigo": "211090",
+"marca": "ASUS",
+"modelo": "TUF A16",
+"pn": "FA608PM-MB94",
+"procesador": "AMD Ryzen 9 8940HX",
+"ram": "16 GB DDR5",
+"disco": "1 TB",
+"pantalla": "16\" (1920x1200)",
+"graficos": "NVIDIA GeForce RTX 5060 8 GB GDDR7",
+"so": "Windows 11",
+"uso": "Gaming",
+"precio": 7389,
+"disponibilidad": "Disponible",
+"oferta": 0,
+"oferta_hasta": ""
+},
+{
 "codigo": "231002",
 "marca": "ASUS",
 "modelo": "ROG Strix",
@@ -744,7 +761,7 @@
 "graficos": "NVIDIA GeForce RTX 5060 8 GB GDDR7",
 "so": "Windows 11",
 "uso": "Gaming",
-"precio": 7382,
+"precio": 7404,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -767,23 +784,6 @@
 "oferta_hasta": ""
 },
 {
-"codigo": "211090",
-"marca": "ASUS",
-"modelo": "TUF A16",
-"pn": "FA608PM-MB94",
-"procesador": "AMD Ryzen 9 8940HX",
-"ram": "16 GB DDR5",
-"disco": "1 TB",
-"pantalla": "16\" (1920x1200)",
-"graficos": "NVIDIA GeForce RTX 5060 8 GB GDDR7",
-"so": "Windows 11",
-"uso": "Gaming",
-"precio": 7389,
-"disponibilidad": "Disponible",
-"oferta": 0,
-"oferta_hasta": ""
-},
-{
 "codigo": "231029",
 "marca": "ASUS",
 "modelo": "TUF",
@@ -795,7 +795,7 @@
 "graficos": "NVIDIA GeForce RTX 5070 8 GB GDDR7",
 "so": "Windows 11 Home",
 "uso": "Gaming",
-"precio": 7781,
+"precio": 7804,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -846,7 +846,7 @@
 "graficos": "NVIDIA GeForce RTX 5070 Ti 12 GB GDDR7",
 "so": "Windows 11",
 "uso": "Gaming",
-"precio": 9178,
+"precio": 9205,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -886,23 +886,6 @@
 "oferta_hasta": ""
 },
 {
-"codigo": "231048",
-"marca": "ASUS",
-"modelo": "TUF A16",
-"pn": "FA608PM-WB73",
-"procesador": "AMD Ryzen 7 8745HX",
-"ram": "16 GB DDR5-5600",
-"disco": "512 GB",
-"pantalla": "16\" (1920x1200)",
-"graficos": "NVIDIA GeForce RTX 5060 8 GB GDDR7",
-"so": "Windows 11 Home",
-"uso": "Gaming",
-"precio": 0,
-"disponibilidad": "En tránsito",
-"oferta": 0,
-"oferta_hasta": ""
-},
-{
 "codigo": "231022",
 "marca": "ASUS",
 "modelo": "ROG Strix",
@@ -913,6 +896,23 @@
 "pantalla": "18\" (2560x1600)",
 "graficos": "NVIDIA GeForce RTX 5070 8 GB GDDR7",
 "so": "Windows 11",
+"uso": "Gaming",
+"precio": 10005,
+"disponibilidad": "Disponible",
+"oferta": 0,
+"oferta_hasta": ""
+},
+{
+"codigo": "231048",
+"marca": "ASUS",
+"modelo": "TUF A16",
+"pn": "FA608PM-WB73",
+"procesador": "AMD Ryzen 7 8745HX",
+"ram": "16 GB DDR5-5600",
+"disco": "512 GB",
+"pantalla": "16\" (1920x1200)",
+"graficos": "NVIDIA GeForce RTX 5060 8 GB GDDR7",
+"so": "Windows 11 Home",
 "uso": "Gaming",
 "precio": 0,
 "disponibilidad": "En tránsito",
@@ -1118,7 +1118,7 @@
 "graficos": "NVIDIA GeForce RTX 5060 8 GB GDDR7",
 "so": "Windows 11 Home",
 "uso": "Gaming",
-"precio": 8899,
+"precio": 8924,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -1560,7 +1560,7 @@
 "graficos": "Gráficos integrados",
 "so": "Windows 11 Home",
 "uso": "Oficina / Estudio",
-"precio": 2753,
+"precio": 2641,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -1662,7 +1662,7 @@
 "graficos": "Gráficos integrados",
 "so": "Windows 11 Home",
 "uso": "Oficina / Estudio",
-"precio": 3871,
+"precio": 3762,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -2291,7 +2291,7 @@
 "graficos": "NVIDIA GeForce RTX 5060 8 GB GDDR7",
 "so": "Windows 11 Home",
 "uso": "Gaming",
-"precio": 6983,
+"precio": 7004,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -2314,23 +2314,6 @@
 "oferta_hasta": ""
 },
 {
-"codigo": "231026",
-"marca": "Lenovo",
-"modelo": "Legion 5I",
-"pn": "83VK000KUS",
-"procesador": "Intel Core Ultra 7 251HX",
-"ram": "16 GB DDR5",
-"disco": "1 TB",
-"pantalla": "15.3\" (2560x1600)",
-"graficos": "NVIDIA GeForce RTX 5060 8 GB GDDR7",
-"so": "Windows 11 Home",
-"uso": "Gaming",
-"precio": 7861,
-"disponibilidad": "Disponible",
-"oferta": 0,
-"oferta_hasta": ""
-},
-{
 "codigo": "231044",
 "marca": "Lenovo",
 "modelo": "Legion 5I",
@@ -2342,7 +2325,7 @@
 "graficos": "NVIDIA GeForce RTX 5070 12 GB GDDR7",
 "so": "Windows 11 Home",
 "uso": "Gaming",
-"precio": 8739,
+"precio": 8764,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -2569,6 +2552,23 @@
 "oferta_hasta": ""
 },
 {
+"codigo": "211051",
+"marca": "MSI",
+"modelo": "Crosshair A16 HX",
+"pn": "D8WFKG-090US",
+"procesador": "AMD Ryzen 9 8940HX",
+"ram": "16 GB DDR5",
+"disco": "1 TB",
+"pantalla": "16\" (2560x1600)",
+"graficos": "NVIDIA GeForce RTX 5060 8 GB GDDR7",
+"so": "Windows 11",
+"uso": "Gaming",
+"precio": 7109,
+"disponibilidad": "Disponible",
+"oferta": 0,
+"oferta_hasta": ""
+},
+{
 "codigo": "231006",
 "marca": "MSI",
 "modelo": "Crosshair 16 HX",
@@ -2580,7 +2580,7 @@
 "graficos": "NVIDIA GeForce RTX 5060 8 GB GDDR7",
 "so": "Windows 11 Home",
 "uso": "Gaming",
-"precio": 7103,
+"precio": 7124,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -2598,23 +2598,6 @@
 "so": "Windows 11",
 "uso": "Gaming",
 "precio": 7209,
-"disponibilidad": "Disponible",
-"oferta": 0,
-"oferta_hasta": ""
-},
-{
-"codigo": "211051",
-"marca": "MSI",
-"modelo": "Crosshair A16 HX",
-"pn": "D8WFKG-090US",
-"procesador": "AMD Ryzen 9 8940HX",
-"ram": "16 GB DDR5",
-"disco": "1 TB",
-"pantalla": "16\" (2560x1600)",
-"graficos": "NVIDIA GeForce RTX 5060 8 GB GDDR7",
-"so": "Windows 11",
-"uso": "Gaming",
-"precio": 7109,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -2648,7 +2631,7 @@
 "graficos": "NVIDIA GeForce RTX 5070 8 GB GDDR7",
 "so": "Windows 11 Home",
 "uso": "Gaming",
-"precio": 7742,
+"precio": 7764,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
