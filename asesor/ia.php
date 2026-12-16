@@ -20,6 +20,7 @@ use Anthropic\Core\Exceptions\RateLimitException;
 use Anthropic\Lib\Tools\BetaRunnableTool;
 
 const MODELO          = 'claude-opus-5-5';
+const REGION_IA       = 'us';  // la IA procesa solo en Estados Unidos (+10 % de costo); así se declara en Meta: no cambiar sin actualizarlo allí
 const MAX_TURNOS      = 16;    // mensajes de historial que se envían (los más recientes)
 const MAX_CARACTERES  = 700;   // por mensaje del cliente
 const MAX_LLAMADAS    = 4;     // llamadas a la IA por mensaje (búsquedas + respuesta)
@@ -227,6 +228,7 @@ function consultar_asesor($clave, array $mensajes, $canal) {
                     ['type' => 'text', 'text' => $contexto, 'cacheControl' => ['type' => 'ephemeral']],   // reglas + catálogos: se reutilizan (más barato)
                 ],
                 'outputConfig' => ['effort' => 'low', 'format' => ['type' => 'json_schema', 'schema' => $esquema]],
+                'inferenceGeo' => REGION_IA,
                 'fallbacks' => 'default',                                  // si el modelo declina, el servidor reintenta con otro modelo
                 'betas' => ['server-side-fallback-2026-07-01'],
             ],
@@ -237,6 +239,7 @@ function consultar_asesor($clave, array $mensajes, $canal) {
             $us = $m->usage;
             $u['in'] += (int) $us->inputTokens; $u['cw'] += (int) $us->cacheCreationInputTokens;
             $u['cache'] += (int) $us->cacheReadInputTokens; $u['out'] += (int) $us->outputTokens; $u['llamadas']++;
+            $u['geo'] = (string) ($us->inferenceGeo ?? '');   // región que confirma la IA (queda en el registro)
         }
     } catch (AuthenticationException $e) {
         $error = 'clave de IA no válida';
