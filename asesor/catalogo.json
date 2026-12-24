@@ -1441,7 +1441,7 @@
 "graficos": "Intel UHD Graphics",
 "so": "Windows 10",
 "uso": "Básica",
-"precio": 1357,
+"precio": 1368,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -1458,7 +1458,7 @@
 "graficos": "Intel UHD Graphics",
 "so": "FreeDOS",
 "uso": "Básica",
-"precio": 1377,
+"precio": 1389,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -1475,7 +1475,7 @@
 "graficos": "AMD Radeon 530 2 GB DDR5",
 "so": "FreeDOS",
 "uso": "Oficina / Estudio",
-"precio": 2095,
+"precio": 2113,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -1532,23 +1532,6 @@
 "oferta_hasta": ""
 },
 {
-"codigo": "241004",
-"marca": "HP",
-"modelo": "250 G10",
-"pn": "250 G10",
-"procesador": "Intel Core i7-1355U",
-"ram": "8 GB DDR4",
-"disco": "512 GB",
-"pantalla": "15.6\" (1920x1080)",
-"graficos": "Intel Iris Xe",
-"so": "FreeDOS",
-"uso": "Oficina / Estudio",
-"precio": 2813,
-"disponibilidad": "Disponible",
-"oferta": 0,
-"oferta_hasta": ""
-},
-{
 "codigo": "211066",
 "marca": "HP",
 "modelo": "OmniBook 5 Flip",
@@ -1578,6 +1561,23 @@
 "so": "Windows 11",
 "uso": "Oficina / Estudio",
 "precio": 2977,
+"disponibilidad": "Disponible",
+"oferta": 0,
+"oferta_hasta": ""
+},
+{
+"codigo": "241004",
+"marca": "HP",
+"modelo": "250 G10",
+"pn": "250 G10",
+"procesador": "Intel Core i7-1355U",
+"ram": "8 GB DDR4",
+"disco": "512 GB",
+"pantalla": "15.6\" (1920x1080)",
+"graficos": "Intel Iris Xe",
+"so": "FreeDOS",
+"uso": "Oficina / Estudio",
+"precio": 2991,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -1872,23 +1872,6 @@
 "oferta_hasta": ""
 },
 {
-"codigo": "241001",
-"marca": "Lenovo",
-"modelo": "IdeaPad 3",
-"pn": "15IML05",
-"procesador": "Intel Core i5-10210U",
-"ram": "16 GB DDR4",
-"disco": "500 GB",
-"pantalla": "15.6\" (1920x1080) táctil",
-"graficos": "Gráficos integrados",
-"so": "Windows 10 Home",
-"uso": "Oficina / Estudio",
-"precio": 1995,
-"disponibilidad": "Disponible",
-"oferta": 0,
-"oferta_hasta": ""
-},
-{
 "codigo": "211021",
 "marca": "Lenovo",
 "modelo": "IdeaPad Slim 3 15AMN8",
@@ -1934,7 +1917,7 @@
 "graficos": "Intel UHD Graphics",
 "so": "FreeDOS",
 "uso": "Oficina / Estudio",
-"precio": 2346,
+"precio": 2367,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -2019,7 +2002,7 @@
 "graficos": "Intel UHD Graphics",
 "so": "FreeDOS",
 "uso": "Oficina / Estudio",
-"precio": 3332,
+"precio": 3361,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
@@ -2649,6 +2632,23 @@
 "so": "Windows 11",
 "uso": "Gaming",
 "precio": 16357,
+"disponibilidad": "Disponible",
+"oferta": 0,
+"oferta_hasta": ""
+},
+{
+"codigo": "241008",
+"marca": "Otra",
+"modelo": "Laptop | Intel Core 5",
+"pn": "V3607V",
+"procesador": "Intel Core 5 210H",
+"ram": "8 GB",
+"disco": "512 GB",
+"pantalla": "16.0\" (1920x1200)",
+"graficos": "NVIDIA GeForce RTX 3050 6 GB GDDR6",
+"so": "Windows 11 Home",
+"uso": "Gaming",
+"precio": 3570,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
