@@ -563,6 +563,23 @@
 "oferta_hasta": ""
 },
 {
+"codigo": "271007",
+"marca": "Asus",
+"modelo": "Laptop | Intel Core 5",
+"pn": "V3607V",
+"procesador": "Intel Core 5 210H",
+"ram": "8 GB DDR5",
+"disco": "512 GB",
+"pantalla": "16.0\" (1920x1200)",
+"graficos": "NVIDIA GeForce RTX 3050 6 GB GDDR6",
+"so": "Windows 11 Home",
+"uso": "Gaming",
+"precio": 3570,
+"disponibilidad": "Disponible",
+"oferta": 0,
+"oferta_hasta": ""
+},
+{
 "codigo": "211083",
 "marca": "ASUS",
 "modelo": "TUF F17",
@@ -1430,7 +1447,7 @@
 "oferta_hasta": ""
 },
 {
-"codigo": "241007",
+"codigo": "271005",
 "marca": "HP",
 "modelo": "1A493UA#ABA",
 "pn": "1A493UA#ABA",
@@ -1447,7 +1464,7 @@
 "oferta_hasta": ""
 },
 {
-"codigo": "241006",
+"codigo": "271004",
 "marca": "HP",
 "modelo": "240 G9",
 "pn": "240 G9",
@@ -1464,7 +1481,7 @@
 "oferta_hasta": ""
 },
 {
-"codigo": "241002",
+"codigo": "271001",
 "marca": "HP",
 "modelo": "348 G7",
 "pn": "348 G7",
@@ -1566,7 +1583,7 @@
 "oferta_hasta": ""
 },
 {
-"codigo": "241004",
+"codigo": "261001",
 "marca": "HP",
 "modelo": "250 G10",
 "pn": "250 G10",
@@ -1906,7 +1923,7 @@
 "oferta_hasta": ""
 },
 {
-"codigo": "241005",
+"codigo": "271003",
 "marca": "Lenovo",
 "modelo": "IdeaPad Slim 3",
 "pn": "IdeaPad Slim 3",
@@ -1991,7 +2008,7 @@
 "oferta_hasta": ""
 },
 {
-"codigo": "241003",
+"codigo": "271002",
 "marca": "Lenovo",
 "modelo": "V15 G4 Iru",
 "pn": "V15 G4 IRU",
@@ -2632,23 +2649,6 @@
 "so": "Windows 11",
 "uso": "Gaming",
 "precio": 16357,
-"disponibilidad": "Disponible",
-"oferta": 0,
-"oferta_hasta": ""
-},
-{
-"codigo": "241008",
-"marca": "Otra",
-"modelo": "Laptop | Intel Core 5",
-"pn": "V3607V",
-"procesador": "Intel Core 5 210H",
-"ram": "8 GB DDR5",
-"disco": "512 GB",
-"pantalla": "16.0\" (1920x1200)",
-"graficos": "NVIDIA GeForce RTX 3050 6 GB GDDR6",
-"so": "Windows 11 Home",
-"uso": "Gaming",
-"precio": 3570,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
