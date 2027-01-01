@@ -1,5 +1,5 @@
 {
-"fecha": "23/12/2026",
+"fecha": "30/12/2026",
 "productos": [
 {
 "codigo": "211026",
@@ -257,6 +257,23 @@
 "oferta_hasta": ""
 },
 {
+"codigo": "231033",
+"marca": "Apple",
+"modelo": "MacBook Neo (A3407)",
+"pn": "MHFJ4LL/A",
+"procesador": "Apple A18 Pro",
+"ram": "8 GB LPDDR5X",
+"disco": "512 GB",
+"pantalla": "13\" (2408x1506)",
+"graficos": "Gráficos integrados",
+"so": "macOS Tahoe",
+"uso": "Oficina / Estudio",
+"precio": 3904,
+"disponibilidad": "Disponible",
+"oferta": 0,
+"oferta_hasta": ""
+},
+{
 "codigo": "221034",
 "marca": "Apple",
 "modelo": "MacBook Neo A18 Pro",
@@ -423,23 +440,6 @@
 "uso": "Oficina / Estudio",
 "precio": 6520,
 "disponibilidad": "Disponible",
-"oferta": 0,
-"oferta_hasta": ""
-},
-{
-"codigo": "231033",
-"marca": "Apple",
-"modelo": "MacBook Neo (A3407)",
-"pn": "MHFJ4LL/A",
-"procesador": "Apple A18 Pro",
-"ram": "8 GB LPDDR5X",
-"disco": "512 GB",
-"pantalla": "13\" (2408x1506)",
-"graficos": "Gráficos integrados",
-"so": "macOS Tahoe",
-"uso": "Oficina / Estudio",
-"precio": 0,
-"disponibilidad": "En tránsito",
 "oferta": 0,
 "oferta_hasta": ""
 },
@@ -716,23 +716,6 @@
 "oferta_hasta": ""
 },
 {
-"codigo": "231002",
-"marca": "ASUS",
-"modelo": "ROG Strix",
-"pn": "G614FM-WS94",
-"procesador": "AMD Ryzen 9 9955HX",
-"ram": "16 GB DDR5",
-"disco": "1 TB",
-"pantalla": "16\" (1920x1200)",
-"graficos": "NVIDIA GeForce RTX 5060 8 GB GDDR7",
-"so": "Windows 11",
-"uso": "Gaming",
-"precio": 7446,
-"disponibilidad": "Disponible",
-"oferta": 0,
-"oferta_hasta": ""
-},
-{
 "codigo": "221020",
 "marca": "ASUS",
 "modelo": "G614FM-WS94",
@@ -746,6 +729,23 @@
 "uso": "Gaming",
 "precio": 7578,
 "disponibilidad": "Disponible",
+"oferta": 0,
+"oferta_hasta": ""
+},
+{
+"codigo": "231002",
+"marca": "ASUS",
+"modelo": "ROG Strix",
+"pn": "G614FM-WS94",
+"procesador": "AMD Ryzen 9 9955HX",
+"ram": "16 GB DDR5",
+"disco": "1 TB",
+"pantalla": "16\" (1920x1200)",
+"graficos": "NVIDIA GeForce RTX 5060 8 GB GDDR7",
+"so": "Windows 11",
+"uso": "Gaming",
+"precio": 0,
+"disponibilidad": "En tránsito",
 "oferta": 0,
 "oferta_hasta": ""
 },
