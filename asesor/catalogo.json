@@ -767,6 +767,23 @@
 "oferta_hasta": ""
 },
 {
+"codigo": "221041",
+"marca": "ASUS",
+"modelo": "FA608PP-TF/A16-97",
+"pn": "FA608PP-TF/A16-97",
+"procesador": "AMD Ryzen 9 8940HX",
+"ram": "16 GB DDR5",
+"disco": "512 GB",
+"pantalla": "16\" (1920x1200)",
+"graficos": "NVIDIA GeForce RTX 5070 8 GB GDDR7",
+"so": "Windows 11 Home",
+"uso": "Gaming",
+"precio": 7897,
+"disponibilidad": "Disponible",
+"oferta": 0,
+"oferta_hasta": ""
+},
+{
 "codigo": "221021",
 "marca": "ASUS",
 "modelo": "FX608JMR-F16.I75060",
@@ -1238,23 +1255,6 @@
 "so": "Windows 11",
 "uso": "Gaming",
 "precio": 6750,
-"disponibilidad": "Disponible",
-"oferta": 0,
-"oferta_hasta": ""
-},
-{
-"codigo": "221043",
-"marca": "Gigabyte",
-"modelo": "FA608PP-TF/A16-97",
-"pn": "TF/A16-97",
-"procesador": "AMD Ryzen 9 8940HX",
-"ram": "16 GB DDR5-5600",
-"disco": "512 GB",
-"pantalla": "16\" (1920X1200)",
-"graficos": "NVIDIA GeForce RTX 5070 8 GB GDDR7",
-"so": "Windows 11 Home",
-"uso": "Gaming",
-"precio": 7897,
 "disponibilidad": "Disponible",
 "oferta": 0,
 "oferta_hasta": ""
