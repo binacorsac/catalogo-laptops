@@ -215,8 +215,8 @@ let espera; $('q').addEventListener('input', () => { clearTimeout(espera); esper
 
 async function iniciar() {
   try { localStorage.setItem('binacor_fotos_panel', '1'); } catch (e) {}      // muestra "Modo interno" en la web, solo en este navegador
-  // /fotos/ (botón "Productos sin foto" del Excel) lleva a la lista con la barra encendida; el resumen está en /fotos/?resumen
-  if (!new URLSearchParams(location.search).has('resumen')) { location.replace('/laptops/?interno=sin'); return; }
+  // /fotos/ (botón "Productos sin foto" del Excel) lleva a Catálogo por pedido con la barra encendida; el resumen está en /fotos/?resumen
+  if (!new URLSearchParams(location.search).has('resumen')) { location.replace('/catalogo/?interno=sin'); return; }
   $('app').hidden = false; $('cuenta').textContent = 'Cargando las listas...';
   $('btnNuevas').hidden = !N.puedeCarpeta; $('btnNuevas').disabled = $('btnVarias').disabled = true;
   await Promise.all([N.recordarCarpeta(), N.cargar()]);
