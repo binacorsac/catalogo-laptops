@@ -1,6 +1,7 @@
 /* FICHA PARA COMPARTIR: foto + descripción + N° de parte + código + precio en una sola imagen.
    El cliente la copia con un clic (y la pega en WhatsApp) o la comparte desde el celular.
    Uso:  Ficha.abrir({ foto, img (la <img> de la lista, si ya cargó), titulo, detalle, pn, codigo, precio, antes, wa, enlace })
+         Ficha.copiarTexto([productos], enlace)  -> varias juntas
          Ficha.copiarTexto(producto)  -> true si copió la descripción en texto (los *asteriscos* son la negrita de WhatsApp)
    La foto debe ser de esta misma web: con fotos de otra web el navegador no deja copiar la imagen. */
 window.Ficha = (() => {
@@ -114,8 +115,14 @@ window.Ficha = (() => {
     return [`*${p.titulo}*`, p.detalle, `Cód.: ${p.codigo}` + (p.pn ? ` | PN: ${p.pn}` : ''),
       `*Precio: ${p.precio}*` + (p.antes ? ` (antes ${p.antes})` : '') + (conPrecio ? ` con IGV, al ${fecha()}` : ''), p.enlace].filter(Boolean).join('\n');
   }
-  async function textoCopiado(p) {
-    const t = texto(p);
+  // varias juntas: una lista numerada y un solo enlace que las muestra todas
+  function textoVarias(ps, enlace) {
+    return [`*${ps.length} laptops - Binacor*`, `Precios con IGV, al ${fecha()}`, '', ...ps.map((p, i) => [`*${i + 1}. ${p.titulo}*`, p.detalle,
+      `Cód.: ${p.codigo}` + (p.pn ? ` | PN: ${p.pn}` : ''), `*Precio: ${p.precio}*` + (p.antes ? ` (antes ${p.antes})` : ''), ''].join('\n')),
+      'Ver las ' + ps.length + ' en la web:', enlace].join('\n');
+  }
+  async function textoCopiado(p, enlace) {
+    const t = Array.isArray(p) ? textoVarias(p, enlace) : texto(p);
     try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
     const a = document.createElement('textarea'), foco = document.activeElement;      // navegadores antiguos
     a.value = t; a.readOnly = true; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select();
