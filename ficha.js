@@ -1,6 +1,6 @@
 /* FICHA PARA COMPARTIR: foto + descripción + N° de parte + código + precio en una sola imagen.
    El cliente la copia con un clic (y la pega en WhatsApp) o la comparte desde el celular.
-   Uso:  Ficha.abrir({ foto, titulo, detalle, pn, codigo, precio, antes, wa })
+   Uso:  Ficha.abrir({ foto, img (la <img> de la lista, si ya cargó), titulo, detalle, pn, codigo, precio, antes, wa })
    La foto debe ser de esta misma web: con fotos de otra web el navegador no deja copiar la imagen. */
 window.Ficha = (() => {
   'use strict';
@@ -36,14 +36,17 @@ window.Ficha = (() => {
   const archivo = () => new File([blob], nombre(), { type: 'image/png' });
 
   const cargar = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
+  const lista = i => !!(i && i.complete && i.naturalWidth);
+  let logo = null, pidiendo = null;
+  const traerLogo = () => pidiendo || (pidiendo = cargar('/assets/logo.png?v=20270102').then(i => { logo = i; }, () => { pidiendo = null; }));
+  if (document.readyState === 'complete') traerLogo(); else window.addEventListener('load', traerLogo);   // listo antes del primer clic
   function renglones(c, texto, ancho) {
     const r = []; let l = '';
     texto.split(/\s+/).forEach(p => { const n = l ? l + ' ' + p : p; if (l && c.measureText(n).width > ancho) { r.push(l); l = p; } else l = n; });
     if (l) r.push(l);
     return r;
   }
-  async function dibujar(p) {
-    const [foto, logo] = await Promise.all([cargar(p.foto), cargar('/assets/logo.png?v=20270102').catch(() => null)]);
+  function dibujar(p, foto) {          // sin foto todavía: deja el espacio con un aviso
     const cv = document.createElement('canvas'), c = cv.getContext('2d'), util = ANCHO - 2 * M, ALTO_FOTO = 560;
     c.font = `700 36px ${LETRA}`; const t = renglones(c, p.titulo, util);
     c.font = `400 30px ${LETRA}`; const d = renglones(c, p.detalle, util);
@@ -53,8 +56,10 @@ window.Ficha = (() => {
     c.textBaseline = 'middle';
     if (logo) { const h = 72; c.drawImage(logo, M, 18, h * logo.width / logo.height, h); }
     c.font = `600 26px ${LETRA}`; c.fillStyle = '#4a5766'; c.textAlign = 'right'; c.fillText('binacorsac.com', ANCHO - M, 54);
-    const e = Math.min(util / foto.width, ALTO_FOTO / foto.height), fw = foto.width * e, fh = foto.height * e;
-    c.imageSmoothingQuality = 'high'; c.drawImage(foto, (ANCHO - fw) / 2, yFoto + (ALTO_FOTO - fh) / 2, fw, fh);
+    if (foto) {
+      const e = Math.min(util / foto.naturalWidth, ALTO_FOTO / foto.naturalHeight), fw = foto.naturalWidth * e, fh = foto.naturalHeight * e;
+      c.imageSmoothingQuality = 'high'; c.drawImage(foto, (ANCHO - fw) / 2, yFoto + (ALTO_FOTO - fh) / 2, fw, fh);
+    } else { c.textAlign = 'center'; c.fillStyle = '#6b7785'; c.font = `400 30px ${LETRA}`; c.fillText('Cargando foto...', ANCHO / 2, yFoto + ALTO_FOTO / 2); }
     const linea = y => { c.fillStyle = '#d5dbe3'; c.fillRect(0, y, ANCHO, 2); };
     linea(yTxt - 2); c.textAlign = 'left'; let y = yTxt + 42;
     c.fillStyle = '#111820'; c.font = `700 36px ${LETRA}`; t.forEach(x => { c.fillText(x, M, y); y += 46; });
@@ -80,16 +85,25 @@ window.Ficha = (() => {
     $('[data-f=copiar]').hidden = !puedeCopiar; $('[data-f=compartir]').hidden = true;
     const wa = $('.wa-f'); wa.hidden = !p.wa; if (p.wa) { wa.href = p.wa; wa.dataset.cod = p.codigo; }
     V.classList.add('on'); decir('Preparando la ficha...'); $('[data-f=cerrar]').focus();
+    const mostrar = b => { if (dir) URL.revokeObjectURL(dir); dir = URL.createObjectURL(b); $('img').src = dir; };
     try {
-      const b = await dibujar(p); if (mio !== turno) return;
-      blob = b; if (dir) URL.revokeObjectURL(dir); dir = URL.createObjectURL(b); $('img').src = dir;
+      let foto = lista(p.img) ? p.img : null;
+      if (!foto || !logo) {                          // falta descargar algo: mostrar ya los datos y completar después
+        const pedidos = Promise.all([foto || cargar(p.foto), logo || traerLogo()]);
+        pedidos.catch(() => {});
+        const previa = await dibujar(p, foto); if (mio !== turno) return;
+        mostrar(previa);
+        foto = (await pedidos)[0]; if (mio !== turno) return;
+      }
+      const b = await dibujar(p, foto); if (mio !== turno) return;
+      blob = b; mostrar(b);
       try { $('[data-f=compartir]').hidden = !(navigator.canShare && navigator.canShare({ files: [archivo()] })); } catch (e) {}
       decir(puedeCopiar ? 'Toque la imagen para copiarla y péguela en WhatsApp.' : 'Use Compartir o Descargar para enviarla por WhatsApp.');
     } catch (e) { if (mio === turno) decir('No se pudo cargar la foto. Intente otra vez.', 'mal'); }
   }
   function cerrar() { turno++; V.classList.remove('on'); if (volver && volver.isConnected) volver.focus(); }
   async function copiar() {
-    if (!blob) return;
+    if (!blob) return decir('Un momento, la foto todavía está cargando...');
     if (!puedeCopiar) return guardar();
     try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); decir('✓ Imagen copiada. Péguela en WhatsApp.', 'bien'); }
     catch (e) { decir('Su navegador no permitió copiarla. Use Compartir o Descargar.', 'mal'); }
