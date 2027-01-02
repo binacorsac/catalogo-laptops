@@ -99,33 +99,6 @@
     }
     footer .libro { display: inline-flex; align-items: center; gap: 6px; color: #c8102e; font-weight: 600; text-decoration: none; border: 1px solid #e3b4bc; border-radius: 7px; padding: 4px 10px; background: #fff; }
     footer .libro svg { width: 18px; height: 18px; }
-    .falta { font-size: 12px; background: #fff5e3; border: 1px dashed #e0b866; border-radius: 6px; padding: 6px 8px; color: #5c4a12; word-break: break-all; }
-    .falta a { display: inline-block; margin-top: 3px; color: var(--brand-dark); font-weight: 600; }
-    .copiar { display: inline-block; margin: 4px 8px 0 0; padding: 3px 9px; border: 1px solid #c7a24a; border-radius: 5px; background: #fff; color: #5c4a12; font-size: 12px; font-weight: 600; cursor: pointer; }
-    .copiar:hover { background: #fdf1d6; }
-    .copiar.listo { background: var(--ok-bg); border-color: #9fd4b3; color: var(--ok); }
-    .marca-copia { color: var(--ok); font-weight: 600; margin-top: 3px; }
-    .marca-copia:empty { display: none; }
-    .interno { font-size: 12px; background: #eef3fa; border: 1px dashed #9db6d8; border-radius: 6px; padding: 5px 8px; color: var(--info); word-break: break-all; }
-    .interno b { font-family: Consolas, monospace; font-size: 12.5px; }
-    .interno a { color: var(--brand-dark); font-weight: 600; margin-left: 4px; }
-    .interno .propia { margin-top: 3px; color: #6b4a00; }
-    .interno .propia a { margin-left: 0; }
-    .copiar-cod { margin-left: 4px; padding: 2px 8px; border: 1px solid #9db6d8; border-radius: 5px; background: #fff; color: var(--info); font-size: 11.5px; font-weight: 600; cursor: pointer; }
-    .aviso-interno { background: #eef3fa; border: 1px solid #9db6d8; color: var(--info); padding: 8px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .falta a.todas { font-weight: 400; margin-left: 4px; color: var(--muted); }
-    .quitar-marca { border: 0; background: none; padding: 0; color: #8a5a00; text-decoration: underline; font-size: 12px; cursor: pointer; }
-    .card.copiado { border: 2px solid #7cc79a; }
-    .card.copiado .foto.sin::after { content: '✓ Código copiado'; display: block; margin-top: 6px; color: var(--ok); font-weight: 700; }
-    .card.copiado .foto.sin { flex-direction: column; background: #f3fbf6; }
-    .card.ultimo { border: 3px solid #1a7a46; box-shadow: 0 0 0 4px rgba(26, 122, 70, 0.15); }
-    .card.ultimo .foto.sin::before { content: 'Te quedaste aquí'; background: #1a7a46; color: #fff; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
-    .card.destello { animation: destello 1.2s ease 2; }
-    @keyframes destello { 50% { box-shadow: 0 0 0 10px rgba(26, 122, 70, 0.35); } }
-    .panel-copias { position: sticky; top: 0; z-index: 5; display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; background: #fff; border: 1px solid #9fd4b3; border-left: 5px solid #1a7a46; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 13px; box-shadow: var(--shadow); }
-    .panel-copias #avanceCopias { flex: 1 1 260px; }
-    .panel-copias label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
-    .panel-copias .btn { min-height: 34px; padding: 6px 12px; }
   </style>
 </head>
 <body>
@@ -226,32 +199,9 @@
     const DATA_URL = '/catalogo-datos/deltron.json';
     // Fotos propias: archivos subidos a public_html/catalogo-datos/fotos/ con el código Deltron o N° de parte como nombre
     const FOTOS_URL = '/catalogo-datos/fotos.php';
-    // ?sinfoto en la dirección = modo de revisión: solo productos sin foto, con el nombre de archivo a usar
-    const SIN_FOTO = new URLSearchParams(location.search).has('sinfoto');
-    // Modo interno (solo en el navegador donde se activa): muestra el código Deltron y un enlace a Deltron.
-    // Activar: abrir una vez la página con ?codigos   ·   Desactivar: ?codigos=0 o el botón del aviso
-    const INTERNO_KEY = 'binacor_ver_codigos';
-    (() => {
-      const v = new URLSearchParams(location.search).get('codigos');
-      try { if (v === '0') localStorage.removeItem(INTERNO_KEY); else if (v !== null) localStorage.setItem(INTERNO_KEY, '1'); } catch (e) {}
-    })();
-    let VER_CODIGOS = false;
-    try { VER_CODIGOS = localStorage.getItem(INTERNO_KEY) === '1'; } catch (e) {}
-    const urlDeltron = cod => 'https://www.deltron.com.pe/modulos/productos/items/buscadorWeb_v2.php?category=Todos&q=' + encodeURIComponent(cod);
     const clave = s => (s || '').toString().toLowerCase().replace(/[^a-z0-9]/g, '');
-    const archivoDe = p => (p.k || p.pn || '').replace(/[^A-Za-z0-9._-]/g, '');   // nombre de la foto propia
-    // ?sinfoto: códigos ya copiados, guardados en este navegador (sobreviven a cerrar la página)
-    const MARCAS_KEY = 'binacor_fotos_copiadas';
-    let copiados = {};
-    try { copiados = JSON.parse(localStorage.getItem(MARCAS_KEY)) || {}; } catch (e) {}
-    const guardarCopiados = () => { try { localStorage.setItem(MARCAS_KEY, JSON.stringify(copiados)); } catch (e) {} };
-    const cuando = t => new Date(t).toLocaleString('es-PE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-    // texto para Google Imágenes: marca + N° de parte (sin "ZZ OTRAS MARCAS", que ensucia la búsqueda)
-    const busqueda = p => encodeURIComponent((/^ZZ|OTRAS MARCAS/i.test(p.m || '') ? '' : (p.m || '') + ' ') + (p.pn || p.n));
-    const marcaTexto = t => 'Copiaste este código el ' + cuando(t) + ' &middot; <button class="quitar-marca" type="button">quitar marca</button>';
-    const ultimoCopiado = () => Object.keys(copiados).reduce((a, k) => !a || copiados[k] > copiados[a] ? k : a, '');
     const WHATSAPP = '51998370501';
-    const POR_PAGINA = SIN_FOTO ? 100000 : 48;   // en revisión se ven todos, para poder ir al último copiado
+    const POR_PAGINA = 48;
 
     const qEl = document.getElementById('q');
     const catEl = document.getElementById('cat');
@@ -359,37 +309,14 @@
         ? `<button class="foto" type="button" data-idx="${idx}" aria-label="Ampliar foto"><img src="${esc(p.i)}" alt="${esc(p.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML='<div class=&quot;foto sin&quot;>Sin imagen</div>'" /></button>`
         : `<div class="foto sin">Sin imagen</div>`;
       const gar = p.g && p.g.length > 3 ? ' &middot; ' + esc(p.g) : '';
-      const archivo = archivoDe(p);
-      const marca = SIN_FOTO && copiados[archivo];
-      const ultimo = marca && archivo === ultimoCopiado();
-      const revision = SIN_FOTO
-        ? `<div class="falta">Guardar la foto como <b>${esc(archivo)}.jpg</b>
-             <button class="copiar${marca ? ' listo' : ''}" type="button" data-codigo="${esc(archivo)}">${marca ? '✓ Copiado' : 'Copiar código'}</button>
-             <a href="https://www.google.com/search?tbm=isch&tbs=isz:l&q=${busqueda(p)}" target="_blank" rel="noopener" title="Solo imágenes grandes">Buscar foto</a>
-             <a class="todas" href="https://www.google.com/search?tbm=isch&q=${busqueda(p)}" target="_blank" rel="noopener" title="Si no salen imágenes grandes">(todas)</a>
-             ${p.k ? `&middot; <a href="${urlDeltron(p.k)}" target="_blank" rel="noopener">Ver en Deltron</a>` : ''}
-             <div class="marca-copia">${marca ? marcaTexto(marca) : ''}</div></div>`
-        : '';
-      const interno = VER_CODIGOS && !SIN_FOTO && p.k   // en ?sinfoto ya está el bloque de revisión
-        ? `<div class="interno">Deltron: <b>${esc(p.k)}</b>
-             <button class="copiar-cod" type="button" data-codigo="${esc(p.k)}">Copiar</button>
-             <a href="${urlDeltron(p.k)}" target="_blank" rel="noopener">Ver en Deltron</a>
-             <a href="https://www.google.com/search?tbm=isch&tbs=isz:l&q=${busqueda(p)}" target="_blank" rel="noopener" title="Si la foto está mal: guarda la correcta con este código en fotos\\nuevas">Buscar foto</a>
-             ${p._propia ? `<div class="propia">Foto propia${p._deltron
-                ? ` &middot; <a href="${esc(p._deltron)}" target="_blank" rel="noopener">ver la de Deltron</a> (si es mejor: Quitar foto.bat)`
-                : ' &middot; Deltron no tiene foto'}</div>` : ''}</div>`
-        : '';
-      const clases = 'card' + (marca ? ' copiado' : '') + (ultimo ? ' ultimo' : '');
       return `
-        <article class="${clases}"${SIN_FOTO ? ` id="c-${esc(archivo)}"` : ''}>
+        <article class="card" data-idx="${idx}">
           ${foto}
           <div class="info">
             <div class="cat">${esc(titulo(p.s || p.c))}${p.b ? `<span class="codb" title="Código Binacor: cítelo al pedir">Cód. ${p.b}</span>` : ''}</div>
             <div class="desc">${esc(p.n)}</div>
             ${p.d ? `<div class="det">${esc(p.d)}</div>` : ''}
             <div class="code">${esc(p.m)}${p.pn ? ' &middot; N° parte ' + esc(p.pn) : ''}${gar}</div>
-            ${interno}
-            ${revision}
             <div class="badges">${estadoStock(p)}</div>
             <div class="precios"><span class="precio">${soles(p.p)}</span></div>
             <a class="quiero" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${WA_ICON} Lo quiero</a>
@@ -404,8 +331,7 @@
         ? (h => new RegExp('(^|[^\\d.])' + w + '(?![\\d.]\\d|\\d|x)').test(h))
         : (h => h.includes(w)));
       const cat = catEl.value, marca = marcaEl.value, sort = sortEl.value;
-      const ocultar = SIN_FOTO && document.getElementById('ocultarCopiados')?.checked;
-      const pasa = p => (!cat || p.c === cat) && (!marca || p.m === marca) && !(ocultar && copiados[archivoDe(p)]);
+      const pasa = p => (!window.fotosFiltro || window.fotosFiltro(p)) && (!cat || p.c === cat) && (!marca || p.m === marca);
       filtrados = PRODUCTS.filter(p => pasa(p) && pruebas.every(f => f(p._hay)));
       let parecidos = false;
       if (q && !filtrados.length) {   // nada exacto: probar con tolerancia a errores de escritura
@@ -431,6 +357,7 @@
           `<a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Pregúntenos por WhatsApp</a>: lo conseguimos.`;
         emptyEl.style.display = 'block';
         masBox.style.display = 'none';
+        document.dispatchEvent(new Event('lista-dibujada'));   // barra del modo interno (fotos/barra.js)
         return;
       }
       emptyEl.style.display = 'none';
@@ -444,6 +371,7 @@
       const quedan = filtrados.length - mostrados;
       masBox.style.display = quedan > 0 ? 'flex' : 'none';
       document.getElementById('masBtn').textContent = `Ver más productos (${quedan.toLocaleString('en-US')} restantes)`;
+      document.dispatchEvent(new Event('lista-dibujada'));   // barra del modo interno (fotos/barra.js)
     }
 
     function opciones(sel, valores, rotulo) {
@@ -458,55 +386,6 @@
       qEl.value = ''; catEl.value = ''; marcaEl.value = ''; sortEl.value = 'rel'; filtrar();
     });
 
-    // Modo ?sinfoto: copiar el código Deltron para nombrar la foto sin errores de escritura
-    grid.addEventListener('click', e => {   // modo interno: copiar el código Deltron
-      const b = e.target.closest('.copiar-cod');
-      if (!b) return;
-      const ok = () => { b.textContent = '✓ Copiado'; setTimeout(() => { b.textContent = 'Copiar'; }, 1500); };
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(b.dataset.codigo).then(ok, () => {});
-    });
-    grid.addEventListener('click', e => {   // quitar la marca de una tarjeta (ej. la foto salió chica y hay que buscar otra)
-      const q = e.target.closest('.quitar-marca');
-      if (!q) return;
-      const card = q.closest('.card');
-      delete copiados[card.querySelector('.copiar').dataset.codigo];
-      guardarCopiados();
-      filtrar(); actualizarPanel();
-    });
-    grid.addEventListener('click', e => {
-      const b = e.target.closest('.copiar');
-      if (!b) return;
-      const codigo = b.dataset.codigo;
-      const avisar = () => {   // la marca queda guardada: al volver sabes dónde te quedaste
-        copiados[codigo] = Date.now();
-        guardarCopiados();
-        grid.querySelectorAll('.card.ultimo').forEach(c => c.classList.remove('ultimo'));
-        const card = b.closest('.card');
-        card.classList.add('copiado', 'ultimo');
-        b.textContent = '✓ Copiado'; b.classList.add('listo');
-        card.querySelector('.marca-copia').innerHTML = marcaTexto(copiados[codigo]);
-        actualizarPanel();
-      };
-      const respaldo = () => {   // navegadores sin acceso al portapapeles moderno
-        const t = document.createElement('textarea');
-        t.value = codigo; t.style.position = 'fixed'; t.style.opacity = '0';
-        document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); avisar();
-      };
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(codigo).then(avisar, respaldo);
-      else respaldo();
-    });
-
-    function actualizarPanel() {   // "Copiados: 12 de 118 · Último: CODIGO – nombre"
-      const el = document.getElementById('avanceCopias');
-      if (!el) return;
-      const hechos = PRODUCTS.filter(p => copiados[archivoDe(p)]).length;
-      const cod = ultimoCopiado();
-      const p = cod && PRODUCTS.find(x => archivoDe(x) === cod);
-      el.innerHTML = `<b>Copiados: ${hechos} de ${PRODUCTS.length}</b>` +
-        (p ? ` &middot; Último: <b>${esc(cod)}</b> &ndash; ${esc(p.n)} (${cuando(copiados[cod])})` : '');
-      document.getElementById('irUltimo').disabled = !p;
-    }
-
     const visor = document.getElementById('visor');
     grid.addEventListener('click', e => {
       const b = e.target.closest('.foto[data-idx]');
@@ -520,64 +399,23 @@
     visor.addEventListener('click', e => { if (e.target === visor) visor.classList.remove('abierto'); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') visor.classList.remove('abierto'); });
 
+    // foto propia (por código Deltron o N° de parte): reemplaza a la de Deltron. La barra del modo interno la usa
+    // con los códigos que cambiaron, para redibujar solo esas tarjetas sin mover la lista.
+    function aplicarFotos(f, solo, codigo) {
+      PRODUCTS.forEach(p => {
+        if (p._base === undefined) p._base = p.i || '';
+        const u = (p.k && f[clave(p.k)]) || (p.pn && f[clave(p.pn)]);
+        p.i = u ? '/catalogo-datos/' + u : p._base;
+      });
+      if (solo) grid.querySelectorAll('.card').forEach(c => { const i = +c.dataset.idx; if (solo.has(codigo(PRODUCTS[i]))) c.outerHTML = tarjeta(PRODUCTS[i], i); });
+    }
     const fotosPropias = fetch(FOTOS_URL, { cache: 'no-cache' })
       .then(r => r.ok ? r.json() : {}).catch(() => ({}));   // si falla, se usan solo las fotos de Deltron
     Promise.all([fetch(DATA_URL, { cache: 'no-cache' })
       .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), fotosPropias])
       .then(([data, fotos]) => {
         PRODUCTS = (data.productos || []).filter(p => !/deltron/i.test(p.m || ''));   // sin merchandising del proveedor
-        PRODUCTS.forEach(p => {   // foto propia (por código Deltron o N° de parte): reemplaza a la de Deltron
-          const f = (p.k && fotos[clave(p.k)]) || (p.pn && fotos[clave(p.pn)]);
-          if (f) { p._deltron = p.i; p._propia = true; p.i = '/catalogo-datos/' + f; }   // se recuerda la de Deltron para comparar
-        });
-        if (SIN_FOTO) {
-          PRODUCTS = PRODUCTS.filter(p => !p.i);
-          document.querySelector('.hero-meta h2').textContent = 'Revisión: productos sin foto';
-          document.querySelector('.note-bar').innerHTML = '<strong>Modo de revisión (no lo compartas).</strong> ' +
-            'Copia el código, guarda la foto con ese nombre en <b>OneDrive\\Binacor\\Deltron\\fotos\\nuevas</b>, ' +
-            'ejecuta <b>Preparar fotos.bat</b> y sube el ZIP a <b>public_html/catalogo-datos/fotos/</b>. ' +
-            'Al recargar, los productos con foto salen de esta lista. ' +
-            '<b>En Google, haz clic en la foto y espera a que cargue en grande antes de guardarla</b> (si guardas la miniatura, sale chica y el programa la rechaza).';
-          document.querySelector('.note-bar').insertAdjacentHTML('afterend', `
-            <div class="panel-copias" id="panelCopias">
-              <span id="avanceCopias"></span>
-              <button class="btn" type="button" id="irUltimo">Ir al último copiado</button>
-              <label><input type="checkbox" id="ocultarCopiados" /> Ocultar los que ya copié</label>
-              <button class="btn" type="button" id="borrarMarcas">Borrar marcas</button>
-            </div>`);
-          const ocultarEl = document.getElementById('ocultarCopiados');
-          ocultarEl.checked = localStorage.getItem(MARCAS_KEY + '_ocultar') === '1';
-          ocultarEl.addEventListener('change', () => {
-            try { localStorage.setItem(MARCAS_KEY + '_ocultar', ocultarEl.checked ? '1' : '0'); } catch (e) {}
-            filtrar();
-          });
-          document.getElementById('irUltimo').addEventListener('click', () => {
-            const cod = ultimoCopiado();
-            if (!cod) return;
-            let card = document.getElementById('c-' + cod);
-            if (!card) {   // escondido por un filtro o búsqueda: mostrar todo
-              qEl.value = ''; catEl.value = ''; marcaEl.value = ''; ocultarEl.checked = false; filtrar();
-              card = document.getElementById('c-' + cod);
-            }
-            if (card) {
-              card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              card.classList.remove('destello'); void card.offsetWidth; card.classList.add('destello');
-            }
-          });
-          document.getElementById('borrarMarcas').addEventListener('click', () => {
-            if (!confirm('¿Quitar todas las marcas de "copiado"? (no borra ninguna foto)')) return;
-            copiados = {}; guardarCopiados(); filtrar(); actualizarPanel();
-          });
-        }
-        if (VER_CODIGOS && !SIN_FOTO) {
-          document.querySelector('.note-bar').insertAdjacentHTML('afterend',
-            `<div class="aviso-interno"><span><b>Modo interno:</b> ves el código Deltron de cada producto. Solo en este navegador; los clientes no lo ven.</span>
-             <button class="btn" type="button" id="apagarInterno">Desactivar</button></div>`);
-          document.getElementById('apagarInterno').addEventListener('click', () => {
-            try { localStorage.removeItem(INTERNO_KEY); } catch (e) {}
-            location.href = location.pathname;
-          });
-        }
+        aplicarFotos(fotos);
         PRODUCTS.forEach(p => {
           // la descripcion de Deltron empieza con un titulo claro ("Case con fuente TEROS ..."):
           // se usa como nombre y el nombre corto ("CASE STD ATX TE1037") queda para la busqueda
@@ -602,7 +440,6 @@
         const qUrl = new URLSearchParams(location.search).get('q');
         if (qUrl) qEl.value = qUrl;
         filtrar();
-        actualizarPanel();
       })
       .catch(() => {
         document.getElementById('actualizado').textContent = 'Catálogo no disponible';
@@ -612,6 +449,6 @@
       });
   </script>
 <!-- Contador privado de visitas -->
-<script src="/visitas.js?v=2" defer></script>
+<script src="/visitas.js?v=3" defer></script>
 </body>
 </html>

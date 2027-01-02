@@ -389,7 +389,7 @@
         ? `<button class="foto" type="button" data-codigo="${esc(p.Codigo)}" aria-label="Ampliar foto"><img src="${esc(p.Foto || 'img/' + p.Codigo + '.jpg')}" alt="${esc(p.Descripcion)}" loading="lazy" /></button>`
         : `<div class="foto sin">Sin imagen</div>`;
       return `
-        <article class="card">
+        <article class="card" data-cod="${esc(p.Codigo)}">
           ${foto}
           ${d >= 1 ? `<span class="dto">-${d}%</span>` : ''}
           <div class="info">
@@ -411,7 +411,7 @@
       const cat = catEl.value;
       const sort = sortEl.value;
       const hayDe = p => norm([p.Codigo, p.Categoria, p.Descripcion, p.PN].join(' '));
-      const pasa = p => !cat || p.Categoria === cat;
+      const pasa = p => (!window.fotosFiltro || window.fotosFiltro(p)) && (!cat || p.Categoria === cat);
       // todas las palabras, en cualquier orden
       let items = PRODUCTS.filter(p => pasa(p) && (!q || q.split(/\s+/).every(w => hayDe(p).includes(w))));
       let parecidos = false;
@@ -433,6 +433,7 @@
       emptyEl.style.display = items.length ? 'none' : 'block';
       document.getElementById('resultCount').textContent = items.length;
       document.getElementById('statShowing').textContent = items.length;
+      document.dispatchEvent(new Event('lista-dibujada'));   // barra del modo interno (fotos/barra.js)
     }
 
     // categorias y totales salen de los datos
@@ -474,15 +475,14 @@
     const qUrl = new URLSearchParams(location.search).get('q');
     if (qUrl) qEl.value = qUrl;
     render();
-    // fotos propias (página privada /fotos/): se ven al instante, sin volver a publicar la lista
-    fetch('/catalogo-datos/fotos.php', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(f => {
-      if (!f) return;
-      let n = 0;
-      PRODUCTS.forEach(p => { const u = f[p.Codigo.toLowerCase().replace(/[^a-z0-9]/g, '')]; if (u) { p.Foto = '/catalogo-datos/' + u; n++; } });
-      if (n) render();
-    }).catch(() => {});
+    // fotos propias (se cambian con la barra del modo interno): se ven al instante, sin volver a publicar la lista
+    function aplicarFotos(f, solo) {
+      PRODUCTS.forEach(p => { const u = f[p.Codigo.toLowerCase().replace(/[^a-z0-9]/g, '')]; p.Foto = u ? '/catalogo-datos/' + u : ''; });
+      if (!solo || solo.size) render();
+    }
+    fetch('/catalogo-datos/fotos.php', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(f => { if (f) aplicarFotos(f); }).catch(() => {});
   </script>
 <!-- Contador privado de visitas -->
-<script src="/visitas.js?v=2" defer></script>
+<script src="/visitas.js?v=3" defer></script>
 </body>
 </html>

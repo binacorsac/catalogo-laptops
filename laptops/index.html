@@ -805,7 +805,7 @@
         p['Graficos'], p['Precio'], p['Disponibilidad'],
         'laptop notebook portatil'   // todas son laptops: "core i5 intel laptop" también encuentra
       ].join(' '));
-      const pasa = p => (!brand || p['Marca'] === brand) && (!avail || (p['Disponibilidad'] || '').trim() === avail);
+      const pasa = p => (!window.fotosFiltro || window.fotosFiltro(p)) && (!brand || p['Marca'] === brand) && (!avail || (p['Disponibilidad'] || '').trim() === avail);
       // todas las palabras, en cualquier orden
       let items = PRODUCTS.filter(p => pasa(p) && (!q || q.split(/\s+/).every(w => hayDe(p).includes(w))));
       let parecidos = false;
@@ -832,7 +832,7 @@
       });
 
       tbody.innerHTML = items.map(p => `
-        <tr>
+        <tr data-cod="${esc(p['Codigo'])}">
           <td class="col-code">${esc(p['Codigo'])}</td>
           <td class="col-brand">${esc(p['Marca'])}</td>
           <td class="col-model"><div class="mod">${p['Foto'] ? `<button type="button" class="mini" data-foto="${esc(p['Foto'])}" data-tit="${esc(p['Marca'] + ' ' + p['Modelo'])}" aria-label="Ver foto"><img src="${esc(p['Foto'])}" alt="" loading="lazy"></button>` : ''}<div>${esc(p['Modelo'])}${puesto(p) < 10 ? '<br><span class="top">&#9733; Más consultado</span>' : ''}</div></div></td>
@@ -853,6 +853,7 @@
       emptyEl.style.display = items.length ? 'none' : 'block';
       resultCountEl.textContent = items.length;
       statShowingEl.textContent = items.length;
+      document.dispatchEvent(new Event('lista-dibujada'));   // barra del modo interno (fotos/barra.js)
     }
 
     // foto ampliada al tocar la miniatura (fotos oficiales de la marca, vía Icecat, o propias)
@@ -889,14 +890,17 @@
       document.getElementById('catalogTable').scrollIntoView({ behavior: 'smooth' });
     };
 
-    // fotos propias (página privada /fotos/): se ven al instante, sin volver a publicar la lista
-    fetch('/catalogo-datos/fotos.php', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(f => {
-      if (!f) return;
+    // fotos propias (se cambian con la barra del modo interno): se ven al instante, sin volver a publicar la lista
+    function aplicarFotos(f, solo) {
       const k = s => (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-      let n = 0;
-      PRODUCTS.forEach(p => { const u = f[k(p['Part Number'])] || f[k(p['Codigo'])]; if (u) { p['Foto'] = '/catalogo-datos/' + u; n++; } });
-      if (n) render();
-    }).catch(() => {});
+      PRODUCTS.forEach(p => {
+        if (p._base === undefined) p._base = p['Foto'] || '';
+        const u = f[k(p['Part Number'])] || f[k(p['Codigo'])];
+        p['Foto'] = u ? '/catalogo-datos/' + u : p._base;
+      });
+      if (!solo || solo.size) render();
+    }
+    fetch('/catalogo-datos/fotos.php', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(f => { if (f) aplicarFotos(f); }).catch(() => {});
 
     // lo más consultado (30 días): etiqueta en el top 10 y orden "Más consultados"
     fetch('consultas.php?a=top').then(r => r.ok ? r.json() : null).then(j => {
@@ -907,6 +911,6 @@
   </script>
   <script src="/asesor/widget.js" data-pagina="laptops" defer></script>
 <!-- Contador privado de visitas -->
-<script src="/visitas.js?v=2" defer></script>
+<script src="/visitas.js?v=3" defer></script>
 </body>
 </html>

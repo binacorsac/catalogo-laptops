@@ -14,13 +14,15 @@
     }
     no = localStorage.getItem(CLAVE) === '1';
   } catch (e) {}
-  // Botón "Fotos" hacia la página privada /fotos/: solo en los navegadores donde ya se entró con la clave.
+  // Modo interno (barra de fotos): solo en los navegadores donde ya se entró con la clave, o con ?interno en la dirección.
   try {
-    if (localStorage.getItem('binacor_fotos_panel') === '1') {
-      var bf = document.createElement('a');
-      bf.href = '/fotos/'; bf.textContent = 'Productos sin foto';
-      bf.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:9000;background:#0f5f9c;color:#fff;padding:10px 16px;font:600 14px Arial,sans-serif;border-radius:6px;text-decoration:none';
-      document.body.appendChild(bf);
+    if (localStorage.getItem('binacor_ver_codigos')) {      // modo interno anterior del catálogo
+      localStorage.removeItem('binacor_ver_codigos'); localStorage.setItem('binacor_fotos_panel', '1');
+    }
+    if (localStorage.getItem('binacor_fotos_panel') === '1' || q.has('interno') || q.has('sinfoto') || q.has('codigos')) {
+      var bf = document.createElement('script');
+      bf.src = '/fotos/barra.js?v=1';
+      document.head.appendChild(bf);
     }
   } catch (e) {}
   if (no || navigator.webdriver) return;
