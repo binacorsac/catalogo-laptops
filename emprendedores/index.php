@@ -19,6 +19,9 @@ function pagina($titulo, $html) {
     ?><!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icono-192.png">
+<link rel="apple-touch-icon" href="/assets/icono-180.png">
 <title><?= e($titulo) ?> - Binacor</title>
 <style>
   :root { --azul: #1f4e79; --verde: #0b5f3c; --borde: #d6dee8; }
