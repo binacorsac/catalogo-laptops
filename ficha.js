@@ -1,6 +1,7 @@
 /* FICHA PARA COMPARTIR: foto + descripción + N° de parte + código + precio en una sola imagen.
    El cliente la copia con un clic (y la pega en WhatsApp) o la comparte desde el celular.
-   Uso:  Ficha.abrir({ foto, img (la <img> de la lista, si ya cargó), titulo, detalle, pn, codigo, precio, antes, wa })
+   Uso:  Ficha.abrir({ foto, img (la <img> de la lista, si ya cargó), titulo, detalle, pn, codigo, precio, antes, wa, enlace })
+         Ficha.copiarTexto(producto)  -> true si copió la descripción en texto (los *asteriscos* son la negrita de WhatsApp)
    La foto debe ser de esta misma web: con fotos de otra web el navegador no deja copiar la imagen. */
 window.Ficha = (() => {
   'use strict';
@@ -25,7 +26,7 @@ window.Ficha = (() => {
   V.className = 'ficha'; V.setAttribute('role', 'dialog'); V.setAttribute('aria-modal', 'true'); V.setAttribute('aria-label', 'Ficha del producto');
   V.innerHTML = `<div class="ficha-caja"><button type="button" class="ficha-img" aria-label="Copiar la ficha como imagen"><img alt=""></button>
     <div class="ficha-est" role="status"></div>
-    <div class="ficha-bot"><button type="button" class="pri" data-f="copiar">Copiar imagen</button><button type="button" data-f="compartir">Compartir</button>
+    <div class="ficha-bot"><button type="button" class="pri" data-f="copiar">Copiar imagen</button><button type="button" data-f="copiarTexto">Copiar texto</button><button type="button" data-f="compartir">Compartir</button>
     <button type="button" data-f="guardar">Descargar</button><a class="wa-f" target="_blank" rel="noopener">Consultar</a><button type="button" data-f="cerrar">Cerrar</button></div></div>`;
   document.body.append(V);
   const $ = s => V.querySelector(s);
@@ -74,8 +75,7 @@ window.Ficha = (() => {
       const x = ANCHO / 2 + w / 2 + 22, a = c.measureText(p.antes).width; c.fillText(p.antes, x, yPre + 60); c.fillRect(x - 3, yPre + 59, a + 6, 3);
     }
     c.fillStyle = '#eef2f7'; c.fillRect(0, yPie, ANCHO, 64); c.fillStyle = '#333f4c'; c.textAlign = 'center'; c.font = `400 23px ${LETRA}`;
-    const f = new Date(), dos = n => String(n).padStart(2, '0');
-    c.fillText(`WhatsApp 998 370 501  ·  Precio con IGV al ${dos(f.getDate())}/${dos(f.getMonth() + 1)}/${f.getFullYear()}, sujeto a stock`, ANCHO / 2, yPie + 33, util);
+    c.fillText(`WhatsApp 998 370 501  ·  Precio con IGV al ${fecha()}, sujeto a stock`, ANCHO / 2, yPie + 33, util);
     return new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('sin imagen')), 'image/png'));
   }
 
@@ -108,6 +108,24 @@ window.Ficha = (() => {
     try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); decir('✓ Imagen copiada. Péguela en WhatsApp.', 'bien'); }
     catch (e) { decir('Su navegador no permitió copiarla. Use Compartir o Descargar.', 'mal'); }
   }
+  const fecha = () => { const f = new Date(), dos = n => String(n).padStart(2, '0'); return `${dos(f.getDate())}/${dos(f.getMonth() + 1)}/${f.getFullYear()}`; };
+  function texto(p) {
+    const conPrecio = /\d/.test(p.precio);
+    return [`*${p.titulo}*`, p.detalle, `Cód.: ${p.codigo}` + (p.pn ? ` | PN: ${p.pn}` : ''),
+      `*Precio: ${p.precio}*` + (p.antes ? ` (antes ${p.antes})` : '') + (conPrecio ? ` con IGV, al ${fecha()}` : ''), p.enlace].filter(Boolean).join('\n');
+  }
+  async function textoCopiado(p) {
+    const t = texto(p);
+    try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+    const a = document.createElement('textarea'), foco = document.activeElement;      // navegadores antiguos
+    a.value = t; a.readOnly = true; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    a.remove(); if (foco) foco.focus({ preventScroll: true });
+    return ok;
+  }
+  async function copiarTexto() {
+    if (await textoCopiado(actual)) decir('✓ Texto copiado. Péguelo en WhatsApp.', 'bien'); else decir('Su navegador no permitió copiar el texto.', 'mal');
+  }
   async function compartir() {
     if (!blob) return;
     try { await navigator.share({ files: [archivo()] }); } catch (e) { if (e.name !== 'AbortError') decir('No se pudo compartir. Use Copiar o Descargar.', 'mal'); }
@@ -119,7 +137,7 @@ window.Ficha = (() => {
   V.addEventListener('click', e => {
     if (e.target === V) return cerrar();
     if (e.target.closest('.ficha-img')) return copiar();
-    const b = e.target.closest('[data-f]'); if (b) ({ copiar, compartir, guardar, cerrar })[b.dataset.f]();
+    const b = e.target.closest('[data-f]'); if (b) ({ copiar, copiarTexto, compartir, guardar, cerrar })[b.dataset.f]();
   });
   document.addEventListener('keydown', e => {
     if (!V.classList.contains('on')) return;
@@ -129,5 +147,5 @@ window.Ficha = (() => {
       e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
     }
   });
-  return { abrir };
+  return { abrir, copiarTexto: textoCopiado };
 })();
