@@ -385,8 +385,8 @@
     function tarjeta(p) {
       const d = dto(p);
       const msg = 'Hola Binacor, me interesa la promoción: ' + p.Descripcion + ' (Cód. ' + p.Codigo + ') a ' + soles(p.Precio);
-      const foto = p.Img
-        ? `<button class="foto" type="button" data-codigo="${esc(p.Codigo)}" aria-label="Ampliar foto"><img src="img/${esc(p.Codigo)}.jpg" alt="${esc(p.Descripcion)}" loading="lazy" /></button>`
+      const foto = p.Img || p.Foto
+        ? `<button class="foto" type="button" data-codigo="${esc(p.Codigo)}" aria-label="Ampliar foto"><img src="${esc(p.Foto || 'img/' + p.Codigo + '.jpg')}" alt="${esc(p.Descripcion)}" loading="lazy" /></button>`
         : `<div class="foto sin">Sin imagen</div>`;
       return `
         <article class="card">
@@ -447,7 +447,7 @@
       const b = e.target.closest('.foto[data-codigo]');
       if (!b) return;
       const p = PRODUCTS.find(x => x.Codigo === b.dataset.codigo);
-      document.getElementById('visorImg').src = 'img/' + p.Codigo + '.jpg';
+      document.getElementById('visorImg').src = p.Foto || 'img/' + p.Codigo + '.jpg';
       document.getElementById('visorImg').alt = p.Descripcion;
       document.getElementById('visorTxt').textContent = p.Descripcion + ' — ' + soles(p.Precio);
       visor.classList.add('abierto');
@@ -474,8 +474,15 @@
     const qUrl = new URLSearchParams(location.search).get('q');
     if (qUrl) qEl.value = qUrl;
     render();
+    // fotos propias (página privada /fotos/): se ven al instante, sin volver a publicar la lista
+    fetch('/catalogo-datos/fotos.php', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(f => {
+      if (!f) return;
+      let n = 0;
+      PRODUCTS.forEach(p => { const u = f[p.Codigo.toLowerCase().replace(/[^a-z0-9]/g, '')]; if (u) { p.Foto = '/catalogo-datos/' + u; n++; } });
+      if (n) render();
+    }).catch(() => {});
   </script>
 <!-- Contador privado de visitas -->
-<script src="/visitas.js?v=1" defer></script>
+<script src="/visitas.js?v=2" defer></script>
 </body>
 </html>

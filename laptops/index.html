@@ -889,6 +889,15 @@
       document.getElementById('catalogTable').scrollIntoView({ behavior: 'smooth' });
     };
 
+    // fotos propias (página privada /fotos/): se ven al instante, sin volver a publicar la lista
+    fetch('/catalogo-datos/fotos.php', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(f => {
+      if (!f) return;
+      const k = s => (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      let n = 0;
+      PRODUCTS.forEach(p => { const u = f[k(p['Part Number'])] || f[k(p['Codigo'])]; if (u) { p['Foto'] = '/catalogo-datos/' + u; n++; } });
+      if (n) render();
+    }).catch(() => {});
+
     // lo más consultado (30 días): etiqueta en el top 10 y orden "Más consultados"
     fetch('consultas.php?a=top').then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !Array.isArray(j.orden) || !j.orden.length) return;
@@ -898,6 +907,6 @@
   </script>
   <script src="/asesor/widget.js" data-pagina="laptops" defer></script>
 <!-- Contador privado de visitas -->
-<script src="/visitas.js?v=1" defer></script>
+<script src="/visitas.js?v=2" defer></script>
 </body>
 </html>
